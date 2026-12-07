@@ -55,6 +55,11 @@
     font-weight: 700;
 }
 
+/* ── Setas anterior/próxima: só no celular ── */
+.viewer-nav {
+    display: none;
+}
+
 /* ── Layout: lista + palco ── */
 .screens-viewer {
     display: grid;
@@ -181,5 +186,61 @@
         padding: 14px;
     }
 
-    .viewer-count { margin-left: 0; }
+    /* O contador já aparece entre as setas */
+    .viewer-count { display: none; }
+
+    /* No celular, as setas substituem a faixa de abas cortada */
+    .viewer-list { display: none; }
+
+    .viewer-nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .viewer-arrow {
+        flex: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-card);
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+    }
+
+    .viewer-arrow:active { transform: scale(0.94); }
+
+    .viewer-arrow:focus-visible {
+        outline: 2px solid var(--accent-small);
+        outline-offset: 2px;
+    }
+
+    .viewer-nav-label {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        text-align: center;
+        font-family: var(--font-body);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .viewer-nav-label span {
+        color: var(--text-primary);
+        font-weight: 600;
+        font-size: 0.95rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .viewer-nav-label small {
+        color: var(--text-muted);
+        font-size: 0.75rem;
+    }
 }

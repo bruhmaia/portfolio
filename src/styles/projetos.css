@@ -168,9 +168,15 @@
     text-transform: uppercase;
 }
 
+.project-card > :nth-last-child(2) {
+    margin-bottom: 16px;
+}
+
 .project-card .btn-default {
-    align-self: flex-start;
-    margin-top: 16px;
+    align-self: stretch;
+    justify-content: center;
+    text-align: center;
+    margin-top: auto;   /* empurra o botão para o pé do card: todos alinhados na mesma linha */
     margin-bottom: 24px;
     font-size: 0.75rem;
     padding: 9px 18px;

@@ -26,6 +26,20 @@
 
         let current = null;
 
+        // Setas anterior/próxima (aparecem só no celular, via CSS)
+        const nav = document.createElement('div');
+        nav.className = 'viewer-nav';
+        nav.innerHTML =
+            '<button type="button" class="viewer-arrow" data-step="-1" aria-label="Tela anterior">' +
+                '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>' +
+            '<p class="viewer-nav-label" aria-live="polite"></p>' +
+            '<button type="button" class="viewer-arrow" data-step="1" aria-label="Próxima tela">' +
+                '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>';
+        root.insertBefore(nav, stage);
+        const navLabel = nav.querySelector('.viewer-nav-label');
+        nav.querySelectorAll('.viewer-arrow').forEach(a =>
+            a.addEventListener('click', () => move(Number(a.dataset.step), false)));
+
         const visibleItems = () => items.filter(b => !b.hidden);
 
         function select(btn, focus) {
@@ -38,6 +52,8 @@
             if (countEl) {
                 countEl.innerHTML = '<strong>' + (vis.indexOf(btn) + 1) + '</strong> / ' + vis.length;
             }
+            navLabel.innerHTML = '<span>' + btn.textContent.trim() + '</span>' +
+                '<small>' + (vis.indexOf(btn) + 1) + ' / ' + vis.length + '</small>';
 
             // Centraliza o item ativo na faixa horizontal (mobile), sem rolar a página
             if (list.scrollWidth > list.clientWidth) {
@@ -62,11 +78,11 @@
             if (keep) select(keep, false);
         }
 
-        function move(step) {
+        function move(step, focus = true) {
             const vis = visibleItems();
             const i = vis.indexOf(current);
             const next = vis[(i + step + vis.length) % vis.length];
-            select(next, true);
+            select(next, focus);
         }
 
         // Cliques
