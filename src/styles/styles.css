@@ -1,0 +1,325 @@
+/* ══════════════════════════════════════
+   STYLES.CSS — Variáveis e Estilos Globais
+   Portfólio Bruna Maia · 2026
+   ══════════════════════════════════════ */
+
+/* Paleta "Cogumelo · Maia ferrugem"
+   Azul quase preto, ferrugem, cobre e cinza-azulado.
+   Contraste conferido: texto pequeno ≥ 4,5 · títulos grandes, ícones e bordas ≥ 3 */
+:root {
+    /* ═══ Fundos ═══ */
+    --bg-primary:    #060C2C;
+    --bg-secondary:  #0C143A;
+    --bg-card:       #111A44;
+    --bg-footer:     #03071E;
+    --bg-elevated:   #17225A;
+    --border-elevated: #27347A;
+
+    /* ═══ Textos ═══ */
+    --text-primary:   #F3EEE6;
+    --text-secondary: #C4C1C1;
+    --text-muted:     #9E9DA3;
+
+    /* ═══ Acentos ═══ */
+    --accent-primary:   #B0420E;   /* ferrugem: "Maia", títulos em destaque, botões, LinkedIn/e-mail */
+    --accent-small:     #D9774A;   /* cobre: o destaque em texto e ícones pequenos (a ferrugem não tem contraste ali) */
+    --accent-secondary: #A2B4B4;   /* cinza-azulado: eyebrows, tags, ERD */
+    --accent-tertiary:  #E3A06E;   /* cobre claro: linhas de destaque das telas, chaves do ERD */
+    --accent-line:      #C76639;   /* cobre: sublinhados e marcadores */
+    --accent-decor:     #7E2A00;   /* ferrugem escura: só decoração */
+    --tag-color:        #8EC5EA;   /* azul claro: só as tags de tecnologia */
+
+    /* ═══ Bordas ═══ */
+    --border-subtle: rgba(243, 238, 230, 0.08);
+    --border-medium: rgba(243, 238, 230, 0.14);
+
+    /* ═══ Botões ═══ */
+    --btn-bg:       var(--accent-primary);
+    --btn-bg-hover: #C2521E;
+    --btn-text:     #FFF6EE;
+
+    /* ═══ Transparências (derivadas das cores acima) ═══ */
+    --overlay-accent-soft:      color-mix(in srgb, var(--accent-primary) 16%, transparent);
+    --overlay-secondary-soft:   color-mix(in srgb, var(--accent-secondary) 15%, transparent);
+    --overlay-secondary-border: color-mix(in srgb, var(--accent-secondary) 30%, transparent);
+    --overlay-secondary-bg:     color-mix(in srgb, var(--accent-secondary) 13%, transparent);
+    --overlay-tertiary-bg:      color-mix(in srgb, var(--accent-tertiary) 15%, transparent);
+    --overlay-dark-strong:      color-mix(in srgb, var(--bg-primary) 95%, transparent);
+    --overlay-dark-medium:      color-mix(in srgb, var(--bg-primary) 75%, transparent);
+    --overlay-header:           color-mix(in srgb, var(--bg-primary) 82%, transparent);
+    --overlay-header-scrolled:  color-mix(in srgb, var(--bg-primary) 94%, transparent);
+    --overlay-surface-soft:     color-mix(in srgb, var(--text-primary) 4%, transparent);
+    --overlay-surface-hover:    color-mix(in srgb, var(--text-primary) 6%, transparent);
+    --overlay-surface-line:     color-mix(in srgb, var(--text-primary) 5%, transparent);
+
+    /* ═══ Fontes ═══ */
+    --font-name:    'Playfair Display', serif;
+    --font-display: 'Playfair Display', serif;
+    --font-body:    'DM Sans', sans-serif;
+
+    /* ═══ Radius e transições ═══ */
+    --radius-card: 10px;
+    --radius-btn:  4px;
+    --transition-fast:   0.2s ease;
+    --transition-smooth: 0.3s ease;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    scrollbar-gutter: stable;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast);
+}
+
+ul { list-style: none; }
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ── Seções ── */
+section {
+    padding: 90px 7%;
+    position: relative;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 0;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent-line);
+    margin: 2px auto 0;
+    border-radius: 2px;
+}
+
+/* ── Eyebrow ── */
+.eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+    margin-bottom: 10px;
+}
+
+/* ── Título com traço ── */
+.title-underline {
+    width: 60px;
+    height: 4px;
+    background: var(--accent-line);
+    border-radius: 2px;
+    margin-top: 2px;
+    margin-bottom: 24px;
+}
+
+/* ── Botões ── */
+.btn-primary {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: var(--radius-btn);
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    background: var(--btn-bg-hover);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: var(--radius-btn);
+    border: 1.5px solid var(--accent-primary);
+    cursor: pointer;
+    font-family: var(--font-body);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    background: var(--overlay-accent-soft);
+    border-color: var(--btn-bg-hover);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+.btn-default {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: none;
+    border-radius: var(--radius-btn);
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: background var(--transition-fast), transform var(--transition-fast);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-default:hover {
+    background: var(--btn-bg-hover);
+    transform: translateY(-2px);
+}
+
+/* ── Foco visível ── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ── Skip link ── */
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 20px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    padding: 12px 20px;
+    border-radius: var(--radius-btn);
+    font-weight: 600;
+    font-size: 0.9rem;
+    z-index: 9999;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 20px;
+}
+
+/* ── Botão Voltar ao Topo ── */
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-medium);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: background var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth), opacity var(--transition-smooth), visibility var(--transition-smooth), transform var(--transition-smooth);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+#back-to-top:hover {
+    transform: translateY(-3px);
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: var(--btn-bg);
+}
+
+#back-to-top.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb {
+    background: var(--border-medium);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-line); }
+
+::selection {
+    background: var(--accent-primary);
+    color: var(--btn-text);
+}
+
+/* ── Responsivo ── */
+@media screen and (max-width: 768px) {
+    section { padding: 70px 5%; }
+    .section-title { font-size: 1.7rem; }
+}
+
+@media screen and (max-width: 480px) {
+    section { padding: 50px 4%; }
+    .section-title { font-size: 1.5rem; }
+}
+
+/* ══════════════════════════════════════
+   PREFERS REDUCED MOTION
+   ══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
