@@ -1,0 +1,254 @@
+/* ══════════════════════════════════════
+   EXPERIMENTOS.CSS — Estilos dos jogos e do hub
+   Usado em: experimentos.html + forca, jogovelha, snake, 2048
+   ══════════════════════════════════════ */
+
+/* ── Features grid ── */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 12px;
+}
+
+.feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color var(--transition-smooth);
+}
+
+.feature-card:hover {
+    border-color: var(--accent-secondary);
+}
+
+.feature-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--overlay-secondary-bg);
+    color: var(--accent-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.feature-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.25;
+}
+
+.feature-card p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-weight: 300;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+/* ── Process steps ── */
+.process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 12px;
+}
+
+.process-step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.process-step .step-number {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent-primary);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.process-step .step-content {
+    padding-top: 4px;
+}
+
+.process-step .step-content h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.process-step .step-content p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    font-weight: 300;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+/* ── Pontos técnicos (inline com ícone) ── */
+.tech-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 24px;
+    margin-top: 22px;
+}
+
+.tech-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+}
+
+.tech-item i {
+    color: var(--accent-secondary);
+    font-size: 0.9rem;
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* ── Texto em coluna ao lado de um vídeo/mídia ── */
+.context-text {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Alinha o conteúdo pelo topo (para vídeo vertical alto). */
+.screen-item.align-top {
+    align-items: flex-start;
+}
+
+/* Alinha o conteúdo pelo fundo (para vídeo horizontal curto). */
+.screen-item.align-bottom {
+    align-items: flex-end;
+}
+
+/* ── Wrapper de vídeo secundário ── */
+.about-video {
+    margin-top: 8px;
+}
+
+/* ── Hub de experimentos ── */
+.exp-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.exp-hub-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    transition: transform var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.exp-hub-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-secondary);
+}
+
+.exp-hub-card .exp-thumb {
+    aspect-ratio: 16 / 9;
+    background: var(--overlay-surface-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 2rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.exp-hub-card .exp-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.exp-hub-card .exp-body {
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.exp-hub-card .exp-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+    margin-bottom: 2px;
+    font-family: var(--font-body);
+}
+
+.exp-hub-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.exp-hub-card p {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 12px;
+}
+
+.exp-hub-card .btn-default {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+/* ── Responsivo ── */
+@media screen and (max-width: 900px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .exp-hub-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .features-grid,
+    .tech-highlights {
+        grid-template-columns: 1fr;
+    }
+}

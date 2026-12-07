@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Apontamento de Horas · Bruna Maia</title>
+    <meta name="description" content="Apontamento de Horas: protótipo de estudo em Power Apps Canvas com SharePoint, por Bruna Maia dos Santos." />
+    <meta name="author" content="Bruna Maia dos Santos" />
+    <link rel="canonical" href="https://bruhmaia.github.io/portfolio/bancohoras.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Apontamento de Horas · Bruna Maia" />
+    <meta property="og:description" content="Protótipo em Power Apps Canvas para controle de horas por serviço, com lançamento semanal, validações de limite e resumo mensal." />
+    <meta property="og:image" content="https://bruhmaia.github.io/portfolio/src/imagens/bancohoras/timesheethome.png" />
+    <meta property="og:image:alt" content="Tela inicial do app Apontamento de Horas" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://bruhmaia.github.io/portfolio/bancohoras.html" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Apontamento de Horas · Bruna Maia" />
+    <meta name="twitter:description" content="Protótipo em Power Apps Canvas para controle de horas por serviço." />
+    <meta name="twitter:image" content="https://bruhmaia.github.io/portfolio/src/imagens/bancohoras/timesheethome.png" />
+
+    <!-- Theme color -->
+    <meta name="theme-color" content="#082A38" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Apontamento de Horas",
+        "description": "Protótipo em Power Apps Canvas com SharePoint para controle de horas por serviço, com lançamento semanal, validações de limite e resumo mensal. Extensão do template Weekly Timesheet de April Dunnam.",
+        "url": "https://bruhmaia.github.io/portfolio/bancohoras.html",
+        "author": {
+            "@type": "Person",
+            "name": "Bruna Maia dos Santos",
+            "url": "https://bruhmaia.github.io/portfolio/"
+        },
+        "about": ["Power Apps Canvas", "SharePoint", "Low-Code"]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="src/styles/styles.css" />
+    <link rel="stylesheet" href="src/styles/header.css" />
+    <link rel="stylesheet" href="src/styles/footer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/hero.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/content.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens-viewer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/accordion.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/credits.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/lightbox.css" />
+</head>
+<body>
+
+    <a href="#content" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header>
+        <nav id="navbar" aria-label="Principal">
+            <a href="index.html" class="logo">
+                <span class="logo-bruna">Bruna</span><span class="logo-maia">Maia</span>
+            </a>
+
+            <ul id="nav_list">
+                <li class="nav-item"><a href="#topo">Apresentação</a></li>
+                <li class="nav-item"><a href="#contexto">Contexto</a></li>
+                <li class="nav-item"><a href="#telas">Telas</a></li>
+                <li class="nav-item"><a href="#construcao">Construção</a></li>
+                <li class="nav-item"><a href="#decisoes">Decisões</a></li>
+</ul>
+
+            <a href="index.html#projects" class="btn-curriculo btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
+            </a>
+
+            <button id="mobile_btn" aria-label="Abrir menu" aria-controls="nav_list" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+
+        <!-- ═══════════ 1. HERO ═══════════ -->
+        <section class="project-hero" id="topo">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <p class="project-eyebrow">Projeto</p>
+                        <h1 class="project-title">Apontamento <span class="title-accent">de Horas</span></h1>
+                        <p class="project-subtitle">
+                            Extensão do template Weekly Timesheet da April Dunnam, com limites de horas por dia
+                            e por semana, tela de cadastro de Serviços e resumo mensal em gráficos.
+                        </p>
+                        <p class="hero-meta">
+                            <span class="meta-item">Protótipo de estudo</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">Power Apps Canvas</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">SharePoint</span>
+                        </p>
+                        <div class="project-tags">
+                            <span>Power Apps</span>
+                            <span>SharePoint</span>
+                            <span>Low-Code</span>
+                            <span>Dashboards</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="app-visual">
+                            <div class="vimeo-container">
+                                <div style="padding:56.25% 0 0 0;position:relative;">
+                                    <!-- sem loading="lazy": este vídeo fica acima da dobra -->
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1253355272?badge=0&autopause=0&player_id=0&app_id=58479"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="Apontamento de Horas, vídeo de apresentação">
+                                    </iframe>
+                                </div>
+                            </div>
+                            <p class="video-caption">Apresentação do app</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-summary" role="group" aria-label="Resumo do projeto">
+                    <div class="summary-item">
+                        <p class="summary-label">O problema</p>
+                        <p>Registrar as horas da semana por serviço sem passar dos limites de jornada.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Minha contribuição</p>
+                        <p>Sobre um template da April Dunnam, adicionei os limites de 8h por dia e 40h por semana, a cópia da semana anterior, o cadastro de serviços e o resumo mensal.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Destaque técnico</p>
+                        <p>Validações e coleções locais encaixadas em uma estrutura pronta, sem quebrar o template original.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 2. CONTEXTO ═══════════ -->
+        <section class="project-section" id="contexto">
+            <div class="section-inner">
+                <p class="section-label">Motivação</p>
+                <h2 class="section-heading">Contexto</h2>
+                <div class="section-body">
+                    <p>
+                        O ponto de partida foi o template Weekly Timesheet da April Dunnam, que já trazia uma
+                        estrutura sólida de lançamento semanal e usava recursos mais recentes do Power Apps,
+                        como Modern Controls e Named Formulas. A partir dele, explorei o que dava para adaptar:
+                        adicionei a lógica de limite diário e semanal, criei a tela de Serviços e o resumo
+                        mensal com gráficos via QuickChart.
+                    </p>
+                    <p>
+                        É um exercício tanto de aprender com uma base pronta quanto de entender onde ela
+                        precisava ser estendida. Boa parte do trabalho foi descobrir como encaixar as coleções
+                        locais e as validações sem quebrar a estrutura original.
+                    </p>
+                </div>
+
+                <div class="template-split">
+                    <div class="template-col">
+                        <h4>Já vinha no template</h4>
+                        <ul>
+                            <li>Estrutura de lançamento semanal por serviço</li>
+                            <li>Campos de segunda a sábado em uma linha por serviço</li>
+                            <li>Total calculado por linha</li>
+                            <li>Layout responsivo base</li>
+                        </ul>
+                    </div>
+                    <div class="template-col mine">
+                        <h4>O que adicionei</h4>
+                        <ul>
+                            <li>Validação de limite: 8h por dia e 40h por semana, sem serviço repetido na mesma semana</li>
+                            <li>Popup de cópia da semana anterior, com seleção por item</li>
+                            <li>Tela de cadastro de Serviços com nome, descrição e ícone</li>
+                            <li>Resumo mensal com gráfico de barras empilhadas via QuickChart</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 3. OBJETIVOS ═══════════ -->
+        <section class="project-section" id="objetivos" data-nav="contexto">
+            <div class="section-inner">
+                <p class="section-label">Propósito</p>
+                <h2 class="section-heading">Objetivos do projeto</h2>
+                <ul class="check-list">
+                    <li>Centralizar o lançamento semanal de horas por serviço</li>
+                    <li>Impedir o lançamento de mais de 8h por dia e 40h por semana</li>
+                    <li>Agilizar o preenchimento reaproveitando dados da semana anterior</li>
+                    <li>Dar visibilidade imediata sobre o que já foi (ou não) lançado na semana atual</li>
+                    <li>Gerar um resumo mensal com gráficos e detalhamento por semana</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 4. TELAS DO APLICATIVO ═══════════ -->
+        <section class="project-section" id="telas">
+            <div class="section-inner">
+                <p class="section-label">Resultado</p>
+                <h2 class="section-heading">Telas do aplicativo</h2>
+
+                <!-- Filtros + contador -->
+                <div class="screens-toolbar">
+                    <div class="viewer-chips" role="group" aria-label="Filtrar telas por grupo">
+                        <button type="button" class="viewer-chip" data-filter="todas" aria-pressed="true">Todas</button>
+                        <button type="button" class="viewer-chip" data-filter="acompanhamento" aria-pressed="false">Acompanhamento</button>
+                        <button type="button" class="viewer-chip" data-filter="lancamento" aria-pressed="false">Lançamento</button>
+                    </div>
+                    <p class="viewer-count" aria-live="polite"></p>
+                </div>
+
+                <div class="screens-viewer">
+
+                    <!-- Lista lateral -->
+                    <div class="viewer-list" role="group" aria-label="Telas do aplicativo">
+                        <button type="button" class="viewer-item" data-target="tela-home" data-group="acompanhamento"><i class="fa-solid fa-house" aria-hidden="true"></i>Início</button>
+                        <button type="button" class="viewer-item" data-target="tela-resumo" data-group="acompanhamento"><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Resumo</button>
+                        <button type="button" class="viewer-item" data-target="tela-servicos" data-group="acompanhamento"><i class="fa-solid fa-tags" aria-hidden="true"></i>Serviços</button>
+                        <button type="button" class="viewer-item" data-target="tela-banco" data-group="lancamento"><i class="fa-solid fa-clock" aria-hidden="true"></i>Lançamento semanal</button>
+                        <button type="button" class="viewer-item" data-target="tela-cadastro" data-group="lancamento"><i class="fa-solid fa-file-pen" aria-hidden="true"></i>Cadastro de Serviço</button>
+                    </div>
+
+                    <!-- Palco: um card por tela, só um visível por vez -->
+                    <div class="screen-showcase">
+
+                        <!-- Início -->
+                        <div class="screen-item" id="tela-home">
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/bancohoras/timesheethome.png"
+                                         alt="Tela inicial com horas da semana, do mês e do ano"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Início</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Saudação personalizada e horas da semana em destaque</span></div>
+                                    <div class="feature"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Aviso quando não há lançamento na semana atual</span></div>
+                                </div>
+                                <p>Tela inicial com um resumo rápido: horas lançadas na semana, no mês e no ano, além de um aviso visual, com atalho para lançar, quando o usuário ainda não lançou horas na semana corrente. Uma lista com os últimos lançamentos mostra período, serviço e total, com um selo colorido conforme o total da semana. Um menu lateral recolhível leva às demais telas.</p>
+                            </div>
+                        </div>
+
+                        <!-- Resumo do Empregado -->
+                        <div class="screen-item" id="tela-resumo" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/bancohoras/timesheetdashboard.png"
+                                         alt="Resumo mensal com gráfico de barras empilhadas por serviço"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Resumo do Empregado</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-filter" aria-hidden="true"></i><span>Filtro por mês e ano</span></div>
+                                    <div class="feature"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Gráfico de barras empilhado por serviço</span></div>
+                                </div>
+                                <p>Resumo mensal com cards de estatísticas (total no mês, média por semana, serviços distintos, semanas lançadas), um gráfico de barras empilhado por serviço via QuickChart, uma lista com as horas de cada serviço e uma barra de proporção em relação ao total do mês, e uma tabela detalhada de cada semana, com as horas de segunda a sábado.</p>
+                            </div>
+                        </div>
+
+                        <!-- Serviços -->
+                        <div class="screen-item" id="tela-servicos" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/bancohoras/timesheetservicos.png"
+                                         alt="Galeria de serviços disponíveis para lançamento"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Serviços</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Galeria de cards de 1 a 4 colunas, conforme a largura</span></div>
+                                    <div class="feature"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Acesso rápido ao cadastro e edição</span></div>
+                                </div>
+                                <p>Lista de serviços disponíveis para lançamento, exibida em cards com nome e descrição. O número de colunas se ajusta à largura da tela, e o botão “Saiba mais” de cada card leva ao formulário de edição daquele serviço. O botão “Cadastrar Serviço” abre o mesmo formulário em branco.</p>
+                            </div>
+                        </div>
+
+                        <!-- Lançamento semanal -->
+                        <div class="screen-item" id="tela-banco" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/bancohoras/timesheetlancarhoras.png"
+                                         alt="Tela de lançamento semanal de horas"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Lançamento semanal</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-calendar-week" aria-hidden="true"></i><span>Seleção de semana e cópia da semana anterior</span></div>
+                                    <div class="feature"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Barra de progresso do total semanal até 40h</span></div>
+                                </div>
+                                <p>Tela central do app. Cada linha representa um serviço, com inputs de segunda a sábado, nota, indicador de salvo/não salvo e exclusão individual ou em lote, ambas com confirmação. No topo, uma barra mostra o total da semana em relação às 40h, com o total de cada dia. Foi a tela mais desafiadora do projeto, por reunir seleção múltipla, cópia de lançamentos da semana anterior e validações de limite antes de salvar tudo de uma vez.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cadastro de Serviço -->
+                        <div class="screen-item" id="tela-cadastro" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/bancohoras/timesheetnovoservico.png"
+                                         alt="Formulário de cadastro de serviço"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Cadastro de Serviço</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-file-pen" aria-hidden="true"></i><span>Formulário simples: nome, descrição e ícone</span></div>
+                                    <div class="feature"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Confirmação antes de sair sem salvar</span></div>
+                                </div>
+                                <p>Formulário usado tanto para cadastrar um novo serviço quanto para editar um existente, com botões de salvar, cancelar e limpar. Se o usuário tentar cancelar com alterações pendentes, um modal pergunta se ele quer salvar antes de continuar.</p>
+                            </div>
+                        </div>
+
+                    </div><!-- /screen-showcase -->
+                </div><!-- /screens-viewer -->
+            </div>
+        </section>
+
+<!-- ═══════════ 5. CONSTRUÇÃO: BASE DE DADOS E PREMISSAS ═══════════ -->
+        <section class="project-section" id="construcao">
+            <div class="section-inner">
+                <p class="section-label">Base de dados e premissas</p>
+                <h2 class="section-heading">Como a estrutura foi pensada</h2>
+
+                <div class="model-scroll">
+                    <div class="model two-cols" id="model"
+                         data-relations="pk-serv:fk-serv"
+                         aria-label="Modelo de dados: Serviços se relaciona com BancoHorasOS através de ID_Serviço">
+
+                        <svg class="model-lines" id="model-lines" aria-hidden="true"></svg>
+
+                        <div class="m-col">
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> Serviços</div>
+                                <ul class="m-fields">
+                                    <li id="pk-serv" class="is-fk"><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Nome do Serviço</span><em>Texto</em></li>
+                                    <li><span>Duração (h)</span><em>Número</em></li>
+                                    <li><span>Ícone</span><em>Texto</em></li>
+                                    <li><span>Descrição</span><em>Texto longo</em></li>
+                                    <li><span>Categoria</span><em>Escolha</em></li>
+                                    <li><span>TipoAtendimento</span><em>Escolha</em></li>
+                                    <li><span>Criado</span><em>Data</em></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="m-col">
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> BancoHorasOS</div>
+                                <ul class="m-fields">
+                                    <li><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Título</span><em>Texto</em></li>
+                                    <li id="fk-serv" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_Serviço</span><em>Número</em></li>
+                                    <li><span>Segunda</span><em>Número</em></li>
+                                    <li><span>Terça</span><em>Número</em></li>
+                                    <li><span>Quarta</span><em>Número</em></li>
+                                    <li><span>Quinta</span><em>Número</em></li>
+                                    <li><span>Sexta</span><em>Número</em></li>
+                                    <li><span>Sabado</span><em>Número</em></li>
+                                    <li><span>Total</span><em>Número (calculado no app)</em></li>
+                                    <li><span>Empregado</span><em>Pessoa</em></li>
+                                    <li><span>InicioSemana</span><em>Data</em></li>
+                                    <li><span>Notas</span><em>Texto longo</em></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <p class="schema-legend">
+                    <i class="fa-solid fa-key k-pk" aria-hidden="true"></i> chave primária ·
+                    <i class="fa-solid fa-link k-fk" aria-hidden="true"></i> chave estrangeira ·
+                    <strong>1</strong> → <strong>*</strong> relacionamento de um para muitos
+                </p>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">As tabelas</h3>
+                    <p>
+                        O app usa duas listas principais do SharePoint: <code>BancoHorasOS</code> (a sigla
+                        "OS" vem de Ordem de Serviço), que armazena cada lançamento semanal vinculado ao
+                        empregado e ao serviço, e <code>Serviços</code>, o cadastro dos serviços disponíveis
+                        para lançamento. Cada registro de <code>BancoHorasOS</code> se relaciona a um serviço
+                        pelo campo <code>ID_Serviço</code>. O usuário logado vem do Office 365 Users, e todas as
+                        consultas filtram os lançamentos pelo e-mail do <code>Empregado</code>.
+                    </p>
+                    <p>
+                        A modelagem semanal (uma linha por serviço, com colunas de segunda a sábado) foi
+                        mantida do template. Ela foge da terceira forma normal, mas é prática no Power Apps
+                        porque reduz o número de registros e permite editar a semana inteira numa única
+                        linha. O domingo não tem coluna, então o lançamento cobre de segunda a sábado.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Coleções e cálculo em tempo real</h3>
+                    <p>
+                        Boa parte da experiência depende de coleções locais (<code>colBancoHoras</code>,
+                        <code>colHorasMes</code>, <code>colHorasAnoHome</code>, entre outras) recalculadas com
+                        <code>ClearCollect()</code>, <code>Filter()</code> e <code>Sum()</code>. Isso permite que
+                        barras de progresso, cards e totais sejam atualizados instantaneamente enquanto o usuário
+                        digita, sem precisar consultar o SharePoint a cada alteração. Os lançamentos só são
+                        gravados quando o usuário confirma o salvamento. A exclusão de registros já salvos, por
+                        outro lado, acontece direto no SharePoint, após uma confirmação.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Cópia da semana anterior</h3>
+                    <p>
+                        Para agilizar o preenchimento de semanas com rotina parecida, um botão abre um popup
+                        com os lançamentos da semana anterior. O usuário escolhe o que quer replicar (uma
+                        linha específica, um conjunto ou todas), confirma, e o app copia os valores para a
+                        semana atual como linhas ainda não salvas. O popup avisa quando algum serviço já
+                        existe na semana, e só depois do passo de salvar é que os dados são gravados.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Limites e validações</h3>
+                    <p>
+                        Antes de salvar, o app verifica se todas as linhas têm um serviço selecionado, se o mesmo
+                        serviço não aparece em duas linhas, se os campos de hora foram preenchidos, se contêm apenas
+                        números e se nenhum dia ultrapassa 8h ou a semana ultrapassa 40h somando todos os serviços.
+                        As regras ficam reunidas em um único ponto, usado tanto pelo botão Salvar Tudo quanto pelo
+                        aviso de saída, e cada violação gera uma notificação específica antes de bloquear o
+                        salvamento. Os dois limites são regras fixas no app e podem ser ajustados caso o contexto mude.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Gráfico dinâmico</h3>
+                    <p>
+                        O gráfico do resumo mensal é gerado montando, em tempo real, uma URL para a API do
+                        QuickChart: um gráfico de barras empilhadas por serviço, com cores e dados construídos via
+                        concatenação de texto em Power Fx e exibido diretamente em um controle de imagem. Vale
+                        registrar a ressalva: como os dados viajam na própria URL, esse tipo de solução só é
+                        adequada para protótipo. Em um cenário real, o caminho seria levar o resumo
+                        para o Power BI integrado ao app, sem enviar os dados na URL de um serviço externo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 6. DECISÕES TÉCNICAS E LIMITAÇÕES ═══════════ -->
+        <section class="project-section" id="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Decisões técnicas</p>
+                <h2 class="section-heading">Decisões técnicas e limitações</h2>
+
+                <div class="accordion">
+
+                    <details class="accordion-item" >
+                        <summary>Gráfico gerado pelo QuickChart</summary>
+                        <div class="accordion-body">
+                            <p>
+                                O gráfico do resumo mensal depende de um serviço público de terceiros e de conexão com a internet, e os dados viajam na URL da imagem. A cor de cada serviço vem do seu ID, em uma paleta de 12 cores, então com mais de 12 serviços as cores se repetem. Em produção, o caminho seria integrar o resumo ao Power BI.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Horas digitadas em campos de texto</summary>
+                        <div class="accordion-body">
+                            <p>
+                                Os dias da semana são caixas de texto, e a checagem de números só acontece ao salvar. Os cálculos convertem os valores com <code>Value()</code>. Em uma versão final, eu usaria colunas numéricas e um controle numérico, tratando vírgula e ponto decimal.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Lançamento de segunda a sábado</summary>
+                        <div class="accordion-body">
+                            <p>
+                                A lista não tem coluna de domingo, e todas as telas de horas vão de segunda a sábado.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Cadastro de serviços sem controle de acesso</summary>
+                        <div class="accordion-body">
+                            <p>
+                                Não há checagem de perfil nas telas: qualquer usuário pode criar ou editar serviços. Separar quem lança horas de quem administra o cadastro exigiria perfis de acesso nos dados, e não só na navegação.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Consultas e volume de dados</summary>
+                        <div class="accordion-body">
+                            <p>
+                                As telas carregam os lançamentos do usuário em coleções e filtram dentro do app. Com muitos registros, vale conferir a delegação e o limite de linhas do Power Apps.
+                            </p>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 7. O QUE AINDA PODE EVOLUIR ═══════════ -->
+        <section class="project-section" id="evolucoes" data-nav="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Próximas evoluções</p>
+                <h2 class="section-heading">O que ainda pode evoluir</h2>
+                <ul class="check-list">
+                    <li class="is-future">Adicionar outros tipos de lançamento além de serviço (férias, atestado, folga), com suas próprias regras de validação</li>
+                    <li class="is-future">Permitir exportar o resumo mensal em PDF ou Excel diretamente da tela de resumo</li>
+                    <li class="is-future">Levar o resumo mensal para o Power BI, integrado ao app, no lugar do gráfico via QuickChart</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 8. CRÉDITOS E REFERÊNCIAS ═══════════ -->
+        <section class="project-section" id="creditos">
+            <div class="section-inner">
+                <div class="credits-box">
+                    <p class="credits-title">Créditos e referências</p>
+                    <p class="credits-sub">Usados como base de estudo neste protótipo, não como colaboração direta no projeto.</p>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Templates e tutoriais em vídeo (YouTube)</p>
+                        <div class="credit-item"><span class="credit-what">Weekly Timesheet Power Apps Template (base do projeto)</span><span class="credit-who">April Dunnam</span></div>
+                    </div>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">APIs e serviços externos</p>
+                        <div class="credit-item"><span class="credit-what">Gráficos personalizados</span><span class="credit-who">QuickChart</span></div>
+                    </div>
+
+                    <p class="credits-sub">
+                        Dados utilizados: os dados exibidos na aplicação são fictícios e são utilizados exclusivamente
+                        para fins educacionais.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ VOLTAR ═══════════ -->
+        <div class="project-actions">
+            <a href="index.html#projects" class="btn-secondary btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para projetos
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <div id="footer_items">
+            <span id="copyright">&copy; 2026 Bruna Maia</span>
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/bruna-maia-dos-santos/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:bmaiads@gmail.com" aria-label="E-mail">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <span>Belém · Pará · Brasil</span>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="hidden" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="src/javascript/script.js"></script>
+    <script src="src/javascript/lightbox.js"></script>
+    <script src="src/javascript/erd.js"></script>
+    <script src="src/javascript/screens-viewer.js"></script>
+</body>
+</html>

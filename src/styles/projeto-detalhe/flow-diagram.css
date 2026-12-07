@@ -1,0 +1,56 @@
+/* ══════════════════════════════════════
+   FLOW-DIAGRAM.CSS — Arquitetura da solução
+   Usado em Viagens e Contratos
+   ══════════════════════════════════════ */
+
+.flow-diagram {
+    width: 100%;
+    max-width: 900px;
+    margin: 12px auto 0;
+    padding: 20px 0;
+}
+
+.flow-diagram svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.flow-box {
+    fill: var(--bg-card);
+    stroke: var(--overlay-secondary-border);
+    stroke-width: 1.5;
+}
+
+.flow-title {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 700;
+    fill: var(--text-primary);
+}
+
+.flow-sub {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 400;
+    fill: var(--text-secondary);
+}
+
+.flow-arrow {
+    stroke: var(--accent-secondary);
+    stroke-width: 1.5;
+    fill: none;
+}
+
+.flow-arrowhead {
+    fill: var(--accent-secondary);
+}
+
+@media screen and (max-width: 768px) {
+    .flow-diagram {
+        padding: 12px 0;
+    }
+
+    .flow-title { font-size: 14px; }
+    .flow-sub { font-size: 11px; }
+}

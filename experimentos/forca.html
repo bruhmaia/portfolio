@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Jogo da Forca em Power Apps · Bruna Maia</title>
+    <meta name="description" content="Jogo da Forca desenvolvido em Power Apps Canvas, com modos manual e automático, três níveis de dificuldade e normalização de caracteres em Power Fx." />
+    <meta name="author" content="Bruna Maia dos Santos" />
+    <link rel="canonical" href="https://bruhmaia.github.io/portfolio/experimentos/forca.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Jogo da Forca em Power Apps · Bruna Maia" />
+    <meta property="og:description" content="Jogo em Power Apps Canvas com modos manual e automático, três níveis de dificuldade e normalização de caracteres em Power Fx." />
+    <meta property="og:image" content="https://bruhmaia.github.io/portfolio/src/imagens/forca/telainicial.png" />
+    <meta property="og:image:alt" content="Tela inicial do Jogo da Forca em Power Apps" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://bruhmaia.github.io/portfolio/experimentos/forca.html" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jogo da Forca em Power Apps · Bruna Maia" />
+    <meta name="twitter:description" content="Jogo em Power Apps Canvas com modos manual e automático, três níveis de dificuldade e normalização de caracteres em Power Fx." />
+    <meta name="twitter:image" content="https://bruhmaia.github.io/portfolio/src/imagens/forca/telainicial.png" />
+
+    <!-- Theme color -->
+    <meta name="theme-color" content="#082A38" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Jogo da Forca",
+        "description": "Jogo da Forca em Power Apps Canvas, com modos manual e automático, três níveis de dificuldade e normalização de caracteres em Power Fx.",
+        "url": "https://bruhmaia.github.io/portfolio/experimentos/forca.html",
+        "author": {
+            "@type": "Person",
+            "name": "Bruna Maia dos Santos",
+            "url": "https://bruhmaia.github.io/portfolio/"
+        },
+        "about": ["Power Apps Canvas", "Game Development", "Power Fx", "Low-Code"]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../src/styles/styles.css" />
+    <link rel="stylesheet" href="../src/styles/header.css" />
+    <link rel="stylesheet" href="../src/styles/footer.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/hero.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/content.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/screens.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/credits.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/lightbox.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/experimentos.css" />
+</head>
+<body>
+
+    <a href="#content" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header>
+        <nav id="navbar" aria-label="Principal">
+            <a href="../index.html" class="logo">
+                <span class="logo-bruna">Bruna</span><span class="logo-maia">Maia</span>
+            </a>
+
+            <ul id="nav_list">
+                <li class="nav-item"><a href="#topo">Apresentação</a></li>
+                <li class="nav-item"><a href="#contexto">Contexto</a></li>
+                <li class="nav-item"><a href="#base-de-dados">Base de dados</a></li>
+                <li class="nav-item"><a href="#funcionalidades">Funcionalidades</a></li>
+                <li class="nav-item"><a href="#resultado">Telas</a></li>
+                <li class="nav-item"><a href="#processo">Processo</a></li>
+            </ul>
+
+            <a href="../experimentos.html" class="btn-curriculo btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
+            </a>
+
+            <button id="mobile_btn" aria-label="Abrir menu" aria-controls="nav_list" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+
+        <!-- ═══════════ HERO ═══════════ -->
+        <section class="project-hero" id="topo">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <p class="project-eyebrow">Experimento</p>
+                        <h1 class="project-title">Jogo da <span class="title-accent">Forca</span></h1>
+                        <p class="project-subtitle">
+                            Jogo da Forca desenvolvido no Power Apps Canvas, com modos manual e
+                            automático, três níveis de dificuldade e normalização de caracteres em Power Fx.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>Power Apps</span>
+                            <span>Game Development</span>
+                            <span>Power Fx</span>
+                            <span>Low-Code</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="app-visual">
+                            <div class="vimeo-container">
+                                <div style="padding:56.25% 0 0 0;position:relative;">
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1138351394?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0"
+                                        frameborder="0"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="Jogo da Forca, apresentação em vídeo"
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ CONTEXTO ═══════════ -->
+        <section class="project-section" id="contexto">
+            <div class="section-inner">
+                <div class="screen-item">
+                    <div class="context-text">
+                        <p class="section-label">Motivação</p>
+                        <h2 class="section-heading">Contexto</h2>
+                        <div class="section-body">
+                            <p>
+                                A ideia veio de um problema técnico que eu queria resolver: escrever uma palavra
+                                no Power Apps é fácil, mas comparar o que o jogador digita com o que está
+                                armazenado exige cuidado. "Casa", "CASA" e "casa" precisam ser a mesma coisa. E
+                                se o jogador escolher "coração", a letra C tem que casar tanto com o C quanto com
+                                o Ç. Esse tratamento de caracteres acabou sendo o núcleo do projeto. Sem ele, o
+                                jogo quebra na primeira palavra com acento.
+                            </p>
+                        </div>
+
+                        <div class="tech-highlights">
+                            <div class="tech-item">
+                                <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                                <span>100% em Power Apps</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                                <span>Lógica em Power Fx</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fa-solid fa-font" aria-hidden="true"></i>
+                                <span>Case-insensitive e sem acentos</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                                <span>Coleções dinâmicas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="screen-visual">
+                        <div class="app-visual">
+                            <div class="vimeo-container">
+                                <div style="padding:56.25% 0 0 0;position:relative;">
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1138348573?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0"
+                                        frameborder="0"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="Jogo da Forca, demonstração detalhada"
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ BASE DE DADOS E PREMISSAS ═══════════ -->
+        <section class="project-section" id="base-de-dados">
+            <div class="section-inner">
+                <p class="section-label">Sob o capô</p>
+                <h2 class="section-heading">A normalização de caracteres</h2>
+
+                <div class="data-block">
+                    <p>
+                        O núcleo do projeto é uma cadeia de <code>Substitute()</code> aninhados que converte a
+                        palavra secreta para maiúsculas sem acento. A ordem importa: primeiro o <code>Upper()</code>
+                        passa tudo para maiúsculas, e só depois os <code>Substitute()</code> trocam cada letra
+                        acentuada do português (Á, À, Â, Ã, É, Ê, Í, Ó, Ô, Õ, Ú e Ç) pela letra sem acento. O
+                        resultado é comparado com o que o jogador digita, que também passa por <code>Upper()</code>
+                        antes da checagem.
+                    </p>
+                </div>
+
+                <pre class="code-block"><code>Set(
+    varPalavraOculta;
+    Substitute(
+        Substitute(
+            Substitute(
+                Substitute(
+                    Substitute(
+                        Substitute(
+                            Substitute(
+                                Substitute(
+                                    Substitute(
+                                        Substitute(
+                                            Substitute(
+                                                Substitute(
+                                                    Upper(varPalavraOriginal);
+                                                    "Á"; "A");
+                                                "À"; "A");
+                                            "Â"; "A");
+                                        "Ã"; "A");
+                                    "É"; "E");
+                                "Ê"; "E");
+                            "Í"; "I");
+                        "Ó"; "O");
+                    "Ô"; "O");
+                "Õ"; "O");
+            "Ú"; "U");
+        "Ç"; "C")
+)</code></pre>
+
+                <div class="data-block">
+                    <p>
+                        Depois da normalização, o app monta duas coleções: <code>colLetras</code>, com cada letra
+                        da palavra (normalizada e original), e <code>colLetrasAdivinhadas</code>, que começa toda
+                        com underline e vai sendo preenchida conforme o jogador acerta. É essa segunda coleção que
+                        alimenta a exibição das letras na tela.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ FUNCIONALIDADES ═══════════ -->
+        <section class="project-section" id="funcionalidades">
+            <div class="section-inner">
+                <p class="section-label">Funcionalidades</p>
+                <h2 class="section-heading">O que o jogo tem</h2>
+
+                <div class="features-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-route" aria-hidden="true"></i>
+                        </div>
+                        <h3>Sistema dual de modos</h3>
+                        <p>Escolha entre modo manual, para palavras personalizadas, ou automático, com palavras pré-definidas por nível de dificuldade.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                        </div>
+                        <h3>Dificuldade progressiva</h3>
+                        <p>Três níveis com palavras de complexidade crescente, organizadas em coleções dinâmicas no Power Apps.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
+                        </div>
+                        <h3>Teclado virtual com normalização</h3>
+                        <p>Sistema que não diferencia maiúsculas de minúsculas e ignora acentos, com feedback visual imediato a cada tentativa.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                        </div>
+                        <h3>Chute estratégico</h3>
+                        <p>Opção de chutar a palavra completa: acertando ganha o jogo, errando perde imediatamente. Adiciona profundidade estratégica.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                        </div>
+                        <h3>Vidas e feedback visual</h3>
+                        <p>Seis vidas com representação visual da forca evoluindo a cada erro, dando feedback claro do progresso do jogo.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-code" aria-hidden="true"></i>
+                        </div>
+                        <h3>Tratamento de caracteres</h3>
+                        <p>Normalização de acentos e maiúsculas via <code>Substitute()</code> encadeado em Power Fx. Sem isso, o jogo quebra na primeira palavra com acento.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ RESULTADO — TELAS ═══════════ -->
+        <section class="project-section" id="resultado">
+            <div class="section-inner">
+                <p class="section-label">Resultado</p>
+                <h2 class="section-heading">Telas do jogo</h2>
+
+                <div class="screen-showcase">
+
+                    <!-- 1. Tela inicial -->
+                    <div class="screen-item">
+                        <div class="screen-visual">
+                            <div class="real-screenshot">
+                                <img src="../src/imagens/forca/telainicial.png"
+                                     alt="Tela inicial do Jogo da Forca com seleção entre modo manual e automático"
+                                     loading="lazy" />
+                                <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                        <div class="screen-info">
+                            <h3>Tela inicial</h3>
+                            <div class="screen-features">
+                                <div class="feature"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i><span>Seleção entre modo Manual e Automático</span></div>
+                                <div class="feature"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Acesso direto ao início do jogo</span></div>
+                            </div>
+                            <p>Interface inicial que direciona o jogador para a experiência preferida, com navegação simples e clara.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Modo Manual -->
+                    <div class="screen-item reverse">
+                        <div class="screen-visual">
+                            <div class="real-screenshot">
+                                <img src="../src/imagens/forca/manual.png"
+                                     alt="Modo Manual permitindo inserir palavra personalizada"
+                                     loading="lazy" />
+                                <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                        <div class="screen-info">
+                            <h3>Modo Manual</h3>
+                            <div class="screen-features">
+                                <div class="feature"><i class="fa-solid fa-keyboard" aria-hidden="true"></i><span>Input personalizado de palavras</span></div>
+                                <div class="feature"><i class="fa-solid fa-shield-alt" aria-hidden="true"></i><span>Validação de entrada (só letras)</span></div>
+                            </div>
+                            <p>Permite que os jogadores insiram suas próprias palavras, para partidas personalizadas ou competições entre amigos. Antes de começar, a palavra passa por validação (apenas letras, sem números ou símbolos).</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Modo Automático -->
+                    <div class="screen-item">
+                        <div class="screen-visual">
+                            <div class="real-screenshot">
+                                <img src="../src/imagens/forca/dificuldade.png"
+                                     alt="Modo Automático com seleção de três níveis de dificuldade progressiva"
+                                     loading="lazy" />
+                                <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                        <div class="screen-info">
+                            <h3>Modo Automático: seleção de nível</h3>
+                            <div class="screen-features">
+                                <div class="feature"><i class="fa-solid fa-chess-pawn" aria-hidden="true"></i><span>3 níveis de dificuldade</span></div>
+                                <div class="feature"><i class="fa-solid fa-random" aria-hidden="true"></i><span>Seleção aleatória por coleção</span></div>
+                            </div>
+                            <p>Sistema de níveis progressivos em que cada dificuldade tem uma coleção específica de palavras, das básicas às avançadas, sorteadas com <code>Shuffle()</code> a cada partida.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Resultado -->
+                    <div class="screen-item reverse">
+                        <div class="screen-visual">
+                            <div class="real-screenshot">
+                                <img src="../src/imagens/forca/resultado.png"
+                                     alt="Tela de resultado mostrando vitória ou derrota com opções de continuar"
+                                     loading="lazy" />
+                                <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                        <div class="screen-info">
+                            <h3>Tela de resultado</h3>
+                            <div class="screen-features">
+                                <div class="feature"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span>Feedback de vitória ou derrota</span></div>
+                                <div class="feature"><i class="fa-solid fa-redo" aria-hidden="true"></i><span>Opção de jogar novamente</span></div>
+                                <div class="feature"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Voltar ao menu principal</span></div>
+                            </div>
+                            <p>Tela final que mostra o resultado do jogo com animações visuais e opções para continuar jogando.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ PROCESSO ═══════════ -->
+        <section class="project-section" id="processo">
+            <div class="section-inner">
+                <p class="section-label">Processo</p>
+                <h2 class="section-heading">Como foi construído</h2>
+
+                <div class="process-steps">
+
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Estrutura de coleções</h3>
+                            <p>Três coleções de palavras (fácil, médio, difícil), cada uma com vocabulário próprio. O modo automático sorteia de uma delas com <code>Shuffle()</code>; o modo manual lê direto do campo digitado.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Normalização de caracteres</h3>
+                            <p>O maior obstáculo do projeto. Cada caractere acentuado exigia um <code>Substitute()</code> próprio, e testar palavra por palavra foi como descobri que faltavam casos. A cadeia final está documentada acima.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Máquina de estado do jogo</h3>
+                            <p>Vidas, tentativas e verificação de vitória/derrota são controladas por variáveis e coleções locais. O jogo não usa nenhum componente de estado nativo; tudo é recalculado a cada clique no teclado virtual.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Validação de entrada</h3>
+                            <p>O modo manual aceita apenas letras (<code>IsMatch</code> com regex). Se o usuário tentar salvar com números ou símbolos, aparece uma notificação e o campo é resetado.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ CRÉDITOS ═══════════ -->
+        <section class="project-section">
+            <div class="section-inner">
+                <div class="credits-box">
+                    <p class="credits-title">Créditos e referências</p>
+                    <p class="credits-sub">Usados como base de estudo neste experimento, não como colaboração direta no projeto.</p>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Ferramentas de apoio</p>
+                        <div class="credit-item"><span class="credit-what">Apoio pontual na revisão de fórmulas em Power Fx. A ideia do jogo, as decisões de mecânica e os testes foram meus</span><span class="credit-who">Claude</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ VOLTAR ═══════════ -->
+        <div class="project-actions">
+            <a href="../experimentos.html" class="btn-secondary btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para experimentos
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <div id="footer_items">
+            <span id="copyright">&copy; 2026 Bruna Maia</span>
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/bruna-maia-dos-santos/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:bmaiads@gmail.com" aria-label="E-mail">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <span>Belém · Pará · Brasil</span>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="hidden" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="../src/javascript/script.js"></script>
+    <script src="../src/javascript/lightbox.js"></script>
+</body>
+</html>

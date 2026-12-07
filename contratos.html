@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Gestão de Contratos · Bruna Maia</title>
+    <meta name="description" content="Gestão de Contratos: protótipo de estudo em Power Apps Canvas com SharePoint e Power Automate, por Bruna Maia dos Santos." />
+    <meta name="author" content="Bruna Maia dos Santos" />
+    <link rel="canonical" href="https://bruhmaia.github.io/portfolio/contratos.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Gestão de Contratos · Bruna Maia" />
+    <meta property="og:description" content="Protótipo em Power Apps Canvas para centralizar o cadastro e o acompanhamento de contratos, com dados estruturados no SharePoint e automações no Power Automate." />
+    <meta property="og:image" content="https://bruhmaia.github.io/portfolio/src/imagens/contratos/contratoshome.png" />
+    <meta property="og:image:alt" content="Tela inicial do app Gestão de Contratos" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://bruhmaia.github.io/portfolio/contratos.html" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gestão de Contratos · Bruna Maia" />
+    <meta name="twitter:description" content="Protótipo em Power Apps Canvas para centralizar o cadastro e o acompanhamento de contratos." />
+    <meta name="twitter:image" content="https://bruhmaia.github.io/portfolio/src/imagens/contratos/contratoshome.png" />
+
+    <meta name="theme-color" content="#082A38" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Gestão de Contratos",
+        "description": "Protótipo em Power Apps Canvas com SharePoint e Power Automate para centralizar cadastro, acompanhamento e automação de avisos de vencimento de contratos.",
+        "url": "https://bruhmaia.github.io/portfolio/contratos.html",
+        "author": {
+            "@type": "Person",
+            "name": "Bruna Maia dos Santos",
+            "url": "https://bruhmaia.github.io/portfolio/"
+        },
+        "about": ["Power Apps Canvas", "SharePoint", "Power Automate", "Low-Code"]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="src/styles/styles.css" />
+    <link rel="stylesheet" href="src/styles/header.css" />
+    <link rel="stylesheet" href="src/styles/footer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/hero.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/content.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens-viewer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/accordion.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/credits.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/lightbox.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/flow-diagram.css" />
+</head>
+<body>
+
+    <a href="#content" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header>
+        <nav id="navbar" aria-label="Principal">
+            <a href="index.html" class="logo">
+                <span class="logo-bruna">Bruna</span><span class="logo-maia">Maia</span>
+            </a>
+
+            <ul id="nav_list">
+                <li class="nav-item"><a href="#topo">Apresentação</a></li>
+                <li class="nav-item"><a href="#contexto">Contexto</a></li>
+                <li class="nav-item"><a href="#telas">Telas</a></li>
+                <li class="nav-item"><a href="#construcao">Construção</a></li>
+                <li class="nav-item"><a href="#decisoes">Decisões</a></li>
+</ul>
+
+            <a href="index.html#projects" class="btn-curriculo btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
+            </a>
+
+            <button id="mobile_btn" aria-label="Abrir menu" aria-controls="nav_list" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+
+        <!-- ═══════════ 1. HERO ═══════════ -->
+        <section class="project-hero" id="topo">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <p class="project-eyebrow">Projeto</p>
+                        <h1 class="project-title">Gestão de <span class="title-accent">Contratos</span></h1>
+                        <p class="project-subtitle">
+                            Protótipo desenvolvido no Power Apps Canvas para centralizar o cadastro e o
+                            acompanhamento de contratos de uma organização, com dados estruturados no SharePoint
+                            e automações no Power Automate.
+                        </p>
+                        <p class="hero-meta">
+                            <span class="meta-item">Protótipo de estudo</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">Power Apps Canvas</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">SharePoint</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">Power Automate</span>
+                        </p>
+                        <div class="project-tags">
+                            <span>Power Apps</span>
+                            <span>SharePoint</span>
+                            <span>Power Automate</span>
+                            <span>Office 365</span>
+                            <span>Low-Code</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="app-visual">
+                            <div class="vimeo-container">
+                                <div style="padding:56.25% 0 0 0;position:relative;">
+                                    <!-- sem loading="lazy": este vídeo fica acima da dobra -->
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1231098485?badge=0&autopause=0&player_id=0&app_id=58479"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="Gestão de Contratos, vídeo de apresentação">
+                                    </iframe>
+                                </div>
+                            </div>
+                            <p class="video-caption">Apresentação do app</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-summary" role="group" aria-label="Resumo do projeto">
+                    <div class="summary-item">
+                        <p class="summary-label">O problema</p>
+                        <p>Contratos espalhados entre pastas, planilhas e e-mails, sem visão de prazos e valores.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Minha contribuição</p>
+                        <p>Modelo com quatro listas relacionadas, regra de substituição, bloqueio de exclusão com vínculos, painéis de gestão e aviso de vencimento. A estrutura de documentos e a validação de CPF/CNPJ partiram de tutoriais.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Destaque técnico</p>
+                        <p>Substituir um contrato não apaga o anterior: o novo é gravado primeiro e só depois o antigo passa a obsoleto, preservando o histórico.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 2. CONTEXTO ═══════════ -->
+        <section class="project-section" id="contexto">
+            <div class="section-inner">
+                <div class="screen-item align-top">
+                    <div class="context-text">
+                        <p class="section-label">Motivação</p>
+                        <h2 class="section-heading">Contexto</h2>
+                        <div class="section-body">
+                            <p>
+                                Contratos de diferentes parceiros e departamentos costumam ficar espalhados entre
+                                pastas, planilhas e e-mails, dificultando o acompanhamento de documentos, prazos
+                                de vencimento e valores envolvidos. A proposta deste projeto foi explorar como
+                                centralizar esse controle em uma única aplicação, com visão facilitada tanto do
+                                panorama geral quanto dos detalhes de cada contrato.
+                            </p>
+                        </div>
+                        <div class="data-block">
+                            <h3 class="data-block-label">Papel e escopo</h3>
+                            <p>
+                                Projeto individual de estudo. Parti de tutoriais e referências online (listados nos
+                                créditos) e os adaptei ao caso de contratos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="screen-visual">
+                        <div class="app-visual">
+                            <div class="vimeo-container">
+                                <div style="padding:56.25% 0 0 0;position:relative;">
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1231098484?badge=0&autopause=0&player_id=0&app_id=58479"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="Gestão de Contratos, demonstração detalhada"
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            </div>
+                            <p class="video-caption">Demonstração detalhada das telas e funcionalidades</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 3. OBJETIVOS ═══════════ -->
+        <section class="project-section" id="objetivos" data-nav="contexto">
+            <div class="section-inner">
+                <p class="section-label">Propósito</p>
+                <h2 class="section-heading">Objetivos do projeto</h2>
+                <ul class="check-list">
+                    <li>Centralizar o cadastro de contratos, parceiros, departamentos e tipos de contrato</li>
+                    <li>Facilitar a visualização de contratos recentes e próximos do vencimento</li>
+                    <li>Evitar contratos duplicados no cadastro, com aviso e substituição que preserva o histórico, e cadastros de parceiros inválidos por validação</li>
+                    <li>Consolidar indicadores financeiros e de status por departamento e parceiro</li>
+                    <li>Permitir consulta, edição e envio dos dados do contrato por e-mail, com o anexo, direto pela interface</li>
+                    <li>Avisar automaticamente sobre vencimentos próximos, mesmo sem acesso ao app</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 4. TELAS DO APLICATIVO ═══════════ -->
+        <section class="project-section" id="telas">
+            <div class="section-inner">
+                <p class="section-label">Resultado</p>
+                <h2 class="section-heading">Telas do aplicativo</h2>
+
+                <div class="screens-toolbar">
+                    <div class="viewer-chips" role="group" aria-label="Filtrar telas por grupo">
+                        <button type="button" class="viewer-chip" data-filter="todas" aria-pressed="true">Todas</button>
+                        <button type="button" class="viewer-chip" data-filter="consulta" aria-pressed="false">Consulta</button>
+                        <button type="button" class="viewer-chip" data-filter="cadastro" aria-pressed="false">Cadastro</button>
+                        <button type="button" class="viewer-chip" data-filter="gestao" aria-pressed="false">Gestão</button>
+                    </div>
+                    <p class="viewer-count" aria-live="polite"></p>
+                </div>
+
+                <div class="screens-viewer">
+
+                    <div class="viewer-list" role="group" aria-label="Telas do aplicativo">
+                        <button type="button" class="viewer-item" data-target="tela-home" data-group="consulta"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</button>
+                        <button type="button" class="viewer-item" data-target="tela-lista" data-group="consulta"><i class="fa-solid fa-list" aria-hidden="true"></i>Contratos</button>
+                        <button type="button" class="viewer-item" data-target="tela-contratos-dep" data-group="consulta"><i class="fa-solid fa-folder-open" aria-hidden="true"></i>Contratos do Departamento</button>
+                        <button type="button" class="viewer-item" data-target="tela-contratos-parc" data-group="consulta"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Contratos do Parceiro</button>
+                        <button type="button" class="viewer-item" data-target="tela-detalhes" data-group="consulta"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Detalhes do Contrato</button>
+                        <button type="button" class="viewer-item" data-target="tela-tipo" data-group="cadastro"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>Tipo de Contrato</button>
+                        <button type="button" class="viewer-item" data-target="tela-departamento" data-group="cadastro"><i class="fa-solid fa-building" aria-hidden="true"></i>Departamento</button>
+                        <button type="button" class="viewer-item" data-target="tela-parceiro" data-group="cadastro"><i class="fa-solid fa-handshake" aria-hidden="true"></i>Parceiro</button>
+                        <button type="button" class="viewer-item" data-target="tela-novo" data-group="cadastro"><i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i>Novo Contrato</button>
+                        <button type="button" class="viewer-item" data-target="tela-ger-dep" data-group="gestao"><i class="fa-solid fa-sliders" aria-hidden="true"></i>Gerenciar Departamento</button>
+                        <button type="button" class="viewer-item" data-target="tela-ger-parc" data-group="gestao"><i class="fa-solid fa-user-gear" aria-hidden="true"></i>Gerenciar Parceiro</button>
+                    </div>
+
+                    <div class="screen-showcase">
+
+                        <!-- Home -->
+                        <div class="screen-item" id="tela-home">
+                            <div class="screen-visual">
+                                <button type="button" class="real-screenshot" aria-label="Ampliar tela: Home">
+                                    <img src="src/imagens/contratos/contratoshome.png" alt="Tela inicial do app Gestão de Contratos" loading="lazy" />
+                                    <span class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Home</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Saudação personalizada</span></div>
+                                    <div class="feature"><i class="fa-solid fa-calendar-week" aria-hidden="true"></i><span>Calendário semanal navegável</span></div>
+                                </div>
+                                <p>Portal de boas-vindas com os contratos adicionados recentemente e o painel "Próximos ao Vencimento", que lista os contratos ainda não vencidos por data, com "Faltam X dias" e cor conforme a proximidade (laranja até 5 dias, amarelo até 15, verde acima).</p>
+                                <p>O calendário avança e recua semana a semana, com destaque para o dia selecionado. O menu lateral recolhível dá acesso às demais telas.</p>
+                            </div>
+                        </div>
+
+                        <!-- Listagem geral -->
+                        <div class="screen-item" id="tela-lista" hidden>
+                            <div class="screen-visual">
+                                <button type="button" class="real-screenshot" aria-label="Ampliar tela: Contratos">
+                                    <img src="src/imagens/contratos/contratoslista.png" alt="Listagem geral de contratos com filtros" loading="lazy" />
+                                    <span class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Contratos</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-filter" aria-hidden="true"></i><span>Filtros por departamento, tipo, parceiro e prazo</span></div>
+                                    <div class="feature"><i class="fa-solid fa-arrow-up-wide-short" aria-hidden="true"></i><span>Vigentes primeiro, por vencimento</span></div>
+                                </div>
+                                <p>Tela central de consulta, em formato de tabela com número, tipo, versão, vencimento (com contagem de dias e cor), status (Vigente, Vencido ou Obsoleto), parceiro e responsável. O campo "Vence nos próximos X dias" limita a lista pelo prazo, o botão Limpar zera os filtros e cada linha leva aos detalhes completos.</p>
+                            </div>
+                        </div>
+
+                        <!-- Contratos do Departamento -->
+                        <div class="screen-item" id="tela-contratos-dep" hidden>
+                            <div class="screen-visual">
+                                <button type="button" class="real-screenshot" aria-label="Ampliar tela: Contratos do Departamento">
+                                    <img src="src/imagens/contratos/contratosdepartamentoarquivos.png" alt="Contratos de um departamento com preview do PDF" loading="lazy" />
+                                    <span class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Contratos do Departamento</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><span>Alternância entre tabela e lista</span></div>
+                                    <div class="feature"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Preview do PDF e envio por e-mail</span></div>
+                                </div>
+                                <p>Já escopada pelo departamento de origem. Alterna entre tabela e lista de cards, busca por número e filtra por tipo, parceiro e status. Na lista, o card selecionado abre o PDF anexado em um preview ao lado, com botões para enviar os dados por e-mail e abrir os detalhes.</p>
+                            </div>
+                        </div>
+
+                        <!-- Contratos do Parceiro -->
+                        <div class="screen-item" id="tela-contratos-parc" hidden>
+                            <div class="screen-visual">
+                                <button type="button" class="real-screenshot" aria-label="Ampliar tela: Contratos do Parceiro">
+                                    <img src="src/imagens/contratos/contratosparceirodetalhes.png" alt="Contratos de um parceiro com preview do PDF" loading="lazy" />
+                                    <span class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Contratos do Parceiro</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span>Escopo pelo parceiro selecionado</span></div>
+                                    <div class="feature"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><span>Mesma estrutura da tela do departamento</span></div>
+                                </div>
+                                <p>Mesma estrutura da tela de contratos do departamento (tabela, lista, preview do PDF e busca), agora a partir do parceiro, com filtros por tipo, departamento e status.</p>
+                            </div>
+                        </div>
+
+                        <!-- Detalhes -->
+                        <div class="screen-item" id="tela-detalhes" hidden>
+                            <div class="screen-visual">
+                                <button type="button" class="real-screenshot" aria-label="Ampliar tela: Detalhes do Contrato">
+                                    <img src="src/imagens/contratos/contratosdetalhes.png" alt="Detalhes do contrato com edição e visualizador de PDF" loading="lazy" />
+                                    <span class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Detalhes do Contrato</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-toggle-on" aria-hidden="true"></i><span>Alternância entre visualização e edição</span></div>
+                                    <div class="feature"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Visualizador de PDF integrado</span></div>
+                                </div>
+                                <p>Detalhe de um contrato específico, com visualização e edição no próprio formulário, exclusão com confirmação, envio dos dados e do anexo por e-mail e visualizador de PDF no painel de preview. Um popup dedicado permite baixar o arquivo anexado.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tipo -->
+                        <div class="screen-item" id="tela-tipo" hidden>
+                            <div class="screen-visual">
+                                <button type="button" class="real-screenshot" aria-label="Ampliar tela: Tipo de Contrato">
+                                    <img src="src/imagens/contratos/contratostipo.png" alt="Tela de cadastro de tipos de contrato" loading="lazy" />
+                                    <span class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Tipo de Contrato</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-icons" aria-hidden="true"></i><span>Ícone gerado a partir de um SVG</span></div>
+                                    <div class="feature"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Busca por nome</span></div>
+                                </div>
+                                <p>Cadastro e consulta dos tipos de contrato em uma galeria de cards. O formulário abre ao lado da lista (nome, descrição e código SVG) e o ícone exibido nos contratos é gerado do SVG colado. O app avisa e impede o salvamento quando já existe um tipo com o mesmo nome.</p>
+                            </div>
+                        </div>
+
+                        <!-- Departamento -->
+                        <div class="screen-item" id="tela-departamento" hidden>
+                            <div class="screen-visual">
+                                <button type="button" class="real-screenshot" aria-label="Ampliar tela: Departamento">
+                                    <img src="src/imagens/contratos/contratosdepartamento.png" alt="Tela de cadastro de departamentos" loading="lazy" />
+                                    <span class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Departamento</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><span>Responsável, e-mail e ícone</span></div>
+                                    <div class="feature"><i class="fa-solid fa-grip" aria-hidden="true"></i><span>Cards coloridos com atalhos</span></div>
+                                </div>
+                                <p>Cadastro e consulta dos departamentos em cards coloridos, com busca por nome. O formulário reúne nome, descrição, responsável, e-mail do responsável e SVG do ícone, com o mesmo aviso de duplicidade. Cada card tem atalhos para editar e para ver os contratos do departamento.</p>
+                            </div>
+                        </div>
+
+                        <!-- Parceiro -->
+                        <div class="screen-item" id="tela-parceiro" hidden>
+                            <div class="screen-visual">
+                                <button type="button" class="real-screenshot" aria-label="Ampliar tela: Parceiro">
+                                    <img src="src/imagens/contratos/contratosparceiro.png" alt="Cadastro de parceiro com validação de CPF/CNPJ" loading="lazy" />
+                                    <span class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Parceiro</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span>CPF/CNPJ com máscara e dígitos verificadores</span></div>
+                                    <div class="feature"><i class="fa-solid fa-envelope-circle-check" aria-hidden="true"></i><span>Validação de e-mail e máscara de telefone</span></div>
+                                </div>
+                                <p>Cadastro e consulta de parceiros em cards, com busca por nome. Nome, CPF/CNPJ e e-mail são obrigatórios e o botão Salvar só é liberado com tudo válido, para reduzir erros antes que o registro seja salvo.</p>
+                            </div>
+                        </div>
+
+                        <!-- Novo Contrato -->
+                        <div class="screen-item" id="tela-novo" hidden>
+                            <div class="screen-visual">
+                                <button type="button" class="real-screenshot" aria-label="Ampliar tela: Novo Contrato">
+                                    <img src="src/imagens/contratos/contratosnovo.png" alt="Formulário de cadastro de novo contrato" loading="lazy" />
+                                    <span class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Novo Contrato</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Atalhos para os cadastros de departamento, tipo e parceiro</span></div>
+                                    <div class="feature"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Aviso e substituição de contrato duplicado</span></div>
+                                </div>
+                                <p>Formulário principal, com comboboxes de tipo, departamento e parceiro já cadastrados e botões no topo que levam às telas de cadastro quando a opção não existe. Ao salvar, o app verifica se há contrato ativo com a mesma combinação e, se houver, pergunta se deve substituí-lo. Ao lado, os contratos adicionados recentemente.</p>
+                            </div>
+                        </div>
+
+                        <!-- Gerenciar Departamento -->
+                        <div class="screen-item" id="tela-ger-dep" hidden>
+                            <div class="screen-visual">
+                                <button type="button" class="real-screenshot" aria-label="Ampliar tela: Gerenciar Departamento">
+                                    <img src="src/imagens/contratos/contratosdepartamentoeditar.png" alt="Painel de gerenciamento do departamento" loading="lazy" />
+                                    <span class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Gerenciar Departamento</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>Edição e exclusão do registro</span></div>
+                                    <div class="feature"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>KPIs, pizza receita x despesa e barras por parceiro</span></div>
+                                </div>
+                                <p>Reúne a edição dos dados cadastrais (com exclusão bloqueada enquanto houver contratos vinculados) e o acompanhamento dos contratos do departamento. Quatro indicadores mostram total, ativos, inativos e os que vencem em 30 dias, e um gráfico de pizza compara receitas e despesas, ao lado do saldo financeiro e de uma galeria de barras por parceiro.</p>
+                            </div>
+                        </div>
+
+                        <!-- Gerenciar Parceiro -->
+                        <div class="screen-item" id="tela-ger-parc" hidden>
+                            <div class="screen-visual">
+                                <button type="button" class="real-screenshot" aria-label="Ampliar tela: Gerenciar Parceiro">
+                                    <img src="src/imagens/contratos/contratosparceiroarquivo.png" alt="Painel de gerenciamento do parceiro" loading="lazy" />
+                                    <span class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+                                </button>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Gerenciar Parceiro</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>Edição com as mesmas validações</span></div>
+                                    <div class="feature"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>KPIs e distribuição por departamento</span></div>
+                                </div>
+                                <p>Edição do parceiro com as validações de documento e e-mail, exclusão bloqueada enquanto houver contratos vinculados, os mesmos indicadores e gráfico de pizza da tela de departamento e uma galeria de barras com a distribuição dos contratos entre os departamentos.</p>
+                            </div>
+                        </div>
+
+                    </div><!-- /screen-showcase -->
+                </div><!-- /screens-viewer -->
+            </div>
+        </section>
+
+<!-- ═══════════ 5. CONSTRUÇÃO: ARQUITETURA ═══════════ -->
+        <section class="project-section" id="construcao">
+            <div class="section-inner">
+                <p class="section-label">Arquitetura</p>
+                <h2 class="section-heading">Como as peças se conectam</h2>
+
+                <div class="flow-diagram">
+                    <svg viewBox="0 0 900 290" xmlns="http://www.w3.org/2000/svg"
+                         role="img"
+                         aria-label="Power Apps lê e grava nas listas do SharePoint, envia e-mails pelo Office 365 Outlook e monta gráficos com o Quick Charts. O Power Automate consulta o SharePoint e envia os avisos de vencimento pelo Outlook.">
+
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="8"
+                                    refX="9" refY="4" orient="auto">
+                                <polygon points="0 0, 10 4, 0 8" class="flow-arrowhead" />
+                            </marker>
+                        </defs>
+
+                        <rect x="20" y="30" width="240" height="100" rx="10" class="flow-box" />
+                        <text x="140" y="70" text-anchor="middle" class="flow-title">Power Apps</text>
+                        <text x="140" y="98" text-anchor="middle" class="flow-sub">Interface</text>
+
+                        <line x1="270" y1="80" x2="320" y2="80" class="flow-arrow" marker-end="url(#arrowhead)" />
+
+                        <rect x="330" y="30" width="240" height="100" rx="10" class="flow-box" />
+                        <text x="450" y="70" text-anchor="middle" class="flow-title">SharePoint</text>
+                        <text x="450" y="98" text-anchor="middle" class="flow-sub">4 listas · Anexos</text>
+
+                        <line x1="580" y1="70" x2="640" y2="70" class="flow-arrow" marker-end="url(#arrowhead)" />
+                        <line x1="640" y1="92" x2="580" y2="92" class="flow-arrow" marker-end="url(#arrowhead)" />
+
+                        <rect x="650" y="30" width="230" height="100" rx="10" class="flow-box" />
+                        <text x="765" y="70" text-anchor="middle" class="flow-title">Power Automate</text>
+                        <text x="765" y="98" text-anchor="middle" class="flow-sub">Avisos de vencimento</text>
+
+                        <rect x="20" y="190" width="240" height="80" rx="10" class="flow-box" />
+                        <text x="140" y="226" text-anchor="middle" class="flow-title">Quick Charts</text>
+                        <text x="140" y="252" text-anchor="middle" class="flow-sub">Gráficos de pizza</text>
+                        <line x1="140" y1="136" x2="140" y2="184" class="flow-arrow" marker-end="url(#arrowhead)" />
+
+                        <rect x="330" y="190" width="240" height="80" rx="10" class="flow-box" />
+                        <text x="450" y="226" text-anchor="middle" class="flow-title">Office 365 Outlook</text>
+                        <text x="450" y="252" text-anchor="middle" class="flow-sub">E-mails</text>
+                        <line x1="240" y1="136" x2="370" y2="184" class="flow-arrow" marker-end="url(#arrowhead)" />
+                        <line x1="700" y1="136" x2="530" y2="184" class="flow-arrow" marker-end="url(#arrowhead)" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 6. CONSTRUÇÃO: BASE DE DADOS E PREMISSAS ═══════════ -->
+        <section class="project-section" id="base-de-dados" data-nav="construcao">
+            <div class="section-inner">
+                <p class="section-label">Base de dados e premissas</p>
+                <h2 class="section-heading">Como a estrutura foi pensada</h2>
+
+                <div class="model-scroll">
+                    <div class="model" id="model"
+                         data-relations="pk-tipo:fk-tipo,pk-parc:fk-parc,pk-dep:fk-dep"
+                         aria-label="Modelo de dados: Contratos se relaciona com TipoContrato, Parceiro e Departamentos">
+
+                        <svg class="model-lines" id="model-lines" aria-hidden="true"></svg>
+
+                        <div class="m-col">
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> TipoContrato</div>
+                                <ul class="m-fields">
+                                    <li id="pk-tipo" class="is-fk"><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Título</span><em>Texto</em></li>
+                                    <li><span>Descrição</span><em>Texto longo</em></li>
+                                    <li><span>SVG</span><em>Texto longo</em></li>
+                                    <li><span>IconSVG</span><em>Texto longo</em></li>
+                                </ul>
+                            </div>
+
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> Parceiro</div>
+                                <ul class="m-fields">
+                                    <li id="pk-parc" class="is-fk"><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Título</span><em>Texto</em></li>
+                                    <li><span>CNPJ/CPF</span><em>Texto</em></li>
+                                    <li><span>Email</span><em>Texto</em></li>
+                                    <li><span>Telefone</span><em>Texto</em></li>
+                                    <li><span>Endereço</span><em>Texto</em></li>
+                                    <li><span>Logo</span><em>Texto / Link</em></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="m-col">
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> Contratos</div>
+                                <ul class="m-fields">
+                                    <li><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Título (N° do contrato)</span><em>Texto</em></li>
+                                    <li id="fk-tipo" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_TipoContrato</span><em>Número</em></li>
+                                    <li id="fk-parc" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_Parceiro</span><em>Número</em></li>
+                                    <li id="fk-dep" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_Departamento</span><em>Número</em></li>
+                                    <li><span>Valor</span><em>Número</em></li>
+                                    <li><span>TipoFinanceiro</span><em>Escolha</em></li>
+                                    <li><span>Início</span><em>Data</em></li>
+                                    <li><span>Fim</span><em>Data</em></li>
+                                    <li><span>VersãoContrato</span><em>Número</em></li>
+                                    <li><span>Obsoleto</span><em>Sim/Não</em></li>
+                                    <li><span>Anexos</span><em>Anexo</em></li>
+                                    <li><span>Descrição</span><em>Texto longo</em></li>
+                                    <li><span>Responsável</span><em>Texto</em></li>
+                                    <li><span>Email</span><em>Texto</em></li>
+                                    <li><span>Criado</span><em>Data e hora</em></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="m-col">
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> Departamentos</div>
+                                <ul class="m-fields">
+                                    <li id="pk-dep" class="is-fk"><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Projeto</span><em>Texto</em></li>
+                                    <li><span>Descrição</span><em>Texto longo</em></li>
+                                    <li><span>SVG</span><em>Texto longo</em></li>
+                                    <li><span>IconSVG</span><em>Texto longo</em></li>
+                                    <li><span>Responsável</span><em>Texto</em></li>
+                                    <li><span>Email do Responsável</span><em>Texto</em></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <p class="schema-legend">
+                    <i class="fa-solid fa-key k-pk" aria-hidden="true"></i> chave primária ·
+                    <i class="fa-solid fa-link k-fk" aria-hidden="true"></i> chave estrangeira ·
+                    <strong>1</strong> → <strong>*</strong> relacionamento de um para muitos
+                </p>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">As tabelas</h3>
+                    <p>
+                        O app é construído sobre quatro listas do SharePoint (<code>Contratos</code>,
+                        <code>Departamentos</code>, <code>Parceiro</code> e <code>TipoContrato</code>), relacionadas
+                        por ID. No formulário, todo contrato exige tipo, departamento, número e datas de início e fim, e o parceiro é opcional. Só a coluna <code>Obsoleto</code> é gravada; o status "Vigente" ou "Vencido" é calculado pela data de fim.
+                    </p>
+                    <p>
+                        A integração externa é com o Office 365 Outlook, usado no envio de e-mails com o anexo do contrato.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">A regra de substituição de contratos</h3>
+                    <p>
+                        Ao cadastrar um contrato com a mesma combinação de Departamento + Tipo de Contrato + Parceiro
+                        de um contrato ativo, o app pergunta se o usuário deseja substituí-lo. Se confirmado, o
+                        anterior é marcado como obsoleto e o novo passa a ser o vigente, preservando o histórico
+                        em vez de sobrescrever o registro.
+                    </p>
+                    <p>A mesma regra vale na edição, que não deixa dois contratos vigentes com a mesma combinação. O anterior só é marcado como obsoleto depois que o novo é gravado, para que uma falha no cadastro não deixe o departamento sem contrato vigente.</p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Validações no cadastro</h3>
+                    <p>
+                        <strong>Parceiros:</strong> o CPF/CNPJ recebe máscara enquanto o usuário digita e é validado
+                        pelos dígitos verificadores (sequências repetidas são recusadas). O e-mail é conferido por
+                        regex e o telefone ganha máscara de fixo ou celular, sem validação. O botão Salvar só é
+                        liberado com tudo válido.
+                    </p>
+                    <p>
+                        <strong>Departamentos, tipos de contrato e parceiros:</strong> não podem ser cadastrados com um
+                        nome que já existe, uma verificação simples que não reconhece variações como "TI" e
+                        "Tecnologia da Informação", mas já evita duplicidades óbvias.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Indicadores</h3>
+                    <p>
+                        As telas de gerenciamento de departamento e de parceiro trazem KPIs (total, ativos, inativos
+                        e vencendo em 30 dias), gráfico de pizza de receita x despesa, saldo financeiro e uma
+                        galeria de barras com a distribuição dos contratos. Combinam Quick Charts e galerias
+                        nativas do Power Apps.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Automação de avisos de vencimento</h3>
+                    <p>
+                        Um fluxo no Power Automate roda periodicamente para identificar contratos que vencem nos
+                        próximos 30 dias e envia um e-mail automático para cada um encontrado, sem depender de
+                        alguém abrir o app. O prazo de 30 dias é configurável no fluxo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 7. DECISÕES TÉCNICAS E LIMITAÇÕES ═══════════ -->
+        <section class="project-section" id="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Decisões técnicas</p>
+                <h2 class="section-heading">Decisões técnicas e limitações</h2>
+
+                <div class="accordion">
+
+                    <details class="accordion-item">
+                        <summary>Ícones dos cadastros a partir de SVG colado</summary>
+                        <div class="accordion-body">
+                            <p>
+                                Tipos de contrato e departamentos recebem o código SVG de um ícone colado pelo usuário.
+                                Antes de gravar, o app normaliza esse código: garante o atributo de cor, troca as aspas para
+                                que ele caiba em uma URL de imagem e guarda a versão tratada em uma coluna própria. Na
+                                exibição, a cor é trocada conforme o contexto (branco nos cards, a cor do alerta nos
+                                vencimentos), então o mesmo ícone serve para a tela toda sem depender de arquivos de imagem.
+                            </p>
+                        </div>
+                    </details>
+                    <details class="accordion-item">
+                        <summary>Preview e download do PDF sem sair do app</summary>
+                        <div class="accordion-body">
+                            <p>
+                                Nas telas de contratos do departamento e do parceiro, o PDF do contrato selecionado aparece
+                                em um visualizador ao lado da lista, e na tela de detalhes ele fica junto do formulário.
+                                Para baixar, um pop-up exibe o anexo com o controle de anexos do Power Apps. Assim a pessoa
+                                confere e baixa o documento sem precisar abrir a lista do SharePoint nem procurar o arquivo
+                                em outra pasta.
+                            </p>
+                        </div>
+                    </details>
+                    <details class="accordion-item">
+                        <summary>Exclusão bloqueada quando há vínculos</summary>
+                        <div class="accordion-body">
+                            <p>
+                                Como as listas se relacionam por ID e não por coluna de pesquisa, o SharePoint não impede
+                                que um departamento ou parceiro com contratos seja apagado. O app faz essa checagem antes de
+                                excluir e pede confirmação, para que nenhum contrato fique apontando para um cadastro que
+                                não existe mais.
+                            </p>
+                        </div>
+                    </details>
+                    <details class="accordion-item">
+                        <summary>Gráfico de receita e despesa via QuickChart</summary>
+                        <div class="accordion-body">
+                            <p>
+                                O gráfico de pizza das telas de gerenciamento é gerado pelo QuickChart, um serviço externo
+                                que recebe os valores pela URL da imagem. Foi a forma de ter um gráfico com boa aparência
+                                sem licença adicional. Em produção, eu levaria os indicadores para o Power BI integrado ao
+                                app, sem enviar dados para um serviço de fora.
+                            </p>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 8. O QUE AINDA PODE EVOLUIR ═══════════ -->
+        <section class="project-section" id="evolucoes" data-nav="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Próximas evoluções</p>
+                <h2 class="section-heading">O que ainda pode evoluir</h2>
+                <ul class="check-list">
+                    <li class="is-future">Criar um fluxo de aprovação no Power Automate, para que um contrato só passe a vigente depois de aprovado pelo responsável do departamento</li>
+                    <li class="is-future">Registrar aditivos e versões como histórico do mesmo contrato, com uma linha do tempo das alterações</li>
+                    <li class="is-future">Arquivar departamentos e parceiros sem uso em vez de apenas bloquear a exclusão, mantendo o histórico disponível para consulta</li>
+                    <li class="is-future">Levar os indicadores para um painel no Power BI, com valores por departamento e vencimentos por mês</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 9. CRÉDITOS E REFERÊNCIAS ═══════════ -->
+        <section class="project-section" id="creditos">
+            <div class="section-inner">
+                <div class="credits-box">
+                    <p class="credits-title">Créditos e referências</p>
+                    <p class="credits-sub">Usados como base de estudo neste protótipo, não como colaboração direta no projeto.</p>
+                    <div class="credits-group">
+                        <p class="credits-group-title">Tutoriais em vídeo (YouTube)</p>
+                        <div class="credit-item"><span class="credit-what">Validação de dados: máscara e dígitos verificadores de CPF/CNPJ e e-mail</span><span class="credit-who">Reza Dorrani</span></div>
+                        <div class="credit-item"><span class="credit-what">Aplicativo de gestão de documentos: estrutura geral, anexos e preview do PDF</span><span class="credit-who">Mundo Power</span></div>
+                        <div class="credit-item"><span class="credit-what">Gráficos com galeria: barras por parceiro e departamento</span><span class="credit-who">Power Templates</span></div>
+                        <div class="credit-item"><span class="credit-what">Quick Charts no Power Apps: gráfico de receita e despesa</span><span class="credit-who">Power Platform Rodriguez</span></div>
+                    </div>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Componentes e recursos prontos</p>
+                        <div class="credit-item"><span class="credit-what">Ilustrações</span><span class="credit-who">Storyset by Freepik</span></div>
+                    </div>
+
+                    <p class="credits-sub">
+                        Dados utilizados: os dados exibidos na aplicação são fictícios ou provenientes de bases públicas,
+                        como a Prefeitura de Belém, e são utilizados exclusivamente para fins educacionais.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ VOLTAR ═══════════ -->
+        <div class="project-actions">
+            <a href="index.html#projects" class="btn-secondary btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para projetos
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <div id="footer_items">
+            <span id="copyright">&copy; 2026 Bruna Maia</span>
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/bruna-maia-dos-santos/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:bmaiads@gmail.com" aria-label="E-mail">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <span>Belém · Pará · Brasil</span>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="hidden" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="src/javascript/script.js"></script>
+    <script src="src/javascript/lightbox.js"></script>
+    <script src="src/javascript/erd.js"></script>
+    <script src="src/javascript/screens-viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Jogo da Velha em Power Apps · Bruna Maia</title>
+    <meta name="description" content="Jogo da Velha desenvolvido em Power Apps Canvas, com modo duelo para dois jogadores e modo automático com três níveis de dificuldade." />
+    <meta name="author" content="Bruna Maia dos Santos" />
+    <link rel="canonical" href="https://bruhmaia.github.io/portfolio/experimentos/jogovelha.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Jogo da Velha em Power Apps · Bruna Maia" />
+    <meta property="og:description" content="Jogo da Velha em Power Apps Canvas com modo duelo para dois jogadores, modo automático com 3 dificuldades e 3 temas visuais." />
+    <meta property="og:image" content="https://bruhmaia.github.io/portfolio/src/imagens/jogovelha/telainicialvelha.png" />
+    <meta property="og:image:alt" content="Tela inicial do Jogo da Velha em Power Apps" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://bruhmaia.github.io/portfolio/experimentos/jogovelha.html" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jogo da Velha em Power Apps · Bruna Maia" />
+    <meta name="twitter:description" content="Jogo da Velha em Power Apps Canvas, mobile-first, com duelo e adversário automático." />
+    <meta name="twitter:image" content="https://bruhmaia.github.io/portfolio/src/imagens/jogovelha/telainicialvelha.png" />
+
+    <!-- Theme color -->
+    <meta name="theme-color" content="#082A38" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Jogo da Velha",
+        "description": "Jogo da Velha em Power Apps Canvas, com modo duelo para dois jogadores, modo automático com três níveis de dificuldade e três temas visuais personalizáveis.",
+        "url": "https://bruhmaia.github.io/portfolio/experimentos/jogovelha.html",
+        "author": {
+            "@type": "Person",
+            "name": "Bruna Maia dos Santos",
+            "url": "https://bruhmaia.github.io/portfolio/"
+        },
+        "about": ["Power Apps Canvas", "Game Development", "Mobile First", "Power Fx"]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../src/styles/styles.css" />
+    <link rel="stylesheet" href="../src/styles/header.css" />
+    <link rel="stylesheet" href="../src/styles/footer.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/hero.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/content.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/screens.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/credits.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/lightbox.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/mobile.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/experimentos.css" />
+</head>
+<body>
+
+    <a href="#content" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header>
+        <nav id="navbar" aria-label="Principal">
+            <a href="../index.html" class="logo">
+                <span class="logo-bruna">Bruna</span><span class="logo-maia">Maia</span>
+            </a>
+
+            <ul id="nav_list">
+                <li class="nav-item"><a href="#topo">Apresentação</a></li>
+                <li class="nav-item"><a href="#contexto">Contexto</a></li>
+                <li class="nav-item"><a href="#funcionalidades">Funcionalidades</a></li>
+                <li class="nav-item"><a href="#resultado">Telas</a></li>
+                <li class="nav-item"><a href="#processo">Processo</a></li>
+            </ul>
+
+            <a href="../experimentos.html" class="btn-curriculo btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
+            </a>
+
+            <button id="mobile_btn" aria-label="Abrir menu" aria-controls="nav_list" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+
+        <!-- ═══════════ HERO ═══════════ -->
+        <section class="project-hero" id="topo">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <p class="project-eyebrow">Experimento</p>
+                        <h1 class="project-title">Jogo da <span class="title-accent">Velha</span></h1>
+                        <p class="project-subtitle">
+                            Jogo da Velha desenvolvido no Power Apps Canvas, com modo duelo para dois jogadores no mesmo aparelho,
+                            modo automático com três níveis de dificuldade e três temas visuais personalizáveis.
+                            Pensado desde o início para rodar em celular.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>Power Apps</span>
+                            <span>Game Development</span>
+                            <span>Mobile First</span>
+                            <span>Power Fx</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="app-visual">
+                            <div class="mobile-video-frame">
+                                <div style="padding:177.78% 0 0 0;position:relative;">
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1138726855?badge=0&autopause=0&player_id=0&app_id=58479&title=0&byline=0&portrait=0"
+                                        frameborder="0"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="Jogo da Velha, apresentação em vídeo"
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ CONTEXTO ═══════════ -->
+        <section class="project-section" id="contexto">
+            <div class="section-inner">
+                <div class="screen-item align-top">
+                    <div class="context-text">
+                        <p class="section-label">Motivação</p>
+                        <h2 class="section-heading">Contexto</h2>
+                        <div class="section-body">
+                            <p>
+                                Jogo da Velha tem regra simples, mas um desafio técnico específico: fazer o
+                                Power Apps "jogar" contra o usuário. Não existe função pronta de adversário
+                                automático na plataforma, então cada nível de dificuldade precisou ser escrito
+                                como regra explícita em Power Fx. Aleatório no fácil, defesa no médio, e busca
+                                por vitória combinada com defesa no difícil.
+                            </p>
+                            <p>
+                                Junto disso, o projeto também explora outra parte da plataforma: alternância
+                                dinâmica de tema em tempo de execução, com três conjuntos de símbolos visuais
+                                que podem ser trocados durante a partida sem resetar o tabuleiro.
+                            </p>
+                        </div>
+
+                        <div class="tech-highlights">
+                            <div class="tech-item">
+                                <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                                <span>Design mobile-first</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fa-solid fa-robot" aria-hidden="true"></i>
+                                <span>Adversário automático em Power Fx</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                                <span>3 temas visuais dinâmicos</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                                <span>Duelo no mesmo aparelho</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="screen-visual">
+                        <div class="mobile-video-frame">
+                            <div style="padding:177.78% 0 0 0;position:relative;">
+                                <iframe
+                                    src="https://player.vimeo.com/video/1139507299?badge=0&autopause=0&player_id=0&app_id=58479"
+                                    frameborder="0"
+                                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                    title="Jogo da Velha, demonstração detalhada"
+                                    loading="lazy">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ FUNCIONALIDADES ═══════════ -->
+        <section class="project-section" id="funcionalidades">
+            <div class="section-inner">
+                <p class="section-label">Funcionalidades</p>
+                <h2 class="section-heading">O que o jogo tem</h2>
+
+                <div class="features-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-users" aria-hidden="true"></i>
+                        </div>
+                        <h3>Modo duelo para dois jogadores</h3>
+                        <p>Jogo tradicional para dois jogadores no mesmo dispositivo, alternando entre X e O a cada turno.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-robot" aria-hidden="true"></i>
+                        </div>
+                        <h3>Adversário automático com 3 dificuldades</h3>
+                        <p>Fácil com movimentos aleatórios, médio com estratégia defensiva e difícil com busca por vitória combinada com defesa.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                        </div>
+                        <h3>Temas personalizáveis</h3>
+                        <p>Clássico com X e O, Astral com Sol e Estrela, e Estações com Floco de Neve e Folhas de Outono.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                        </div>
+                        <h3>Detecção de vitória, empate e derrota</h3>
+                        <p>Verificação automática ao final de cada jogada, com feedback visual imediato.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                        </div>
+                        <h3>Interface mobile</h3>
+                        <p>Layout pensado para celular, com navegação simples e áreas de toque dimensionadas para o dedo.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-sync" aria-hidden="true"></i>
+                        </div>
+                        <h3>Troca de tema em tempo real</h3>
+                        <p>Alternância dinâmica entre temas visuais durante a partida, sem resetar o tabuleiro nem o placar.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ RESULTADO — TELAS ═══════════ -->
+        <section class="project-section" id="resultado">
+            <div class="section-inner">
+                <p class="section-label">Resultado</p>
+                <h2 class="section-heading">Telas do jogo</h2>
+
+                <div class="screen-showcase">
+
+                    <!-- 1. Tela inicial -->
+                    <div class="screen-item">
+                        <div class="screen-visual">
+                            <div class="mobile-frame">
+                                <img src="../src/imagens/jogovelha/telainicialvelha.png"
+                                     alt="Tela inicial do Jogo da Velha com escolha entre modo Duelo e Automático"
+                                     loading="lazy" />
+                                <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                        <div class="screen-info">
+                            <h3>Tela inicial</h3>
+                            <div class="screen-features">
+                                <div class="feature"><i class="fa-solid fa-gamepad" aria-hidden="true"></i><span>Seleção entre Duelo e Automático</span></div>
+                                <div class="feature"><i class="fa-solid fa-paint-brush" aria-hidden="true"></i><span>Preview dos temas disponíveis</span></div>
+                            </div>
+                            <p>Tela inicial com navegação intuitiva para escolher entre jogar contra outra pessoa ou contra o adversário automático.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Modo Duelo -->
+                    <div class="screen-item reverse">
+                        <div class="screen-visual">
+                            <div class="mobile-frame">
+                                <img src="../src/imagens/jogovelha/jogovelha.png"
+                                     alt="Interface do jogo da velha em modo duelo para dois jogadores, com tabuleiro e seletor de temas"
+                                     loading="lazy" />
+                                <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                        <div class="screen-info">
+                            <h3>Modo duelo para dois jogadores</h3>
+                            <div class="screen-features">
+                                <div class="feature"><i class="fa-solid fa-user-friends" aria-hidden="true"></i><span>Dois jogadores no mesmo dispositivo</span></div>
+                                <div class="feature"><i class="fa-solid fa-sync" aria-hidden="true"></i><span>Alternância automática de turnos</span></div>
+                                <div class="feature"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>Seletor de temas durante o jogo</span></div>
+                            </div>
+                            <p>Interface de jogo com a opção de trocar o tema visualmente no meio da partida.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Modo Automático -->
+                    <div class="screen-item">
+                        <div class="screen-visual">
+                            <div class="mobile-frame">
+                                <img src="../src/imagens/jogovelha/nivelvelha.png"
+                                     alt="Seleção de nível de dificuldade no modo automático com três opções: Fácil, Médio e Difícil"
+                                     loading="lazy" />
+                                <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                        <div class="screen-info">
+                            <h3>Modo automático: dificuldades</h3>
+                            <div class="screen-features">
+                                <div class="feature"><i class="fa-solid fa-brain" aria-hidden="true"></i><span>3 níveis: Fácil, Médio, Difícil</span></div>
+                                <div class="feature"><i class="fa-solid fa-chess" aria-hidden="true"></i><span>Estratégias progressivas</span></div>
+                                <div class="feature"><i class="fa-solid fa-rocket" aria-hidden="true"></i><span>Fácil: movimentos aleatórios</span></div>
+                                <div class="feature"><i class="fa-solid fa-shield-alt" aria-hidden="true"></i><span>Médio: estratégia defensiva</span></div>
+                                <div class="feature"><i class="fa-solid fa-crown" aria-hidden="true"></i><span>Difícil: vitória e defesa</span></div>
+                            </div>
+                            <p>Cada nível é um conjunto fixo de regras em Power Fx, com ordem de decisão própria. Não há aprendizado ou adaptação: o comportamento é determinístico.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Temas Visuais -->
+                    <div class="screen-item reverse">
+                        <div class="screen-visual">
+                            <div class="mobile-frame">
+                                <img src="../src/imagens/jogovelha/estacoes.png"
+                                     alt="Tema visual Estações do jogo da velha com floco de neve e folhas de outono"
+                                     loading="lazy" />
+                                <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                            </div>
+                        </div>
+                        <div class="screen-info">
+                            <h3>Temas visuais</h3>
+                            <div class="screen-features">
+                                <div class="feature"><i class="fa-solid fa-times" aria-hidden="true"></i><span>Clássico: X e O tradicionais</span></div>
+                                <div class="feature"><i class="fa-solid fa-sun" aria-hidden="true"></i><span>Astral: Sol e Estrela</span></div>
+                                <div class="feature"><i class="fa-solid fa-snowflake" aria-hidden="true"></i><span>Estações: Floco e Folhas</span></div>
+                                <div class="feature"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Troca em tempo real</span></div>
+                            </div>
+                            <p>Três temas visuais distintos que transformam a experiência mantendo a jogabilidade intacta.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ PROCESSO ═══════════ -->
+        <section class="project-section" id="processo">
+            <div class="section-inner">
+                <p class="section-label">Processo</p>
+                <h2 class="section-heading">Como foi construído</h2>
+
+                <div class="process-steps">
+
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Arquitetura do game design</h3>
+                            <p>Planejamento dos modos de jogo e da estrutura de temas visuais pensada para mobile. A ideia foi explorar uma interface para tela pequena, com botões grandes o bastante para o toque.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Lógica do adversário automático</h3>
+                            <p>Cada nível é uma ordem de decisão diferente em Power Fx: o fácil escolhe aleatoriamente entre células vazias; o médio prioriza bloquear jogadas vencedoras do usuário; o difícil verifica se pode vencer naquela rodada e, se não, bloqueia o adversário.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Detecção de fim de jogo</h3>
+                            <p>Verificação das 8 combinações vencedoras (3 linhas, 3 colunas, 2 diagonais) e empate quando o tabuleiro enche sem vencedor. A checagem acontece depois de cada jogada, no turno do usuário e no turno do adversário automático.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Sistema de temas visuais</h3>
+                            <p>Criação dos temas Clássico, Astral e Estações. Cada tema troca os símbolos do tabuleiro sem resetar a partida. A lógica é a mesma em todos; só os pares de ícones e as cores mudam.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ CRÉDITOS ═══════════ -->
+        <section class="project-section">
+            <div class="section-inner">
+                <div class="credits-box">
+                    <p class="credits-title">Créditos e referências</p>
+                    <p class="credits-sub">Usados como base de estudo neste experimento, não como colaboração direta no projeto.</p>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Ferramentas de apoio</p>
+                        <div class="credit-item"><span class="credit-what">Apoio pontual na revisão de fórmulas em Power Fx. A ideia do jogo, as decisões de mecânica e os testes foram meus</span><span class="credit-who">Claude</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ VOLTAR ═══════════ -->
+        <div class="project-actions">
+            <a href="../experimentos.html" class="btn-secondary btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para experimentos
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <div id="footer_items">
+            <span id="copyright">&copy; 2026 Bruna Maia</span>
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/bruna-maia-dos-santos/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:bmaiads@gmail.com" aria-label="E-mail">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <span>Belém · Pará · Brasil</span>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="hidden" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="../src/javascript/script.js"></script>
+    <script src="../src/javascript/lightbox.js"></script>
+</body>
+</html>

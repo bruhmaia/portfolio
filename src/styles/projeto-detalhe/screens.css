@@ -1,0 +1,207 @@
+/* ══════════════════════════════════════
+   SCREENS.CSS — Resultado: Telas do aplicativo
+   ══════════════════════════════════════ */
+
+.screen-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+    margin-top: 8px;
+}
+
+.screen-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: stretch;
+}
+
+/* Inverte a ordem dos dois blocos sem usar direction: rtl */
+.screen-item.reverse .screen-visual {
+    order: 2;
+}
+
+.screen-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.real-screenshot {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    border: 1px solid var(--border-medium);
+    cursor: pointer;
+    transition: border-color var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.real-screenshot:hover {
+    border-color: var(--accent-secondary);
+    transform: translateY(-4px);
+}
+
+.real-screenshot img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform var(--transition-smooth);
+}
+
+.real-screenshot:hover img {
+    transform: scale(1.02);
+}
+
+.screenshot-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay-dark-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.real-screenshot:hover .screenshot-overlay {
+    opacity: 1;
+}
+
+.screenshot-overlay i {
+    color: var(--text-primary);
+    font-size: 1.6rem;
+}
+
+.screen-info {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 28px 30px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.screen-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+}
+
+.screen-features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.screen-features .feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: var(--accent-tertiary);   /* ocre, contraste AA em texto pequeno */
+    font-weight: 500;
+    font-family: var(--font-body);
+}
+
+.screen-features .feature i {
+    width: 16px;
+    font-size: 0.85rem;
+}
+
+.screenshot-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1.5px dashed var(--border-medium);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text-muted);
+    background: var(--overlay-surface-line);
+}
+
+.screenshot-placeholder i {
+    font-size: 1.4rem;
+    opacity: 0.5;
+}
+
+.screenshot-placeholder span {
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    text-align: center;
+    padding: 0 16px;
+}
+
+.screen-info p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    font-weight: 300;
+    text-align: left;
+}
+
+/* Alinha o conteúdo pelo topo (para vídeo vertical alto). */
+.screen-item.align-top {
+    align-items: flex-start;
+}
+
+/* Alinha o conteúdo pelo fundo (para vídeo horizontal curto). */
+.screen-item.align-bottom {
+    align-items: flex-end;
+}
+
+/* Texto em coluna ao lado de um vídeo/mídia. */
+.context-text {
+    display: flex;
+    flex-direction: column;
+}
+
+@media screen and (max-width: 900px) {
+    .screen-item,
+    .screen-item.reverse {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .screen-item.reverse .screen-visual {
+        order: 0;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .screen-info { padding: 22px 20px; }
+}
+
+.screen-item.align-top .screen-info {
+    justify-content: flex-start;
+}
+
+/* .real-screenshot agora é <button>: neutraliza o estilo padrão do botão */
+button.real-screenshot {
+    display: block;
+    padding: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+}
+
+.real-screenshot:focus-visible {
+    outline: 2px solid var(--accent-secondary);
+    outline-offset: 3px;
+}
+
+.real-screenshot:focus-visible .screenshot-overlay {
+    opacity: 1;
+}

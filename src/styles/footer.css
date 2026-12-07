@@ -1,0 +1,74 @@
+/* ══════════════════════════════════════
+   FOOTER.CSS — Rodapé
+   ══════════════════════════════════════ */
+
+footer {
+    background-color: var(--bg-footer);
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 0;
+}
+
+#footer_items {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 7% 18px;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+#copyright {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    font-family: var(--font-body);
+}
+
+.footer-socials {
+    display: flex;
+    gap: 14px;
+}
+
+.footer-socials a {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid var(--accent-primary);
+    border-radius: var(--radius-btn);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.footer-socials a:hover {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: var(--btn-bg);
+    transform: translateY(-3px);
+}
+
+.footer-credits {
+    text-align: center;
+    padding: 10px 7% 24px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    font-family: var(--font-body);
+    border-top: 1px solid var(--border-subtle);
+}
+
+@media screen and (max-width: 600px) {
+    #footer_items {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+        padding: 20px 5% 14px;
+    }
+    #copyright { order: 2; }
+    .footer-socials { order: 1; }
+    .footer-credits { padding: 8px 5% 18px; font-size: 0.75rem; }
+}

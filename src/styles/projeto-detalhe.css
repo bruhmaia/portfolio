@@ -1,0 +1,19 @@
+/* ══════════════════════════════════════
+   PROJETO-DETALHE.CSS — Base geral
+   ══════════════════════════════════════ */
+
+.btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-voltar:hover {
+    gap: 12px;
+}
+
+.project-actions {
+    padding: 20px 7% 40px;
+    display: flex;
+    justify-content: center;
+}

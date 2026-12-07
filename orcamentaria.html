@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Gestão Orçamentária · Bruna Maia</title>
+    <meta name="description" content="Gestão Orçamentária: protótipo de estudo em Power Apps Canvas com SharePoint, por Bruna Maia dos Santos." />
+    <meta name="author" content="Bruna Maia dos Santos" />
+    <link rel="canonical" href="https://bruhmaia.github.io/portfolio/orcamentaria.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Gestão Orçamentária · Bruna Maia" />
+    <meta property="og:description" content="Protótipo em Power Apps Canvas para controle financeiro por departamento, com planejamento anual, lançamento de despesas e acompanhamento de orçado e realizado." />
+    <meta property="og:image" content="https://bruhmaia.github.io/portfolio/src/imagens/financas/financashome.png" />
+    <meta property="og:image:alt" content="Tela inicial da Gestão Orçamentária" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://bruhmaia.github.io/portfolio/orcamentaria.html" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gestão Orçamentária · Bruna Maia" />
+    <meta name="twitter:description" content="Protótipo em Power Apps Canvas para controle financeiro por departamento." />
+    <meta name="twitter:image" content="https://bruhmaia.github.io/portfolio/src/imagens/financas/financashome.png" />
+
+    <!-- Theme color -->
+    <meta name="theme-color" content="#082A38" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Gestão Orçamentária",
+        "description": "Protótipo em Power Apps Canvas com SharePoint para controle financeiro por departamento, com planejamento anual por categoria, lançamento de despesas e acompanhamento de orçado e realizado.",
+        "url": "https://bruhmaia.github.io/portfolio/orcamentaria.html",
+        "author": {
+            "@type": "Person",
+            "name": "Bruna Maia dos Santos",
+            "url": "https://bruhmaia.github.io/portfolio/"
+        },
+        "about": ["Power Apps Canvas", "SharePoint", "Power FX", "Low-Code"]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="src/styles/styles.css" />
+    <link rel="stylesheet" href="src/styles/header.css" />
+    <link rel="stylesheet" href="src/styles/footer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/hero.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/content.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens-viewer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/accordion.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/credits.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/lightbox.css" />
+</head>
+<body>
+
+    <a href="#content" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header>
+        <nav id="navbar" aria-label="Principal">
+            <a href="index.html" class="logo">
+                <span class="logo-bruna">Bruna</span><span class="logo-maia">Maia</span>
+            </a>
+
+            <ul id="nav_list">
+                <li class="nav-item"><a href="#topo">Apresentação</a></li>
+                <li class="nav-item"><a href="#contexto">Contexto</a></li>
+                <li class="nav-item"><a href="#telas">Telas</a></li>
+                <li class="nav-item"><a href="#construcao">Construção</a></li>
+                <li class="nav-item"><a href="#decisoes">Decisões</a></li>
+</ul>
+
+            <a href="index.html#projects" class="btn-curriculo btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
+            </a>
+
+            <button id="mobile_btn" aria-label="Abrir menu" aria-controls="nav_list" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+
+        <!-- ═══════════ 1. HERO ═══════════ -->
+        <section class="project-hero" id="topo">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <p class="project-eyebrow">Projeto</p>
+                        <h1 class="project-title">Gestão <span class="title-accent">Orçamentária</span></h1>
+                        <p class="project-subtitle">
+                            Protótipo desenvolvido no Power Apps Canvas para organizar o controle financeiro por
+                            departamento: cadastro de categorias, definição de limites anuais, planejamento
+                            orçamentário e lançamento de despesas, com acompanhamento do orçado e do realizado
+                            por departamento, categoria e mês.
+                        </p>
+                        <p class="hero-meta">
+                            <span class="meta-item">Protótipo de estudo</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">Power Apps Canvas</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">SharePoint</span>
+                        </p>
+                        <div class="project-tags">
+                            <span>Power Apps</span>
+                            <span>SharePoint</span>
+                            <span>Power FX</span>
+                            <span>Low-Code</span>
+                            <span>Dashboards</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="app-visual">
+                            <div class="vimeo-container">
+                                <div style="padding:56.25% 0 0 0;position:relative;">
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1231148820?badge=0&autopause=0&player_id=0&app_id=58479"
+                                        frameborder="0"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="Gestão Orçamentária, vídeo de apresentação"
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-summary" role="group" aria-label="Resumo do projeto">
+                    <div class="summary-item">
+                        <p class="summary-label">O problema</p>
+                        <p>Orçamento em uma planilha, despesas em outra e nenhuma visão de quanto cada departamento ainda pode gastar.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Minha contribuição</p>
+                        <p>Modelo de dados com cinco listas, regras de limite e de fechamento e o caminho do planejamento até o acompanhamento mensal. Tutoriais serviram de base para partes específicas da interface.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Destaque técnico</p>
+                        <p>Planejamento editado em tabela e gravado de uma vez, com o limite anual aplicado ao que se planeja, não às despesas já feitas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 2. CONTEXTO ═══════════ -->
+        <section class="project-section" id="contexto">
+            <div class="section-inner">
+                <p class="section-label">Motivação</p>
+                <h2 class="section-heading">Contexto</h2>
+                <div class="section-body">
+                    <p>
+                        Planejamento e execução orçamentária costumam viver em lugares separados: uma planilha para
+                        definir o orçamento do ano, outra (ou várias) para lançar as despesas, e nenhuma visão clara
+                        de quanto cada departamento ainda tem disponível até estourar o limite. Isso torna difícil
+                        responder, no meio do ano, perguntas simples: este departamento está gastando dentro do
+                        previsto? Alguma categoria está perto de estourar? O que já foi fechado e o que ainda está
+                        em aberto?
+                    </p>
+                    <p>
+                        A proposta deste projeto foi estruturar esse ciclo dentro de uma única aplicação, do
+                        planejamento anual por categoria, passando pelo lançamento das despesas realizadas, até a
+                        marcação de fechamento do período, com indicadores visuais que deixam o andamento de cada
+                        departamento claro tanto no consolidado geral quanto no detalhe individual.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Papel e escopo</h3>
+                    <p>
+                        Projeto individual de estudo. A modelagem, as regras de negócio e a revisão são próprias;
+                        tutoriais e referências online serviram de base para partes específicas (tabela dinâmica,
+                        galeria editável, accordion, donut em SVG), listadas nos créditos ao final da página.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 3. OBJETIVOS ═══════════ -->
+        <section class="project-section" id="objetivos" data-nav="contexto">
+            <div class="section-inner">
+                <p class="section-label">Propósito</p>
+                <h2 class="section-heading">Objetivos do projeto</h2>
+                <ul class="check-list">
+                    <li>Centralizar o ciclo orçamentário (planejamento, lançamento e fechamento) em uma única aplicação</li>
+                    <li>Dar visibilidade ao orçado e ao realizado por departamento, categoria e mês</li>
+                    <li>Avisar, ao planejar, quando o total se aproxima ou atinge o limite anual do departamento, e indicar com faixas de cor o percentual utilizado nas telas de acompanhamento</li>
+                    <li>Marcar o período de cada departamento como fechado</li>
+                    <li>Substituir planilhas paralelas por uma base única, com o mesmo modelo de dados para todos os departamentos</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 4. TELAS DO APLICATIVO ═══════════ -->
+        <section class="project-section" id="telas">
+            <div class="section-inner">
+                <p class="section-label">Resultado</p>
+                <h2 class="section-heading">Telas do aplicativo</h2>
+
+                <!-- Filtros + contador -->
+                <div class="screens-toolbar">
+                    <div class="viewer-chips" role="group" aria-label="Filtrar telas por grupo do menu">
+                        <button type="button" class="viewer-chip" data-filter="todas" aria-pressed="true">Todas</button>
+                        <button type="button" class="viewer-chip" data-filter="inicio" aria-pressed="false">Início</button>
+                        <button type="button" class="viewer-chip" data-filter="departamentos" aria-pressed="false">Departamentos</button>
+                        <button type="button" class="viewer-chip" data-filter="orcamento" aria-pressed="false">Orçamento</button>
+                        <button type="button" class="viewer-chip" data-filter="despesas" aria-pressed="false">Despesas</button>
+                    </div>
+                    <p class="viewer-count" aria-live="polite"></p>
+                </div>
+
+                <div class="screens-viewer">
+
+                    <!-- Lista lateral -->
+                    <div class="viewer-list" role="group" aria-label="Telas do aplicativo">
+                        <button type="button" class="viewer-item" data-target="tela-home" data-group="inicio"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</button>
+                        <button type="button" class="viewer-item" data-target="tela-departamento" data-group="departamentos"><i class="fa-solid fa-folder-plus" aria-hidden="true"></i>Cadastrar Departamento</button>
+                        <button type="button" class="viewer-item" data-target="tela-detalhe" data-group="departamentos"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Detalhe do Departamento</button>
+                        <button type="button" class="viewer-item" data-target="tela-categoria" data-group="departamentos"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Categorias de Gasto</button>
+                        <button type="button" class="viewer-item" data-target="tela-limite" data-group="departamentos"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i>Limites Anuais</button>
+                        <button type="button" class="viewer-item" data-target="tela-balanco" data-group="departamentos"><i class="fa-solid fa-grip" aria-hidden="true"></i>Balanço</button>
+                        <button type="button" class="viewer-item" data-target="tela-pivot" data-group="departamentos"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>Pivot</button>
+                        <button type="button" class="viewer-item" data-target="tela-orcamento" data-group="orcamento"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i>Planejar Orçamento</button>
+                        <button type="button" class="viewer-item" data-target="tela-fechamento" data-group="orcamento"><i class="fa-solid fa-lock" aria-hidden="true"></i>Fechamento</button>
+                        <button type="button" class="viewer-item" data-target="tela-despesas" data-group="despesas"><i class="fa-solid fa-receipt" aria-hidden="true"></i>Lançar Despesa</button>
+                        <button type="button" class="viewer-item" data-target="tela-andamento" data-group="despesas"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Andamento Anual</button>
+                    </div>
+
+                    <!-- Palco: um card por tela, só um visível por vez -->
+                    <div class="screen-showcase">
+
+                        <!-- 1. Home -->
+                        <div class="screen-item" id="tela-home">
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/financas/financashome.png"
+                                         alt="Tela inicial com visão geral do orçamento"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Home</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Cards de orçado, gasto, saldo e departamentos em alerta</span></div>
+                                    <div class="feature"><i class="fa-solid fa-ranking-star" aria-hidden="true"></i><span>Departamentos ordenados por % do orçado utilizado</span></div>
+                                </div>
+                                <p>Dashboard inicial com saudação personalizada e a visão geral do ano corrente: total orçado, total gasto, saldo disponível (com percentual utilizado e cor por faixa) e quantos departamentos estão em alerta (80% ou mais do orçado). Ao lado, um painel com todos os departamentos ordenados por percentual gasto, com barra de progresso, e a lista das últimas despesas, agrupadas pelas cinco datas mais recentes.</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Cadastrar Departamento -->
+                        <div class="screen-item" id="tela-departamento" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/financas/financasdepartamento.png"
+                                         alt="Tela de cadastro de departamento"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Cadastrar Departamento</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>Ícone SVG e cor personalizados, com prévia da cor</span></div>
+                                    <div class="feature"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Galeria com busca que leva ao detalhe do departamento</span></div>
+                                </div>
+                                <p>Formulário de cadastro (nome, descrição, responsável, e-mail e cor, com prévia da cor) ao lado de uma galeria em grid com todos os departamentos já criados, com busca por nome. O ícone é colado como SVG e convertido automaticamente pelo app, e cada departamento novo já recebe uma cor de uma paleta fixa. Nomes repetidos são bloqueados. Clicar em um card abre a tela de detalhe do departamento.</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Detalhe do Departamento -->
+                        <div class="screen-item" id="tela-detalhe" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/financas/financasdepartamentodetalhes.png"
+                                         alt="Tela de detalhe do departamento com gráficos"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Detalhe do Departamento</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Gráfico Orçado vs Gasto por mês e despesas agrupadas por data</span></div>
+                                    <div class="feature"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>Donut e barras por categoria com cor por faixa (80% / 100%)</span></div>
+                                </div>
+                                <p>Tela de detalhe de um departamento, aberta pelos cards de Cadastrar Departamento ou do Balanço. O header mostra ícone, cor e responsável, com filtros por ano e categoria e atalho para editar o cadastro. A coluna da esquerda lista as despesas do ano agrupadas por data e traz o gráfico de linha Orçado vs Gasto por mês. À direita, um donut com o percentual do orçamento utilizado (com orçado, gasto e saldo) e barras com o percentual utilizado em cada categoria, em verde, amarelo ou vermelho conforme a faixa.</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Categorias de Gasto -->
+                        <div class="screen-item" id="tela-categoria" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/financas/financascategoria.png"
+                                         alt="Tela de cadastro de categorias em accordion"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Categorias de Gasto</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Categorias agrupadas por departamento</span></div>
+                                    <div class="feature"><i class="fa-solid fa-hashtag" aria-hidden="true"></i><span>Contagem de categorias em cada departamento</span></div>
+                                </div>
+                                <p>Cadastro de categorias vinculadas a um departamento (departamento, nome, descrição e ícone SVG, convertido automaticamente pelo app), ao lado de uma listagem em accordion. Cada departamento aparece com sua cor, ícone e a quantidade de categorias, e pode ser expandido para mostrar suas categorias, com ícone, nome e descrição.</p>
+                            </div>
+                        </div>
+
+                        <!-- 5. Limites Anuais -->
+                        <div class="screen-item" id="tela-limite" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/financas/financaslimite.png"
+                                         alt="Tela de cadastro de limite orçamentário anual"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Limites Anuais</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-table" aria-hidden="true"></i><span>Tabela com filtro por departamento e ano</span></div>
+                                    <div class="feature"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Status Vigente / Obsoleto (ano e fechamento)</span></div>
+                                </div>
+                                <p>Cadastro do limite orçamentário anual de cada departamento (departamento, limite e ano), ao lado de uma tabela com busca, filtro por departamento e ano e ações de editar e excluir. O app não aceita dois limites para o mesmo departamento no mesmo ano. O status é calculado pelo app: <strong>Vigente</strong> é o limite do ano corrente que ainda não foi fechado; <strong>Obsoleto</strong> é qualquer outro caso, ou seja, anos anteriores, anos futuros ou um limite já fechado na tela de Fechamento.</p>
+                            </div>
+                        </div>
+
+                        <!-- 6. Balanço -->
+                        <div class="screen-item" id="tela-balanco" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/financas/financasbalancodepartamento.png"
+                                         alt="Visão consolidada dos departamentos"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Balanço</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-grip" aria-hidden="true"></i><span>Grid com todos os departamentos do ano</span></div>
+                                    <div class="feature"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>Atalho para o detalhe do departamento</span></div>
+                                </div>
+                                <p>Visão consolidada de todos os departamentos lado a lado, com um card por área: ícone e cor, donut de percentual do orçado já utilizado (verde, âmbar a partir de 80% e vermelho a partir de 100%), orçado, gasto e saldo do ano escolhido. Cada card leva ao detalhe do departamento.</p>
+                            </div>
+                        </div>
+
+                        <!-- 7. Pivot -->
+                        <div class="screen-item" id="tela-pivot" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/financas/financaspivot.png"
+                                         alt="Tabela dinâmica com orçamento e despesas por categoria e mês"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Pivot: Orçamento e Despesas</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Tabela dinâmica: categorias × meses</span></div>
+                                    <div class="feature"><i class="fa-solid fa-toggle-on" aria-hidden="true"></i><span>Alternância entre Orçamento e Despesas</span></div>
+                                </div>
+                                <p>Tabela dinâmica com as categorias nas linhas e os meses nas colunas, alternando entre a visão de <strong>Orçamento</strong> e a de <strong>Despesas</strong>. Filtros por departamento e ano e, no topo, cards com total orçado, total de despesas e saldo. Os meses até o atual aparecem destacados. Os dados são carregados ao abrir a tela; ver as limitações em decisões técnicas.</p>
+                            </div>
+                        </div>
+
+                        <!-- 8. Planejar Orçamento -->
+                        <div class="screen-item" id="tela-orcamento" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/financas/financasplanejamento.png"
+                                         alt="Tela de planejamento orçamentário em tabela editável"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Planejar Orçamento</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><span>Planejamento em tabela editável linha a linha</span></div>
+                                    <div class="feature"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>Aviso a partir de 80% e bloqueio acima do limite</span></div>
+                                </div>
+                                <p>Tela de planejamento do ano corrente: escolhido o departamento, o orçamento é montado em uma tabela editável (categoria, descrição, data e valor), com ações para adicionar linha, copiar e excluir as linhas selecionadas. As edições nas células só são gravadas ao clicar em Salvar. O total planejado é comparado ao limite anual do departamento: a partir de 80% aparece um pop-up amarelo e, se o total passar do limite, o pop-up fica vermelho, mostra quanto foi ultrapassado e o salvamento é bloqueado. Planejar exatamente o valor do limite é permitido. Se o departamento não tem limite para o ano, o app avisa e desabilita as ações; se o orçamento já foi fechado, a tela fica só para consulta.</p>
+                            </div>
+                        </div>
+
+                        <!-- 9. Fechamento -->
+                        <div class="screen-item" id="tela-fechamento" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/financas/financasfechamento.png"
+                                         alt="Tela de fechamento com cards por departamento"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Fechamento</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>Fechar e reabrir por departamento</span></div>
+                                    <div class="feature"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>Donut de % do limite orçado, com faixas de cor</span></div>
+                                </div>
+                                <p>Um card por limite cadastrado (departamento e ano), com ícone, limite, orçamento planejado, saldo, donut do percentual do limite já planejado (verde, âmbar a partir de 80% e vermelho a partir de 100%) e a situação Aberto ou Fechado. Cada card pode ser fechado ou reaberto individualmente, e há ações para fechar ou reabrir todos os departamentos do ano escolhido. Um orçamento fechado passa a Obsoleto em Limites Anuais e deixa de aceitar alterações no planejamento.</p>
+                            </div>
+                        </div>
+
+                        <!-- 10. Lançar Despesa -->
+                        <div class="screen-item" id="tela-despesas" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/financas/financasdespesas.png"
+                                         alt="Tela de lançamento de despesas em 3 passos"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Lançar Despesa</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-list-ol" aria-hidden="true"></i><span>Fluxo em 3 passos: departamento → categoria → formulário</span></div>
+                                    <div class="feature"><i class="fa-solid fa-paperclip" aria-hidden="true"></i><span>Anexos de comprovantes</span></div>
+                                </div>
+                                <p>Lançamento de uma despesa em três etapas, lado a lado na mesma tela: escolha do departamento, escolha da categoria (filtrada pelo departamento) e formulário com nome da movimentação, descrição, valor, data e anexos. Mês e ano são calculados automaticamente a partir da data escolhida, e o app só salva com departamento, categoria, data e valor preenchidos.</p>
+                            </div>
+                        </div>
+
+                        <!-- 11. Andamento Anual -->
+                        <div class="screen-item" id="tela-andamento" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/financas/financasandamento.png"
+                                         alt="Grid com cards mensais mostrando previsto, realizado e saldo"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Andamento Anual</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Um card por mês do ano selecionado</span></div>
+                                    <div class="feature"><i class="fa-solid fa-circle-notch" aria-hidden="true"></i><span>Donut + status: em andamento, encerrado ou limite atingido</span></div>
+                                </div>
+                                <p>Grade com um card para cada mês do ano, mostrando o previsto (orçamento planejado), o realizado (despesas lançadas), o saldo e um donut de percentual utilizado, filtrável por ano e por departamento. O status é calculado pelo app: <strong>Acima do previsto</strong> ou <strong>Limite atingido</strong> quando o realizado passa ou alcança o previsto do mês; nos demais casos, <strong>Encerrado</strong> para meses já passados, <strong>Em andamento</strong> para o mês atual e <strong>Não iniciado</strong> para os seguintes. O encerrado aqui é só uma questão de data e não tem relação com o Fechamento.</p>
+                            </div>
+                        </div>
+
+                    </div><!-- /screen-showcase -->
+                </div><!-- /screens-viewer -->
+            </div>
+        </section>
+
+<!-- ═══════════ 5. CONSTRUÇÃO: FLUXO DE USO ═══════════ -->
+        <section class="project-section" id="construcao">
+            <div class="section-inner">
+                <p class="section-label">Como funciona</p>
+                <h2 class="section-heading">Fluxo de uso</h2>
+                <ol class="user-journey">
+                    <li>
+                        <span class="journey-num" aria-hidden="true">1</span>
+                        <div class="journey-text">
+                            <strong>Estruturar</strong>
+                            <span>Cadastro dos departamentos e de suas categorias de despesa.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="journey-num" aria-hidden="true">2</span>
+                        <div class="journey-text">
+                            <strong>Definir o limite</strong>
+                            <span>Definição do teto orçamentário anual de cada departamento.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="journey-num" aria-hidden="true">3</span>
+                        <div class="journey-text">
+                            <strong>Planejar</strong>
+                            <span>Distribuição do orçamento do ano corrente por categoria, comparada ao limite do departamento.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="journey-num" aria-hidden="true">4</span>
+                        <div class="journey-text">
+                            <strong>Lançar</strong>
+                            <span>Registro das despesas realizadas, com valor, data e anexo.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="journey-num" aria-hidden="true">5</span>
+                        <div class="journey-text">
+                            <strong>Acompanhar</strong>
+                            <span>Comparação entre orçado e gasto, mês a mês e no consolidado, com cores por faixa de utilização.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="journey-num" aria-hidden="true">6</span>
+                        <div class="journey-text">
+                            <strong>Fechar</strong>
+                            <span>Marcação do limite do departamento, no ano, como fechado.</span>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Navegação do app</h3>
+                    <p>
+                        O app usa um menu lateral multinível com quatro grupos: <strong>Home</strong>;
+                        <strong>Departamentos</strong> (Cadastrar Departamento, Categorias de Gasto, Limites
+                        Anuais, Balanço e Pivot); <strong>Orçamento</strong> (Planejar Orçamento e Fechamento);
+                        e <strong>Despesas</strong> (Lançar Despesa e Andamento Anual). A tela de detalhe do
+                        departamento não está no menu: ela abre a partir dos cards de Cadastrar Departamento e
+                        do Balanço, que informam qual departamento mostrar.
+                    </p>
+                    <p>
+                        O menu é um componente próprio, reutilizado em todas as telas: os grupos se expandem e
+                        recolhem, o item da tela atual fica destacado e, no rodapé, há um alternador de tema
+                        claro e escuro e o perfil do usuário (foto e nome, vindos da conta do Office 365). O tema
+                        é definido por um conjunto de cores centralizado, que troca de valores conforme o modo
+                        escolhido. Os donuts em SVG usam cores fixas, que não acompanham essa troca.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 6. CONSTRUÇÃO: BASE DE DADOS E PREMISSAS ═══════════ -->
+        <section class="project-section" id="base-de-dados" data-nav="construcao">
+            <div class="section-inner">
+                <p class="section-label">Base de dados e premissas</p>
+                <h2 class="section-heading">Como a estrutura foi pensada</h2>
+
+                <div class="model-scroll">
+                    <div class="model is-centered has-brackets min-wide" id="model"
+                         data-relations="pk-dep:fk-cat-dep,pk-dep:fk-orc-dep,pk-dep:fk-lim-dep,pk-dep:fk-des-dep,pk-cat:fk-orc-cat,pk-cat:fk-des-cat"
+                         aria-label="Modelo de dados orçamentário: Departamentos se relaciona com Categoria, OrcamentoDepartamento, LimiteDepartamento e DespesasDepartamento; Categoria se relaciona com OrcamentoDepartamento e DespesasDepartamento">
+
+                        <svg class="model-lines" id="model-lines" aria-hidden="true"></svg>
+
+                        <!-- Esquerda -->
+                        <div class="m-col">
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> LimiteDepartamento</div>
+                                <ul class="m-fields">
+                                    <li><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Título</span><em>Texto</em></li>
+                                    <li id="fk-lim-dep" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_Departamento</span><em>Número</em></li>
+                                    <li><span>Limite</span><em>Número</em></li>
+                                    <li><span>Ano</span><em>Número</em></li>
+                                    <li><span>Fechado</span><em>Sim/Não</em></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Centro -->
+                        <div class="m-col">
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> Departamentos</div>
+                                <ul class="m-fields">
+                                    <li id="pk-dep" class="is-fk"><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Departamento</span><em>Texto</em></li>
+                                    <li><span>Descrição</span><em>Texto longo</em></li>
+                                    <li><span>Status</span><em>Escolha</em></li>
+                                    <li><span>SVG</span><em>Texto longo</em></li>
+                                    <li><span>IconSVG</span><em>Texto longo</em></li>
+                                    <li><span>Responsável</span><em>Texto</em></li>
+                                    <li><span>Email do Responsável</span><em>Texto</em></li>
+                                    <li><span>Cor</span><em>Texto</em></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Direita -->
+                        <div class="m-col">
+
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> Categoria</div>
+                                <ul class="m-fields">
+                                    <li id="pk-cat" class="is-fk"><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Título</span><em>Texto</em></li>
+                                    <li><span>SVG</span><em>Texto longo</em></li>
+                                    <li><span>IconSVG</span><em>Texto longo</em></li>
+                                    <li><span>Cor</span><em>Texto</em></li>
+                                    <li><span>Descrição</span><em>Texto longo</em></li>
+                                    <li id="fk-cat-dep" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_Departamento</span><em>Número</em></li>
+                                </ul>
+                            </div>
+
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> OrcamentoDepartamento</div>
+                                <ul class="m-fields">
+                                    <li><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Título</span><em>Texto</em></li>
+                                    <li id="fk-orc-dep" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_Departamento</span><em>Número</em></li>
+                                    <li id="fk-orc-cat" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_Categoria</span><em>Número</em></li>
+                                    <li><span>Mês</span><em>Número</em></li>
+                                    <li><span>Ano</span><em>Número</em></li>
+                                    <li><span>Valor</span><em>Número</em></li>
+                                    <li><span>Data</span><em>Data</em></li>
+                                    <li><span>Descrição</span><em>Texto longo</em></li>
+                                </ul>
+                            </div>
+
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> DespesasDepartamento</div>
+                                <ul class="m-fields">
+                                    <li><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Título</span><em>Texto</em></li>
+                                    <li id="fk-des-dep" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_Departamento</span><em>Número</em></li>
+                                    <li id="fk-des-cat" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_Categoria</span><em>Número</em></li>
+                                    <li><span>Data</span><em>Data</em></li>
+                                    <li><span>Valor</span><em>Número</em></li>
+                                    <li><span>Descrição</span><em>Texto longo</em></li>
+                                    <li><span>Mês</span><em>Número</em></li>
+                                    <li><span>Ano</span><em>Número</em></li>
+                                </ul>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                <p class="schema-legend">
+                    <i class="fa-solid fa-key k-pk" aria-hidden="true"></i> chave primária ·
+                    <i class="fa-solid fa-link k-fk" aria-hidden="true"></i> chave estrangeira ·
+                    <strong>1</strong> → <strong>*</strong> relacionamento de um para muitos
+                </p>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">As tabelas</h3>
+                    <p>
+                        O app usa cinco listas do SharePoint como base: <code>Departamentos</code>,
+                        <code>Categoria</code>, <code>OrcamentoDepartamento</code>, <code>DespesasDepartamento</code>
+                        e <code>LimiteDepartamento</code>. Departamentos e Categoria são classes diferentes: um
+                        departamento (ex: Marketing) concentra várias categorias de despesa (Serviços de Terceiros,
+                        Material, Infraestrutura), e é essa separação que permite planejar e acompanhar o gasto por
+                        natureza, sem perder a visão consolidada da área. Cada departamento carrega sua própria cor
+                        e ícone SVG, usados para identificar visualmente os cards e gráficos em várias telas.
+                    </p>
+                    <p>
+                        A tabela de departamentos é a base de tudo: é a partir dela que orçado, gasto e saldo de
+                        qualquer área são calculados, cruzando as demais tabelas por esse identificador comum.
+                        O modelo de <code>Departamentos</code> é reaproveitado de outros projetos do portfólio
+                        (Contratos), mantendo o mesmo padrão de campos em todos os apps. Por isso algumas colunas
+                        existem na lista, mas hoje não são usadas pelas telas: <code>Status</code> em
+                        Departamentos, <code>Cor</code> em Categoria e <code>Título</code> em
+                        OrcamentoDepartamento.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Planejamento, lançamento e fechamento</h3>
+                    <p>
+                        O fluxo segue três etapas separadas: o planejamento, onde o orçamento do ano corrente é
+                        montado por categoria; o lançamento das despesas realizadas; e o fechamento, que marca o
+                        limite do departamento no ano como fechado. Separar planejado e realizado em tabelas
+                        diferentes evita que os dois se misturem.
+                    </p>
+                    <p>
+                        O fechamento grava a coluna <code>Fechado</code> no limite do departamento. A partir daí, o
+                        status em Limites Anuais passa para Obsoleto e o planejamento daquele departamento no ano
+                        fica travado. O lançamento de despesas continua liberado de propósito: uma despesa real
+                        precisa ser registrada mesmo depois que o orçamento foi fechado, e a diferença aparece
+                        nos indicadores.
+                    </p>
+                    <p>
+                        Em <code>OrcamentoDepartamento</code> e <code>DespesasDepartamento</code>, os campos
+                        <code>Mês</code> e <code>Ano</code> são gravados junto com a <code>Data</code>. É dado
+                        derivado (poderia ser calculado a partir da data), mas foi guardado dessa forma para
+                        simplificar filtros e agrupamentos por período.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Alertas de limite</h3>
+                    <p>
+                        O limite anual é usado na tela de planejamento. Lá, o total planejado do ano corrente é
+                        comparado ao limite do departamento: a partir de 80%, aparece um pop-up amarelo; se o total
+                        passar do limite, o pop-up fica vermelho, informa quanto foi ultrapassado e o botão Salvar
+                        deixa de gravar. Planejar exatamente o valor do limite é permitido. Se o departamento não tem limite cadastrado para o ano, ou se o orçamento já foi fechado, as
+                        ações de adicionar, copiar e excluir linhas ficam desabilitadas.
+                    </p>
+                    <p>
+                        Nas demais telas, as faixas de cor (verde, amarelo a partir de 80% e vermelho a partir de
+                        100%) aparecem nos indicadores da Home, do detalhe do departamento, do Balanço e do
+                        Fechamento. Em quase todas elas, a comparação é entre o gasto e o orçado planejado; só o
+                        Fechamento compara o orçamento planejado com o limite. O Andamento Anual usa uma lógica
+                        própria, calculada mês a mês.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 7. DECISÕES TÉCNICAS E LIMITAÇÕES ═══════════ -->
+        <section class="project-section" id="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Decisões técnicas</p>
+                <h2 class="section-heading">Decisões técnicas e limitações</h2>
+
+                <div class="accordion">
+
+                    <details class="accordion-item" open>
+                        <summary>Planejamento editado em tabela e gravado de uma vez</summary>
+                        <div class="accordion-body">
+                            <p>
+                                O orçamento é montado em uma galeria que funciona como planilha: categoria, descrição, data
+                                e valor são editados direto nas células, sem abrir formulário. Nada vai para o SharePoint
+                                enquanto a pessoa edita. Ao clicar em Salvar, o app monta uma coleção com todas as linhas e
+                                grava tudo com um único <code>Patch</code>, depois de comparar o total com o limite do
+                                departamento. Enquanto há edição pendente, as ações de adicionar, copiar e excluir ficam
+                                travadas, para que nenhuma alteração seja perdida no meio do caminho.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Limite aplicado ao planejamento, não às despesas</summary>
+                        <div class="accordion-body">
+                            <p>
+                                O limite anual controla quanto pode ser planejado: o planejamento não salva acima dele. O
+                                lançamento de despesas, por outro lado, nunca é bloqueado, porque representa um gasto que já
+                                aconteceu. Quando o realizado passa do planejado, isso aparece nos indicadores da Home, do
+                                detalhe do departamento e do Andamento Anual, com as mesmas faixas de cor.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Gráficos sem componente nativo</summary>
+                        <div class="accordion-body">
+                            <p>
+                                Os indicadores circulares de percentual (Andamento Anual, Fechamento, Balanço e detalhe do
+                                departamento) não usam componente gráfico: são SVGs montados por fórmula, adaptados de um
+                                tutorial do The Analyst Nik. O percentual vira o comprimento do arco preenchido
+                                (<code>stroke-dasharray</code>), a cor muda conforme a faixa e o <code>Substitute</code>
+                                troca a vírgula decimal pelo ponto que o SVG espera. Já o gráfico de linha "Orçado vs Gasto"
+                                do detalhe do departamento é montado via QuickChart, com a URL da imagem construída a partir
+                                dos dados agregados por mês. Os gráficos nativos do Power Apps são limitados, e a integração
+                                com o Power BI depende de licença. Como os dados viajam na própria URL, o QuickChart só
+                                serve para protótipo; em produção, eu levaria esses indicadores para um painel do Power BI
+                                integrado ao app.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Dados carregados em coleções</summary>
+                        <div class="accordion-body">
+                            <p>
+                                Home, detalhe do departamento, Balanço, Pivot, Andamento e Fechamento copiam as listas para
+                                coleções ao abrir a tela e calculam tudo no cliente. Com poucos dados funciona bem, mas os
+                                números são um retrato do momento em que a tela abriu e o volume fica sujeito ao limite de
+                                registros do Power Apps. O Pivot é o caso mais pesado, por cruzar mês, ano, categoria e
+                                departamento com <code>ForAll</code> aninhado.
+                            </p>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 8. O QUE AINDA PODE EVOLUIR ═══════════ -->
+        <section class="project-section" id="evolucoes" data-nav="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Próximas evoluções</p>
+                <h2 class="section-heading">O que ainda pode evoluir</h2>
+                <ul class="check-list">
+                    <li class="is-future">Revisar a arquitetura dos cruzamentos de dados. O Pivot usa <code>ForAll</code> aninhado (mês × ano × categoria × departamento), que não é delegável: o Power Apps processa tudo no cliente, dentro do limite de registros da conexão. Com poucos dados funciona bem, mas, conforme o volume cresce, o app pode cortar registros sem aviso. O ideal seria reorganizar as consultas para trabalhar dentro dos limites de delegação</li>
+                    <li class="is-future">Levar os indicadores para um painel no Power BI integrado ao app, no lugar do gráfico via QuickChart, sem enviar dados financeiros na URL de um serviço externo</li>
+                    <li class="is-future">Enviar alertas automáticos pelo Power Automate quando um departamento passar de 80% do orçado, para o responsável cadastrado</li>
+                    <li class="is-future">Criar um fluxo de aprovação para reabrir um orçamento fechado, registrando quem pediu, quem aprovou e quando</li>
+                    <li class="is-future">Permitir remanejar valores entre categorias do mesmo departamento, com histórico das transferências</li>
+                    <li class="is-future">Planejar o ano seguinte a partir do orçamento do ano atual, copiando a estrutura como ponto de partida</li>
+                    <li class="is-future">Mostrar orçado e realizado lado a lado no Pivot, com a diferença e totais por linha e coluna</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 9. CRÉDITOS E REFERÊNCIAS ═══════════ -->
+        <section class="project-section" id="creditos">
+            <div class="section-inner">
+                <div class="credits-box">
+                    <p class="credits-title">Créditos e referências</p>
+                    <p class="credits-sub">Usados como base de estudo neste protótipo, não como colaboração direta no projeto.</p>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Tutoriais e referências técnicas</p>
+                        <div class="credit-item"><span class="credit-what">Tabela dinâmica (Pivot)</span><span class="credit-who">Solution Bridge Network</span></div>
+                        <div class="credit-item"><span class="credit-what">Coleções e estrutura de dados</span><span class="credit-who">Pranit Jadhav</span></div>
+                        <div class="credit-item"><span class="credit-what">Galeria editável</span><span class="credit-who">Reza Dorrani</span></div>
+                        <div class="credit-item"><span class="credit-what">Aplicativo de gestão financeira</span><span class="credit-who">Mundo Power</span></div>
+                        <div class="credit-item"><span class="credit-what">Accordion / galeria expansível</span><span class="credit-who">The Power Apps Guy</span></div>
+                        <div class="credit-item"><span class="credit-what">Menu com múltiplos níveis</span><span class="credit-who">Tolu Victor</span></div>
+                        <div class="credit-item"><span class="credit-what">Donut em SVG dinâmico</span><span class="credit-who">The Analyst Nik</span></div>
+                        <div class="credit-item"><span class="credit-what">Dicas gerais de Power Apps</span><span class="credit-who">Tips By Anil</span></div>
+                    </div>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Ferramentas de apoio</p>
+                        <div class="credit-item"><span class="credit-what">Rascunhos de fórmulas e YAML; a modelagem, as regras e a revisão foram próprias</span><span class="credit-who">Claude</span></div>
+                        <div class="credit-item"><span class="credit-what">Gráficos personalizados</span><span class="credit-who">QuickChart</span></div>
+                    </div>
+
+                    <p class="credits-sub">
+                        Dados utilizados: os dados exibidos na aplicação são fictícios e são utilizados exclusivamente
+                        para fins educacionais.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ VOLTAR ═══════════ -->
+        <div class="project-actions">
+            <a href="index.html#projects" class="btn-secondary btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para projetos
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <div id="footer_items">
+            <span id="copyright">&copy; 2026 Bruna Maia</span>
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/bruna-maia-dos-santos/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:bmaiads@gmail.com" aria-label="E-mail">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <span>Belém · Pará · Brasil</span>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="hidden" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="src/javascript/script.js"></script>
+    <script src="src/javascript/lightbox.js"></script>
+    <script src="src/javascript/screens-viewer.js"></script>
+    <script src="src/javascript/erd.js"></script>
+</body>
+</html>

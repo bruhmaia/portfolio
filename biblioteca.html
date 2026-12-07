@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Biblioteca Pessoal · Bruna Maia</title>
+    <meta name="description" content="Biblioteca Pessoal: projeto pessoal de organização de leitura em Power Apps Canvas com SharePoint, por Bruna Maia dos Santos." />
+    <meta name="author" content="Bruna Maia dos Santos" />
+    <link rel="canonical" href="https://bruhmaia.github.io/portfolio/biblioteca.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Biblioteca Pessoal · Bruna Maia" />
+    <meta property="og:description" content="Projeto pessoal em Power Apps Canvas para organizar a estante de leitura, do cadastro de livros ao acompanhamento de progresso, favoritos e avaliações." />
+    <meta property="og:image" content="https://bruhmaia.github.io/portfolio/src/imagens/biblioteca/dashboard.png" />
+    <meta property="og:image:alt" content="Tela inicial da Biblioteca Pessoal com indicadores de leitura" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://bruhmaia.github.io/portfolio/biblioteca.html" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Biblioteca Pessoal · Bruna Maia" />
+    <meta name="twitter:description" content="Projeto pessoal em Power Apps Canvas para organizar a estante de leitura." />
+    <meta name="twitter:image" content="https://bruhmaia.github.io/portfolio/src/imagens/biblioteca/dashboard.png" />
+
+    <!-- Theme color -->
+    <meta name="theme-color" content="#082A38" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Biblioteca Pessoal",
+        "description": "Projeto pessoal em Power Apps Canvas com SharePoint para organizar a estante de leitura, com cadastro de livros, controle de progresso, favoritos e avaliações.",
+        "url": "https://bruhmaia.github.io/portfolio/biblioteca.html",
+        "author": {
+            "@type": "Person",
+            "name": "Bruna Maia dos Santos",
+            "url": "https://bruhmaia.github.io/portfolio/"
+        },
+        "about": ["Power Apps Canvas", "SharePoint", "Low-Code"]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="src/styles/styles.css" />
+    <link rel="stylesheet" href="src/styles/header.css" />
+    <link rel="stylesheet" href="src/styles/footer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/hero.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/content.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens-viewer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/accordion.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/credits.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/lightbox.css" />
+</head>
+<body>
+
+    <a href="#content" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header>
+        <nav id="navbar" aria-label="Principal">
+            <a href="index.html" class="logo">
+                <span class="logo-bruna">Bruna</span><span class="logo-maia">Maia</span>
+            </a>
+
+            <ul id="nav_list">
+                <li class="nav-item"><a href="#topo">Apresentação</a></li>
+                <li class="nav-item"><a href="#contexto">Contexto</a></li>
+                <li class="nav-item"><a href="#telas">Telas</a></li>
+                <li class="nav-item"><a href="#construcao">Construção</a></li>
+                <li class="nav-item"><a href="#decisoes">Decisões</a></li>
+</ul>
+
+            <a href="index.html#projects" class="btn-curriculo btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
+            </a>
+
+            <button id="mobile_btn" aria-label="Abrir menu" aria-controls="nav_list" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+
+        <!-- ═══════════ 1. HERO ═══════════ -->
+        <section class="project-hero" id="topo">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <p class="project-eyebrow">Projeto</p>
+                        <h1 class="project-title">Biblioteca <span class="title-accent">Pessoal</span></h1>
+                        <p class="project-subtitle">
+                            Projeto pessoal desenvolvido no Power Apps Canvas para organizar minha estante de leitura,
+                            do cadastro de livros ao acompanhamento de progresso, favoritos e avaliações. Nasceu de
+                            uma fase em que eu tinha vários livros na estante, mas nenhum me prendia.
+                        </p>
+                        <p class="hero-meta">
+                            <span class="meta-item">Projeto pessoal</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">Power Apps Canvas</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">SharePoint</span>
+                        </p>
+                        <div class="project-tags">
+                            <span>Power Apps</span>
+                            <span>SharePoint</span>
+                            <span>Low-Code</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="app-visual">
+                            <div class="vimeo-container">
+                                <div style="padding:56.25% 0 0 0;position:relative;">
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1231052914?badge=0&autopause=0&player_id=0&app_id=58479"
+                                        frameborder="0"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="Biblioteca Pessoal, vídeo de apresentação"
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-summary" role="group" aria-label="Resumo do projeto">
+                    <div class="summary-item">
+                        <p class="summary-label">O problema</p>
+                        <p>Muitos livros na estante e nenhuma visão do que já li, do que estou lendo e do que falta começar.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Minha contribuição</p>
+                        <p>A partir de um tutorial de navegação e filtros, criei a validação de capa no cadastro e os indicadores da tela inicial.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Destaque técnico</p>
+                        <p>Favoritos sem coluna própria: um livro é favorito quando está lido e tem nota 5.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 2. CONTEXTO ═══════════ -->
+        <section class="project-section" id="contexto">
+            <div class="section-inner">
+                <p class="section-label">Motivação</p>
+                <h2 class="section-heading">Contexto</h2>
+                <div class="section-body">
+                    <p>
+                        Nos últimos meses passei por uma espécie de ressaca literária: tinha vários livros na
+                        estante, mas nenhum estava me prendendo. Foi a partir disso que surgiu a ideia de montar uma
+                        biblioteca pessoal no Power Apps Canvas, usando uma lista do SharePoint como base, uma forma
+                        de organizar o que eu já tinha lido, o que estava lendo e o que ainda queria começar.
+                    </p>
+                    <p>
+                        A lista guarda o meu acervo real. Como o escopo é pequeno, o esforço ficou concentrado em
+                        duas coisas que vieram depois do tutorial: a validação de capa no cadastro e os indicadores
+                        que abrem a tela inicial. Ambos nasceram de incômodos próprios usando o app no dia a dia.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 3. OBJETIVOS ═══════════ -->
+        <section class="project-section" id="objetivos" data-nav="contexto">
+            <div class="section-inner">
+                <p class="section-label">Propósito</p>
+                <h2 class="section-heading">Objetivos do projeto</h2>
+                <ul class="check-list">
+                    <li>Mostrar rapidamente quantos livros foram lidos no ano, nos últimos 30 dias e quantos foram abandonados</li>
+                    <li>Dar acesso fácil aos favoritos e aos livros que ainda faltam ler</li>
+                    <li>Garantir que todo livro cadastrado tivesse uma capa, evitando bagunça no registro</li>
+                    <li>Guardar título, autor, gênero, status, nota e uma avaliação rápida de cada leitura</li>
+                    <li>Oferecer duas formas de navegar pela coleção: uma focada em lista/ordenação e outra nas capas</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 4. TELAS DO APLICATIVO ═══════════ -->
+        <section class="project-section" id="telas">
+            <div class="section-inner">
+                <p class="section-label">Resultado</p>
+                <h2 class="section-heading">Telas do aplicativo</h2>
+
+                <!-- Filtros + contador -->
+                <div class="screens-toolbar">
+                    <div class="viewer-chips" role="group" aria-label="Filtrar telas por grupo">
+                        <button type="button" class="viewer-chip" data-filter="todas" aria-pressed="true">Todas</button>
+                        <button type="button" class="viewer-chip" data-filter="acompanhamento" aria-pressed="false">Acompanhamento</button>
+                        <button type="button" class="viewer-chip" data-filter="cadastro" aria-pressed="false">Cadastro</button>
+                    </div>
+                    <p class="viewer-count" aria-live="polite"></p>
+                </div>
+
+                <div class="screens-viewer">
+
+                    <!-- Lista lateral -->
+                    <div class="viewer-list" role="group" aria-label="Telas do aplicativo">
+                        <button type="button" class="viewer-item" data-target="tela-inicio" data-group="acompanhamento"><i class="fa-solid fa-house" aria-hidden="true"></i>Início</button>
+                        <button type="button" class="viewer-item" data-target="tela-livros" data-group="acompanhamento"><i class="fa-solid fa-book" aria-hidden="true"></i>Livros</button>
+                        <button type="button" class="viewer-item" data-target="tela-avaliacoes" data-group="acompanhamento"><i class="fa-solid fa-comment" aria-hidden="true"></i>Avaliações</button>
+                        <button type="button" class="viewer-item" data-target="tela-adicionar" data-group="cadastro"><i class="fa-solid fa-file-pen" aria-hidden="true"></i>Adicionar Livro</button>
+                        <button type="button" class="viewer-item" data-target="tela-detalhes" data-group="cadastro"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Detalhes do Livro</button>
+                    </div>
+
+                    <!-- Palco: um card por tela, só um visível por vez -->
+                    <div class="screen-showcase">
+
+                        <!-- 1. Início -->
+                        <div class="screen-item" id="tela-inicio">
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/biblioteca/dashboard.png"
+                                         alt="Tela inicial da Biblioteca com indicadores de leitura, favoritos e estante"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Início</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span>Quatro indicadores de leitura</span></div>
+                                    <div class="feature"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Favoritos, próximas leituras e estante</span></div>
+                                </div>
+                                <p>Tela que mostra o básico de forma rápida: livros lidos no ano, lidos nos últimos 30 dias, total de lidos e abandonados nos últimos 30 dias. Abaixo, os favoritos (livros lidos com nota 5), uma lista de livros ainda não lidos, onde dá para marcar como lido e dar a nota na hora, e a estante, com uma lombada colorida para cada livro lido. Cada bloco tem um “Ver Tudo” que abre a lista de Livros já filtrada.</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Livros -->
+                        <div class="screen-item" id="tela-livros" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/biblioteca/boardlivro.png"
+                                         alt="Tela de Livros com visualização em board e filtros dinâmicos"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Livros</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-table-list" aria-hidden="true"></i><span>Grid: tabela com ordenação por coluna</span></div>
+                                    <div class="feature"><i class="fa-solid fa-images" aria-hidden="true"></i><span>Board: foco nas capas</span></div>
+                                    <div class="feature"><i class="fa-solid fa-filter" aria-hidden="true"></i><span>Filtros por título, autor, gênero, status, nota e data de término</span></div>
+                                </div>
+                                <p>Depois de montar a biblioteca pessoal, a etapa seguinte foi criar uma forma prática de navegar por toda a coleção. Essa tela reúne duas visualizações: o Board, com as capas, e o Grid, uma tabela em que dá para clicar no cabeçalho para ordenar por qualquer coluna. Os filtros abrem em um popup e aparecem como chips no topo, e cada um pode ser removido com um clique.</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Avaliações -->
+                        <div class="screen-item" id="tela-avaliacoes" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/biblioteca/avaliacoes.png"
+                                         alt="Tela de Avaliações com os livros que têm avaliação escrita"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Avaliações</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-comment" aria-hidden="true"></i><span>Galeria dos livros com avaliação escrita</span></div>
+                                    <div class="feature"><i class="fa-solid fa-filter" aria-hidden="true"></i><span>Mesmos filtros da tela de Livros</span></div>
+                                </div>
+                                <p>Espaço reunindo os livros que têm uma avaliação escrita, funcionando como uma forma de revisitar a leitura e lembrar do que gostei ou por que parei no meio. Cada card mostra a capa, as estrelas, título, autor e o texto, com um botão “Leia Mais” que abre os detalhes do livro. Os filtros são os mesmos da tela de Livros.</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Adicionar Livro -->
+                        <div class="screen-item" id="tela-adicionar" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/biblioteca/novolivro.png"
+                                         alt="Tela de Adicionar Livro com validação de URL da capa"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Adicionar Livro</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-file-pen" aria-hidden="true"></i><span>Formulário com título, autor e capa obrigatórios</span></div>
+                                    <div class="feature"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Validação de URL da capa</span></div>
+                                </div>
+                                <p>Cadastro de um novo livro, com título, autor e a URL da capa como campos obrigatórios. O status começa como Não Iniciado e a nota pode ser dada com estrelas. A obrigatoriedade da capa foi uma decisão para evitar o problema de registros bagunçados. As capas são copiadas de sites como a Amazon, direto da página do livro.</p>
+                            </div>
+                        </div>
+
+                        <!-- 5. Detalhes do Livro -->
+                        <div class="screen-item" id="tela-detalhes" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/biblioteca/detalhes.png"
+                                         alt="Tela de Detalhes do Livro com edição e exclusão"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Detalhes do Livro</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>Visualização e edição na mesma tela</span></div>
+                                    <div class="feature"><i class="fa-solid fa-trash" aria-hidden="true"></i><span>Exclusão com confirmação</span></div>
+                                </div>
+                                <p>Tela com a capa, as estrelas, o título, o autor, o status e a avaliação do livro. Se ainda não há avaliação, ela mostra a sinopse, e se não há nenhuma informação, um aviso. O botão Editar troca a visualização por um formulário com todos os campos, e a lixeira abre uma confirmação antes de apagar o livro. Funciona quase como um diário de leitura.</p>
+                            </div>
+                        </div>
+
+                    </div><!-- /screen-showcase -->
+                </div><!-- /screens-viewer -->
+            </div>
+        </section>
+
+<!-- ═══════════ 5. CONSTRUÇÃO: BASE DE DADOS E PREMISSAS ═══════════ -->
+        <section class="project-section" id="construcao">
+            <div class="section-inner">
+                <p class="section-label">Base de dados e premissas</p>
+                <h2 class="section-heading">Como a estrutura foi pensada</h2>
+
+                <figure class="schema-card" aria-label="Estrutura da lista Biblioteca">
+                    <figcaption class="schema-header">
+                        <i class="fa-solid fa-table-list" aria-hidden="true"></i>
+                        <span>Lista SharePoint</span>
+                        <strong>Biblioteca</strong>
+                    </figcaption>
+
+                    <div class="schema-scroll">
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Coluna</th>
+                                    <th scope="col">Tipo</th>
+                                    <th scope="col">Uso no app</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Título</td><td><span class="type">Texto</span></td><td>Nome do livro (obrigatório)</td></tr>
+                                <tr><td>Autor</td><td><span class="type">Texto</span></td><td>Filtro (começa com) · obrigatório</td></tr>
+                                <tr><td>Gênero</td><td><span class="type">Escolha</span></td><td>Filtro e coluna da tabela</td></tr>
+                                <tr><td>Sinopse</td><td><span class="type">Texto longo</span></td><td>Detalhes, quando não há avaliação</td></tr>
+                                <tr><td>Capa (URL)</td><td><span class="type">Texto</span></td><td>Galerias e validação no cadastro (obrigatório)</td></tr>
+                                <tr><td>Avaliação</td><td><span class="type">Texto longo</span></td><td>Tela de Avaliações</td></tr>
+                                <tr><td>Término de Leitura</td><td><span class="type">Data</span></td><td>Indicadores da tela inicial e filtro</td></tr>
+                                <tr><td>Status</td><td><span class="type">Escolha</span></td><td>Indicadores, selos e filtro</td></tr>
+                                <tr><td>Nota</td><td><span class="type">Número 0–5</span></td><td>Estrelas, favoritos, filtro</td></tr>
+                                <tr><td>Criado</td><td><span class="type">Data (automático)</span></td><td>Coluna do SharePoint, sem uso nas telas</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="schema-note">Lista única, sem relacionamentos com outras tabelas.</p>
+                </figure>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">A tabela</h3>
+                    <p>
+                        O app usa uma única lista do SharePoint, <code>Biblioteca</code>, com colunas para título,
+                        autor, gênero, capa (URL), status de leitura, data de término, sinopse, avaliação e nota.
+                        O status segue quatro etapas (Não Iniciado, Lendo, Lido e Abandonado), e é esse campo que
+                        alimenta os indicadores da tela inicial e os selos coloridos das telas de livros.
+                    </p>
+                    <p>
+                        O gênero é uma coluna de escolha única, então cada livro tem um gênero, e o filtro compara
+                        exatamente o valor escolhido.
+                    </p>
+                    <p>
+                        Favorito não é uma coluna separada: qualquer livro lido com nota 5 é tratado como favorito
+                        na tela inicial. A escolha foi consciente, para manter a lista mais enxuta.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Validação da capa</h3>
+                    <p>
+                        Um detalhe que veio de um problema real: no início eu mesma registrava livros sem capa e
+                        depois ficava tudo visualmente bagunçado. Por isso, a capa é obrigatória e o cadastro só
+                        salva com uma URL que comece com <code>http://</code> ou <code>https://</code> e termine em
+                        uma extensão de imagem (jpg, jpeg, png, gif, bmp ou webp), aceitando parâmetros depois da
+                        extensão. O campo e o botão Salvar usam a mesma regra: se a URL não passar, o campo fica
+                        marcado como inválido e o botão mostra um aviso. É uma checagem de formato, não uma
+                        verificação de que a imagem de fato carrega, mas já resolve campos vazios e links colados
+                        errados.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Navegação e filtros</h3>
+                    <p>
+                        Para estruturar a navegação e a lógica de filtros da tela de listagem, me baseei na playlist
+                        de Power Apps Canvas do canal The Analyst Nik, adaptando para o meu caso de uso. Os filtros
+                        ficam guardados em uma coleção e são aplicados nas telas de Livros e de Avaliações, com
+                        chips no topo que mostram o que está ativo e permitem remover cada critério com um clique.
+                        Foi um bom laboratório para entender como coleções, variáveis e componentes trabalham juntos
+                        no Power Apps.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 6. DECISÕES TÉCNICAS E LIMITAÇÕES ═══════════ -->
+        <section class="project-section" id="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Decisões técnicas</p>
+                <h2 class="section-heading">Decisões técnicas e limitações</h2>
+
+                <div class="accordion">
+
+                    <details class="accordion-item">
+                        <summary>Validação da capa só confere o formato</summary>
+                        <div class="accordion-body">
+                            <p>
+                                A regra aceita jpg, jpeg, png, gif, bmp e webp; links de imagens em svg ou sem extensão
+                                são recusados. Uma URL com o formato certo, mas que não aponta para uma imagem real,
+                                ainda passa. Em uma versão final, eu testaria se a imagem carrega antes de salvar.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Filtros simples e compartilhados entre telas</summary>
+                        <div class="accordion-body">
+                            <p>
+                                Título e autor filtram por “começa com”, e a nota é comparada por igualdade, sem faixa.
+                                Como a mesma coleção de filtros alimenta Livros e Avaliações, um filtro aplicado em
+                                uma tela continua valendo na outra.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Indicadores da tela inicial são recalculados ao abrir</summary>
+                        <div class="accordion-body">
+                            <p>
+                                Os cartões consultam a lista diretamente com <code>Filter</code> e <code>CountRows</code>.
+                                Com uma estante pessoal isso funciona bem, mas com muitos registros seria preciso
+                                conferir os limites de delegação do Power Apps.
+                            </p>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 7. O QUE AINDA PODE EVOLUIR ═══════════ -->
+        <section class="project-section" id="evolucoes" data-nav="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Próximas evoluções</p>
+                <h2 class="section-heading">O que ainda pode evoluir</h2>
+                <ul class="check-list">
+                    <li class="is-future">Adicionar mais critérios de filtro e ordenação na tela de Livros</li>
+                    <li class="is-future">Explorar integração com alguma API de livros para preencher capa e sinopse automaticamente</li>
+                    <li class="is-future">Criar um estado vazio ilustrado para quando a estante ainda não tem livros cadastrados</li>
+                    <li class="is-future">Testar se a imagem da capa carrega antes de salvar, além de conferir o formato da URL</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 8. CRÉDITOS E REFERÊNCIAS ═══════════ -->
+        <section class="project-section" id="creditos">
+            <div class="section-inner">
+                <div class="credits-box">
+                    <p class="credits-title">Créditos e referências</p>
+                    <p class="credits-sub">Usados como base de estudo neste protótipo, não como colaboração direta no projeto.</p>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Tutoriais em vídeo (YouTube)</p>
+                        <div class="credit-item">
+                            <span class="credit-what">Estrutura de navegação e filtros da tela de listagem</span>
+                            <span class="credit-who">The Analyst Nik, playlist Power Apps Canvas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ VOLTAR ═══════════ -->
+        <div class="project-actions">
+            <a href="index.html#projects" class="btn-secondary btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para projetos
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <div id="footer_items">
+            <span id="copyright">&copy; 2026 Bruna Maia</span>
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/bruna-maia-dos-santos/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:bmaiads@gmail.com" aria-label="E-mail">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <span>Belém · Pará · Brasil</span>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="hidden" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="src/javascript/script.js"></script>
+    <script src="src/javascript/lightbox.js"></script>
+    <script src="src/javascript/screens-viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+/* ══════════════════════════════════════
+   SCREENS-VIEWER.CSS — Visualizador de telas com filtro
+   Depende das variáveis de styles.css.
+   Carregar DEPOIS de screens.css.
+   ══════════════════════════════════════ */
+
+/* ── Barra de filtros + contador ── */
+.screens-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.viewer-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.viewer-chip {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid var(--border-medium);
+    border-radius: 999px;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.viewer-chip:hover {
+    border-color: var(--accent-secondary);
+    color: var(--text-primary);
+}
+
+.viewer-chip[aria-pressed="true"] {
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: var(--btn-text);
+}
+
+.viewer-count {
+    margin-left: auto;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.viewer-count strong {
+    color: var(--accent-small);
+    font-weight: 700;
+}
+
+/* ── Layout: lista + palco ── */
+.screens-viewer {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+/* ── Lista lateral ── */
+.viewer-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.viewer-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.viewer-item[hidden] { display: none; }
+
+.viewer-item:hover {
+    border-color: var(--border-medium);
+    color: var(--text-primary);
+}
+
+.viewer-item[aria-current="true"] {
+    background: var(--overlay-secondary-bg);
+    border-color: var(--accent-secondary);
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.viewer-item i {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: var(--overlay-accent-soft);
+    color: var(--accent-small);
+    font-size: 0.8rem;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.viewer-item[aria-current="true"] i {
+    background: var(--accent-secondary);
+    color: var(--bg-primary);
+}
+
+/* ── Palco: um card só, com foto e descrição ── */
+.screens-viewer .screen-showcase {
+    display: block;
+    margin-top: 0;
+    min-width: 0;
+}
+
+.screens-viewer .screen-item {
+    grid-template-columns: 1.5fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 18px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    animation: viewerFade 0.3s ease;
+}
+
+/* screens.css define display:grid, que anularia o atributo hidden */
+.screens-viewer .screen-item[hidden] { display: none; }
+
+/* A moldura já é o card: tira o fundo duplicado do bloco de texto */
+.screens-viewer .screen-info {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 10px 12px;
+}
+
+@keyframes viewerFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ── Mobile: lista vira faixa horizontal ── */
+@media screen and (max-width: 900px) {
+    .screens-viewer {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .viewer-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        scrollbar-width: thin;
+    }
+
+    .viewer-item {
+        width: auto;
+        flex: none;
+        white-space: nowrap;
+    }
+
+    .screens-viewer .screen-item {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 14px;
+    }
+
+    .viewer-count { margin-left: 0; }
+}

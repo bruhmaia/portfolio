@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Solicitação de Viagens · Bruna Maia</title>
+    <meta name="description" content="Solicitação e Aprovação de Viagens: protótipo de estudo em Power Apps Canvas com SharePoint e Power Automate, por Bruna Maia dos Santos." />
+    <meta name="author" content="Bruna Maia dos Santos" />
+    <link rel="canonical" href="https://bruhmaia.github.io/portfolio/viagens.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Solicitação de Viagens · Bruna Maia" />
+    <meta property="og:description" content="Protótipo de estudo em Power Apps Canvas para estruturar o fluxo de solicitação, aprovação e acompanhamento de viagens corporativas." />
+    <meta property="og:image" content="https://bruhmaia.github.io/portfolio/src/imagens/viagens/viagenshome.png" />
+    <meta property="og:image:alt" content="Tela inicial do app Solicitação de Viagens" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://bruhmaia.github.io/portfolio/viagens.html" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Solicitação de Viagens · Bruna Maia" />
+    <meta name="twitter:description" content="Protótipo de estudo em Power Apps Canvas para solicitação e aprovação de viagens corporativas." />
+    <meta name="twitter:image" content="https://bruhmaia.github.io/portfolio/src/imagens/viagens/viagenshome.png" />
+
+    <!-- Theme color -->
+    <meta name="theme-color" content="#082A38" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Solicitação de Viagens",
+        "description": "Protótipo de estudo em Power Apps Canvas com SharePoint e Power Automate para solicitação, aprovação multinível e acompanhamento de viagens corporativas.",
+        "url": "https://bruhmaia.github.io/portfolio/viagens.html",
+        "author": {
+            "@type": "Person",
+            "name": "Bruna Maia dos Santos",
+            "url": "https://bruhmaia.github.io/portfolio/"
+        },
+        "about": ["Power Apps Canvas", "SharePoint", "Power Automate", "Low-Code"]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="src/styles/styles.css" />
+    <link rel="stylesheet" href="src/styles/header.css" />
+    <link rel="stylesheet" href="src/styles/footer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/hero.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/content.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens-viewer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/accordion.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/credits.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/lightbox.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/flow-diagram.css" />
+</head>
+<body>
+
+    <a href="#content" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header>
+        <nav id="navbar" aria-label="Principal">
+            <a href="index.html" class="logo">
+                <span class="logo-bruna">Bruna</span><span class="logo-maia">Maia</span>
+            </a>
+
+            <ul id="nav_list">
+                <li class="nav-item"><a href="#topo">Apresentação</a></li>
+                <li class="nav-item"><a href="#contexto">Contexto</a></li>
+                <li class="nav-item"><a href="#telas">Telas</a></li>
+                <li class="nav-item"><a href="#construcao">Construção</a></li>
+                <li class="nav-item"><a href="#decisoes">Decisões</a></li>
+</ul>
+
+            <a href="index.html#projects" class="btn-curriculo btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
+            </a>
+
+            <button id="mobile_btn" aria-label="Abrir menu" aria-controls="nav_list" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+
+        <!-- ═══════════ 1. HERO ═══════════ -->
+        <section class="project-hero" id="topo">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <p class="project-eyebrow">Projeto</p>
+                        <h1 class="project-title">Solicitação de <span class="title-accent">Viagens</span></h1>
+
+                        <p class="project-subtitle">
+                            Protótipo desenvolvido no Power Apps Canvas para organizar pedidos de viagem
+                            corporativa em um só lugar: da solicitação ao acompanhamento do status, com fluxo
+                            de aprovação construído no Power Automate. Inclui dashboard de custos e relatório
+                            em PDF.
+                        </p>
+                        <p class="hero-meta">
+                            <span class="meta-item">Protótipo de estudo</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">Power Apps Canvas</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">SharePoint</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">Power Automate</span>
+                        </p>
+                        <div class="project-tags">
+                            <span>Power Apps</span>
+                            <span>SharePoint</span>
+                            <span>Power Automate</span>
+                            <span>Office 365</span>
+                            <span>Microsoft Graph</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="app-visual">
+                            <div class="vimeo-container">
+                                <div style="padding:56.25% 0 0 0;position:relative;">
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1231080501?badge=0&autopause=0&player_id=0&app_id=58479"
+                                        frameborder="0"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="Solicitação de Viagens, vídeo de apresentação"
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-summary" role="group" aria-label="Resumo do projeto">
+                    <div class="summary-item">
+                        <p class="summary-label">O problema</p>
+                        <p>Pedidos de viagem que dependem de e-mails soltos, sem clareza sobre status, custos e quem precisa decidir.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Minha contribuição</p>
+                        <p>Telas, regras do formulário, dashboard de custos, relatório em PDF, favoritas e preenchimento do endereço pelo CEP. O fluxo de aprovação partiu de um tutorial e foi adaptado.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Destaque técnico</p>
+                        <p>Aprovação em sequência no Power Automate, com um link que abre o app direto na solicitação a ser avaliada.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 2. CONTEXTO ═══════════ -->
+        <section class="project-section" id="contexto">
+            <div class="section-inner">
+                <p class="section-label">Motivação</p>
+                <h2 class="section-heading">Contexto</h2>
+                <div class="section-body">
+                    <p>
+                        Pedidos de viagem corporativa costumam depender de e-mails soltos e aprovações informais,
+                        o que dificulta acompanhar status, custos estimados e quem precisa decidir em cada etapa.
+                        A proposta deste projeto foi explorar como estruturar esse fluxo em uma única aplicação,
+                        do preenchimento da solicitação até a decisão final, combinando Power Apps, SharePoint
+                        e automação de aprovação com Power Automate.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Papel e escopo</h3>
+                    <p>
+                        Projeto individual desenvolvido a partir de tutoriais e referências online, com
+                        adaptações próprias ao caso de viagens. O fluxo de aprovação parte de um tutorial em
+                        vídeo do Reza Dorrani. O dashboard financeiro, a geração de PDF em A4, a lógica de
+                        favoritas e o auto-preenchimento de endereço via ViaCEP foram construídos e ajustados
+                        durante o desenvolvimento do protótipo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 3. OBJETIVOS ═══════════ -->
+        <section class="project-section" id="objetivos" data-nav="contexto">
+            <div class="section-inner">
+                <p class="section-label">Propósito</p>
+                <h2 class="section-heading">Objetivos do projeto</h2>
+                <ul class="check-list">
+                    <li>Centralizar a criação e o acompanhamento de solicitações de viagem</li>
+                    <li>Automatizar a aprovação com múltiplos responsáveis em sequência</li>
+                    <li>Dar visibilidade de custos estimados (passagem + hospedagem) por solicitação e no agregado</li>
+                    <li>Permitir favoritar e repetir solicitações recorrentes</li>
+                    <li>Gerar relatórios em PDF (resumido e completo) e enviá-los por e-mail</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 4. TELAS DO APLICATIVO ═══════════ -->
+        <section class="project-section" id="telas">
+            <div class="section-inner">
+                <p class="section-label">Resultado</p>
+                <h2 class="section-heading">Telas do aplicativo</h2>
+
+                <!-- Filtros + contador -->
+                <div class="screens-toolbar">
+                    <div class="viewer-chips" role="group" aria-label="Filtrar telas por grupo">
+                        <button type="button" class="viewer-chip" data-filter="todas" aria-pressed="true">Todas</button>
+                        <button type="button" class="viewer-chip" data-filter="acompanhamento" aria-pressed="false">Acompanhamento</button>
+                        <button type="button" class="viewer-chip" data-filter="criacao" aria-pressed="false">Criação</button>
+                        <button type="button" class="viewer-chip" data-filter="relatorio" aria-pressed="false">Relatório</button>
+                    </div>
+                    <p class="viewer-count" aria-live="polite"></p>
+                </div>
+
+                <div class="screens-viewer">
+
+                    <!-- Lista lateral -->
+                    <div class="viewer-list" role="group" aria-label="Telas do aplicativo">
+                        <button type="button" class="viewer-item" data-target="tela-home" data-group="acompanhamento"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</button>
+                        <button type="button" class="viewer-item" data-target="tela-dashboard" data-group="acompanhamento"><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Dashboard</button>
+                        <button type="button" class="viewer-item" data-target="tela-solicitacoes" data-group="acompanhamento"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>Minhas Solicitações</button>
+                        <button type="button" class="viewer-item" data-target="tela-favoritas" data-group="acompanhamento"><i class="fa-solid fa-star" aria-hidden="true"></i>Favoritas</button>
+                        <button type="button" class="viewer-item" data-target="tela-nova" data-group="criacao"><i class="fa-solid fa-plane-departure" aria-hidden="true"></i>Nova Solicitação</button>
+                        <button type="button" class="viewer-item" data-target="tela-email" data-group="criacao"><i class="fa-solid fa-envelope" aria-hidden="true"></i>E-mail aos Revisores</button>
+                        <button type="button" class="viewer-item" data-target="tela-detalhes" data-group="relatorio"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>Detalhes da Viagem</button>
+                        <button type="button" class="viewer-item" data-target="tela-pdf" data-group="relatorio"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>PDF Relatório</button>
+                    </div>
+
+                    <!-- Palco: um card por tela, só um visível por vez -->
+                    <div class="screen-showcase">
+
+                        <!-- 1. Home -->
+                        <div class="screen-item" id="tela-home">
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/viagens/viagenshome.png"
+                                         alt="Tela inicial do app Solicitação de Viagens com cards de resumo e favoritas"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Home</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Saudação personalizada e data</span></div>
+                                    <div class="feature"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Cards-resumo e solicitações favoritas</span></div>
+                                </div>
+                                <p>Tela inicial com saudação personalizada, cards de total, pendentes e aprovadas das solicitações do usuário, atalhos para criar uma solicitação e ver pendentes ou favoritas, a lista das próximas viagens aprovadas, da mais próxima para a mais distante, com contagem regressiva e custo estimado, e uma prévia das favoritas.</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Dashboard -->
+                        <div class="screen-item" id="tela-dashboard" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/viagens/viagensdashboard.png"
+                                         alt="Dashboard com gráfico de barras empilhadas e indicadores financeiros"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Dashboard</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Gráfico de barras empilhadas (6 meses)</span></div>
+                                    <div class="feature"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i><span>Indicadores financeiros e taxa de aprovação</span></div>
+                                </div>
+                                <p>Visão geral com KPIs, gráfico mensal de solicitações por status e cards de rodapé cruzando os dados para mostrar o valor aprovado e os custos estimados com passagens e hotéis.</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Minhas Solicitações -->
+                        <div class="screen-item" id="tela-solicitacoes" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/viagens/viagenssolicitacoes.png"
+                                         alt="Tela de Minhas Solicitações com abas por status"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Minhas Solicitações</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-filter" aria-hidden="true"></i><span>Abas por status com contador</span></div>
+                                    <div class="feature"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Busca por código ou motivo</span></div>
+                                </div>
+                                <p>Listagem das solicitações do usuário, com abas de status (Todos, Aprovado, Pendente e Rejeitado) e contador, busca e cards que mostram o período, o destino, o custo total e os aprovadores, com indicação do status de cada um e acesso à tela de detalhes.</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Favoritas -->
+                        <div class="screen-item" id="tela-favoritas" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/viagens/viagensfavorito.png"
+                                         alt="Tela de Favoritas com opção de repetir viagem"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Favoritas</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Favoritar, com abas e contador</span></div>
+                                    <div class="feature"><i class="fa-solid fa-copy" aria-hidden="true"></i><span>Repetir viagem a partir de uma favorita</span></div>
+                                </div>
+                                <p>Tela dedicada a viagens recorrentes, com abas Todas e Favoritas (com contador) e busca. Permite marcar ou desmarcar favoritas, abrir os detalhes e repetir uma viagem, aproveitando os dados de voo e hospedagem como ponto de partida para um novo pedido.</p>
+                            </div>
+                        </div>
+
+                        <!-- 5. Nova Solicitação -->
+                        <div class="screen-item" id="tela-nova" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/viagens/viagensnovo.png"
+                                         alt="Formulário de Nova Solicitação com seções recolhíveis"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Nova Solicitação</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-list-check" aria-hidden="true"></i><span>Seções recolhíveis e aprovadores em sequência</span></div>
+                                    <div class="feature"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Endereço preenchido a partir do CEP (Brasil)</span></div>
+                                </div>
+                                <p>Formulário dividido em Dados da Viagem, Voo e Hospedagem e Anexos, com seções recolhíveis e seleção de múltiplos aprovadores (a ordem escolhida define a sequência). Ao informar o CEP de um endereço no Brasil, Estado, Cidade, Bairro e Logradouro são preenchidos automaticamente e continuam editáveis. Código da solicitação, solicitante e status inicial são definidos pelo app, e um aviso protege contra a perda de alterações não salvas.</p>
+                            </div>
+                        </div>
+
+                        <!-- 6. Enviar E-mail aos Revisores -->
+                        <div class="screen-item" id="tela-email" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/viagens/viagensemail.png"
+                                         alt="Tela de envio de e-mail aos revisores com people picker"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Enviar E-mail aos Revisores</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-address-book" aria-hidden="true"></i><span>People picker e destinatários editáveis</span></div>
+                                    <div class="feature"><i class="fa-solid fa-paperclip" aria-hidden="true"></i><span>Anexos, texto rico e validação de envio</span></div>
+                                </div>
+                                <p>Tela de composição de e-mail com busca de pessoas no Office 365, destinatários pré-carregados a partir dos aprovadores da solicitação (editáveis), assunto, mensagem em texto rico e anexos. Valida assunto e destinatário antes de enviar.</p>
+                            </div>
+                        </div>
+
+                        <!-- 7. Detalhes da Viagem -->
+                        <div class="screen-item" id="tela-detalhes" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/viagens/viagensdetalhes.png"
+                                         alt="Detalhes da viagem com histórico de aprovação e revisores"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Detalhes da Viagem</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Histórico em linha do tempo e revisores</span></div>
+                                    <div class="feature"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>PDF resumido, completo e envio por e-mail</span></div>
+                                </div>
+                                <p>Visão completa da solicitação: dados da viagem, custos estimados, histórico de aprovação em linha do tempo e os revisores com foto e indicação de status. Permite favoritar, excluir (com confirmação), enviar e-mail aos revisores, receber os dados por e-mail com PDF em anexo e gerar o relatório em PDF, resumido ou completo.</p>
+                            </div>
+                        </div>
+
+                        <!-- 8. PDF Relatório Completo -->
+                        <div class="screen-item" id="tela-pdf" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/viagens/viagenspdf.png"
+                                         alt="Tela de relatório completo em layout A4"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>PDF Relatório Completo</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>Layout A4 com endereço, custos e histórico</span></div>
+                                    <div class="feature"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download via Attachments</span></div>
+                                </div>
+                                <p>Tela dimensionada em formato A4, pensada exclusivamente para gerar o PDF completo da solicitação. Além dos dados do relatório resumido, inclui endereço de hospedagem (preenchido pelo CEP), companhia aérea, duração, responsável atual, custos e histórico de aprovação. Reaproveita a lógica de exportação da tela de Detalhes, com download pelo controle Attachments.</p>
+                            </div>
+                        </div>
+
+                    </div><!-- /screen-showcase -->
+                </div><!-- /screens-viewer -->
+            </div>
+        </section>
+
+<!-- ═══════════ 5. CONSTRUÇÃO: ARQUITETURA ═══════════ -->
+        <section class="project-section" id="construcao">
+            <div class="section-inner">
+                <p class="section-label">Arquitetura</p>
+                <h2 class="section-heading">Como as peças se conectam</h2>
+
+                <div class="flow-diagram">
+                    <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg"
+                         role="img"
+                         aria-label="Power Apps lê e grava no SharePoint e usa os conectores Office 365 (Users e Outlook) e o Microsoft Graph, que consulta o ViaCEP; o SharePoint dispara o fluxo de aprovação no Power Automate, que grava o histórico de volta no SharePoint.">
+
+                        <!-- Caixa 1: Power Apps -->
+                        <rect x="20" y="60" width="240" height="100" rx="10" class="flow-box" />
+                        <text x="140" y="100" text-anchor="middle" class="flow-title">Power Apps</text>
+                        <text x="140" y="128" text-anchor="middle" class="flow-sub">Interface · Office 365 · Graph</text>
+
+                        <!-- Seta 1 -->
+                        <line x1="270" y1="110" x2="320" y2="110" class="flow-arrow" marker-end="url(#arrowhead)" />
+
+                        <!-- Caixa 2: SharePoint -->
+                        <rect x="330" y="60" width="240" height="100" rx="10" class="flow-box" />
+                        <text x="450" y="100" text-anchor="middle" class="flow-title">SharePoint</text>
+                        <text x="450" y="128" text-anchor="middle" class="flow-sub">Dados</text>
+
+                        <!-- Setas 2 (dupla, ida e volta) -->
+                        <line x1="580" y1="100" x2="640" y2="100" class="flow-arrow" marker-end="url(#arrowhead)" />
+                        <line x1="640" y1="122" x2="580" y2="122" class="flow-arrow" marker-end="url(#arrowhead)" />
+
+                        <!-- Caixa 3: Power Automate -->
+                        <rect x="650" y="60" width="230" height="100" rx="10" class="flow-box" />
+                        <text x="765" y="100" text-anchor="middle" class="flow-title">Power Automate</text>
+                        <text x="765" y="128" text-anchor="middle" class="flow-sub">Fluxo de aprovação</text>
+
+                        <!-- Definição da seta -->
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="8"
+                                    refX="9" refY="4" orient="auto">
+                                <polygon points="0 0, 10 4, 0 8" class="flow-arrowhead" />
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 6. CONSTRUÇÃO: BASE DE DADOS E PREMISSAS ═══════════ -->
+        <section class="project-section" id="base-de-dados" data-nav="construcao">
+            <div class="section-inner">
+                <p class="section-label">Base de dados e premissas</p>
+                <h2 class="section-heading">Como a estrutura foi pensada</h2>
+
+                <p class="schema-note-top">
+                    A lista <code>Solicitações de viagem com aprovações</code> é única e não tem relacionamento
+                    com outras tabelas. Os grupos abaixo são só uma divisão por área funcional, para facilitar
+                    a leitura.
+                </p>
+
+                <div class="schema-grid-3">
+
+                    <!-- Dados da Viagem -->
+                    <figure class="schema-card">
+                        <figcaption class="schema-header">
+                            <i class="fa-solid fa-plane-departure" aria-hidden="true"></i>
+                            <strong>Dados da Viagem</strong>
+                        </figcaption>
+                        <div class="schema-scroll">
+                            <table class="schema-table">
+                                <thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Título (código)</td><td><span class="type">Texto</span></td></tr>
+                                    <tr><td>Motivo</td><td><span class="type">Texto</span></td></tr>
+                                    <tr><td>Solicitante</td><td><span class="type">Pessoa</span></td></tr>
+                                    <tr><td>Data de início da viagem</td><td><span class="type">Data</span></td></tr>
+                                    <tr><td>Data de término da viagem</td><td><span class="type">Data</span></td></tr>
+                                    <tr><td>Duração da viagem (dias)</td><td><span class="type">Número</span></td></tr>
+                                    <tr><td>Status</td><td><span class="type">Escolha</span></td></tr>
+                                    <tr><td>Criado</td><td><span class="type">Data e hora</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </figure>
+
+                    <!-- Voo e Hospedagem -->
+                    <figure class="schema-card">
+                        <figcaption class="schema-header">
+                            <i class="fa-solid fa-hotel" aria-hidden="true"></i>
+                            <strong>Voo e Hospedagem</strong>
+                        </figcaption>
+                        <div class="schema-scroll">
+                            <table class="schema-table">
+                                <thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Linha aérea</td><td><span class="type">Escolha</span></td></tr>
+                                    <tr><td>Tarifa aérea estimada</td><td><span class="type">Moeda</span></td></tr>
+                                    <tr><td>Nome do Hotel</td><td><span class="type">Texto</span></td></tr>
+                                    <tr><td>Custo estimado do Hotel</td><td><span class="type">Moeda</span></td></tr>
+                                    <tr><td>CEP</td><td><span class="type">Texto</span></td></tr>
+                                    <tr><td>País</td><td><span class="type">Texto</span></td></tr>
+                                    <tr><td>Estado</td><td><span class="type">Texto</span></td></tr>
+                                    <tr><td>Cidade</td><td><span class="type">Texto</span></td></tr>
+                                    <tr><td>Logradouro</td><td><span class="type">Texto</span></td></tr>
+                                    <tr><td>Bairro</td><td><span class="type">Texto</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </figure>
+
+                    <!-- Aprovação -->
+                    <figure class="schema-card">
+                        <figcaption class="schema-header">
+                            <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                            <strong>Aprovação</strong>
+                        </figcaption>
+                        <div class="schema-scroll">
+                            <table class="schema-table">
+                                <thead><tr><th scope="col">Coluna</th><th scope="col">Tipo</th></tr></thead>
+                                <tbody>
+                                    <tr><td>ResponsaveisAprovacao</td><td><span class="type">Pessoa (múltipla)</span></td></tr>
+                                    <tr><td>Atribuído</td><td><span class="type">Pessoa</span></td></tr>
+                                    <tr><td>HistoricoAprovacao</td><td><span class="type">Texto longo</span></td></tr>
+                                    <tr><td>DecisoesTomadas</td><td><span class="type">Número</span></td></tr>
+                                    <tr><td>Favorita</td><td><span class="type">Sim/Não</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </figure>
+
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">A lista principal</h3>
+                    <p>
+                        O app usa uma única lista do SharePoint como fonte de dados,
+                        <code>Solicitações de viagem com aprovações</code>, que concentra os dados da viagem
+                        (<code>Título</code> com o código da solicitação, motivo, destino, período), custos
+                        estimados, endereço de hospedagem, os <code>ResponsaveisAprovacao</code> (coluna de
+                        pessoa multivalorada), o responsável atual (<code>Atribuído</code>), o status, o
+                        histórico textual de decisões e a marcação de favorita. As integrações são com o
+                        Office 365 Users (busca de pessoas e foto de perfil), o Office 365 Outlook (envio de
+                        e-mails com anexo) e o Microsoft Graph (usado na consulta de CEP, descrita abaixo).
+                    </p>
+                    <p>
+                        O custo total não é uma coluna: o app o calcula somando
+                        <code>Tarifa aérea estimada</code> e <code>Custo estimado do Hotel</code>.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Auto-preenchimento de endereço</h3>
+                    <p>
+                        Ao sair do campo CEP no formulário de nova solicitação (apenas para endereços do
+                        Brasil), um <code>Timer</code> dispara a consulta: a ação <code>HttpRequest</code> do
+                        conector Office 365 Groups chama o Microsoft Graph e grava o retorno da API pública
+                        ViaCEP em um arquivo temporário no OneDrive, que o app lê de volta para preencher
+                        Estado, Cidade, Bairro e Logradouro. Os campos continuam editáveis. É um contorno para
+                        evitar o conector HTTP, que é Premium.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Dashboard e indicadores</h3>
+                    <p>
+                        A tela de <code>Dashboard</code> monta, no <code>OnVisible</code>, uma coleção com os
+                        últimos 6 meses e contabiliza aprovadas, pendentes e recusadas por mês para desenhar um
+                        gráfico de barras empilhadas construído com retângulos dimensionados por fórmula, sem
+                        depender de um componente de gráfico nativo. Os cards de rodapé cruzam os mesmos dados
+                        para mostrar o valor total aprovado, os custos estimados com passagens e com hotéis e a taxa de aprovação.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 7. CONSTRUÇÃO: FLUXO DE APROVAÇÃO ═══════════ -->
+        <section class="project-section" id="aprovacao" data-nav="construcao">
+            <div class="section-inner">
+                <p class="section-label">Automação</p>
+                <h2 class="section-heading">Fluxo de aprovação no Power Automate</h2>
+
+                <div class="screen-item align-top">
+                    <div class="screen-visual">
+                        <div class="real-screenshot">
+                            <img src="src/imagens/viagens/viagensautomate.png"
+                                 alt="Fluxo de aprovação no Power Automate"
+                                 loading="lazy" />
+                            <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="screen-info">
+                        <h3>Como funciona</h3>
+                        <p>
+                            Baseado em tutorial em vídeo de Reza Dorrani, o fluxo é disparado quando um item é criado
+                            ou modificado na lista de solicitações, com uma condição de gatilho que só o deixa rodar
+                            enquanto a solicitação está <strong>Pendente</strong>. Cada decisão atualiza o item, e essa
+                            atualização dispara a etapa do próximo aprovador; quando o status muda para Aprovado ou
+                            Rejeitado, o fluxo para de rodar. Em cada etapa, ele chama uma ação nativa de aprovação
+                            (<code>Start and wait for an approval</code>), direcionada aos responsáveis cadastrados,
+                            e aguarda a decisão. A aprovação leva um link que abre o app direto na solicitação: o
+                            fluxo monta a URL do app com o ID do item, e a tela de Detalhes lê esse ID com
+                            <code>Param("ID")</code> ao abrir. Assim, quem aprova não precisa procurar o pedido na lista.
+                        </p>
+                        <p>
+                            A partir da decisão tomada, o fluxo se ramifica: se aprovado, atualiza o item e verifica
+                            se aquele era o último aprovador da cadeia. Em caso positivo, registra o desfecho final
+                            na lista via requisição HTTP direta ao SharePoint; se rejeitado, atualiza o item e já
+                            registra a rejeição da mesma forma. Essa requisição HTTP é o que alimenta o campo de
+                            histórico de aprovação exibido nas telas de Detalhes e no PDF do relatório.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 8. DECISÕES TÉCNICAS E LIMITAÇÕES ═══════════ -->
+        <section class="project-section" id="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Decisões técnicas</p>
+                <h2 class="section-heading">Decisões técnicas e limitações</h2>
+
+                <div class="accordion">
+
+                    <details class="accordion-item">
+                        <summary>Consulta de CEP</summary>
+                        <div class="accordion-body">
+                            <p>
+                                Sem acesso ao conector HTTP (Premium), a consulta ao ViaCEP usa um contorno: o
+                                <code>HttpRequest</code> do conector Office 365 Groups chama o Microsoft Graph,
+                                grava o retorno em um arquivo no OneDrive e o app lê esse arquivo para preencher o
+                                endereço. Como o preenchimento automático é só um apoio, os campos continuam
+                                editáveis e o pedido pode ser enviado com o endereço digitado à mão. Em produção,
+                                com licença Premium, eu trocaria esse contorno por uma chamada direta pelo
+                                conector HTTP ou por um fluxo do Power Automate.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Sem licença Premium</summary>
+                        <div class="accordion-body">
+                            <p>
+                                O ambiente do protótipo não tem licença Premium, então evitei conectores que exigem
+                                esse plano. Os contornos foram usar a ação nativa de aprovação dentro dos limites do
+                                ambiente e, para o CEP, o <code>HttpRequest</code> do Office 365 Groups chamando o
+                                Microsoft Graph (detalhado acima).
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Gráfico construído manualmente</summary>
+                        <div class="accordion-body">
+                            <p>
+                                O gráfico de barras empilhadas do dashboard é desenhado com retângulos posicionados
+                                por fórmula, sem componente de gráfico nativo. Foi a alternativa encontrada para
+                                visualizar dados dentro das limitações do ambiente. Em produção, o caminho seria
+                                a integração com o Power BI.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Histórico de aprovação</summary>
+                        <div class="accordion-body">
+                            <p>
+                                No protótipo, o histórico foi mantido em um único campo de texto, seguindo o padrão
+                                do tutorial de aprovação. Funciona bem com poucas decisões por solicitação. Para uma
+                                aplicação de produção, eu estudaria uma estrutura com uma lista separada, registrando
+                                cada decisão como uma linha própria.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Status dos aprovadores</summary>
+                        <div class="accordion-body">
+                            <p>
+                                O app não guarda a decisão individual de cada pessoa. O status exibido para cada
+                                revisor é deduzido a partir do número de decisões tomadas
+                                (<code>DecisoesTomadas</code>) e de quem está com a aprovação no momento
+                                (<code>Atribuído</code>). Por isso é uma indicação aproximada: só ao final da cadeia
+                                todos aparecem como aprovados ou rejeitados. A evolução natural é registrar cada
+                                decisão em uma lista própria.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>PDF em A4</summary>
+                        <div class="accordion-body">
+                            <p>
+                                A tela de geração de PDF é dimensionada em formato A4 e pensada exclusivamente para
+                                impressão. Ela reaproveita a mesma lógica de exportação da tela de Detalhes, com uma
+                                diagramação própria para caber numa página.
+                            </p>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 9. O QUE AINDA PODE EVOLUIR ═══════════ -->
+        <section class="project-section" id="evolucoes" data-nav="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Próximas evoluções</p>
+                <h2 class="section-heading">O que ainda pode evoluir</h2>
+                <ul class="check-list">
+                    <li class="is-future">Levar o dashboard para o Power BI, integrado ao app, no lugar do gráfico desenhado com retângulos</li>
+                    <li class="is-future">Adicionar notificações automáticas aos aprovadores quando uma decisão fica pendente por muito tempo</li>
+                    <li class="is-future">Migrar o histórico de aprovação para uma lista filha, uma linha por decisão, o que também permitiria mostrar o status individual de cada aprovador</li>
+                    <li class="is-future">Testar a responsividade em telas menores, hoje pensada principalmente para desktop</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 10. CRÉDITOS E REFERÊNCIAS ═══════════ -->
+        <section class="project-section" id="creditos">
+            <div class="section-inner">
+                <div class="credits-box">
+                    <p class="credits-title">Créditos e referências</p>
+                    <p class="credits-sub">Usados como base de estudo neste protótipo, não como colaboração direta no projeto.</p>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Tutoriais em vídeo (YouTube)</p>
+                        <div class="credit-item"><span class="credit-what">Fluxo de aprovação no Power Automate</span><span class="credit-who">Reza Dorrani</span></div>
+                        <div class="credit-item"><span class="credit-what">Menu com múltiplos níveis</span><span class="credit-who">Tolu Victor</span></div>
+                    </div>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">APIs e serviços externos</p>
+                        <div class="credit-item"><span class="credit-what">Consulta de endereço por CEP</span><span class="credit-who">ViaCEP</span></div>
+                    </div>
+
+                    <p class="credits-sub">
+                        Dados utilizados: os dados exibidos na aplicação são fictícios ou provenientes de bases públicas,
+                        como a Prefeitura de Belém, e são utilizados exclusivamente para fins educacionais.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ VOLTAR ═══════════ -->
+        <div class="project-actions">
+            <a href="index.html#projects" class="btn-secondary btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para projetos
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <div id="footer_items">
+            <span id="copyright">&copy; 2026 Bruna Maia</span>
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/bruna-maia-dos-santos/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:bmaiads@gmail.com" aria-label="E-mail">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <span>Belém · Pará · Brasil</span>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="hidden" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="src/javascript/script.js"></script>
+    <script src="src/javascript/lightbox.js"></script>
+    <script src="src/javascript/screens-viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Jogo 2048 em Power Apps · Bruna Maia</title>
+    <meta name="description" content="Jogo 2048 desenvolvido em Power Apps Canvas, com grid 4×4, lógica de colapso e merge por linha em Power Fx." />
+    <meta name="author" content="Bruna Maia dos Santos" />
+    <link rel="canonical" href="https://bruhmaia.github.io/portfolio/experimentos/2048.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Jogo 2048 em Power Apps · Bruna Maia" />
+    <meta property="og:description" content="Jogo 2048 em Power Apps Canvas com grid 4×4, merge por linha e prototipação assistida por IA." />
+    <meta property="og:image" content="https://bruhmaia.github.io/portfolio/src/imagens/2048/telainicial.png" />
+    <meta property="og:image:alt" content="Tela inicial do 2048 em Power Apps" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://bruhmaia.github.io/portfolio/experimentos/2048.html" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jogo 2048 em Power Apps · Bruna Maia" />
+    <meta name="twitter:description" content="Jogo 2048 em Power Apps Canvas." />
+    <meta name="twitter:image" content="https://bruhmaia.github.io/portfolio/src/imagens/2048/telainicial.png" />
+
+    <!-- Theme color -->
+    <meta name="theme-color" content="#082A38" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "2048",
+        "description": "Jogo 2048 desenvolvido em Power Apps Canvas, com grid 4×4, lógica de colapso e merge por linha e prototipação assistida por IA.",
+        "url": "https://bruhmaia.github.io/portfolio/experimentos/2048.html",
+        "author": {
+            "@type": "Person",
+            "name": "Bruna Maia dos Santos",
+            "url": "https://bruhmaia.github.io/portfolio/"
+        },
+        "about": ["Power Apps Canvas", "Game Development", "Power Fx", "Low-Code", "IA"]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../src/styles/styles.css" />
+    <link rel="stylesheet" href="../src/styles/header.css" />
+    <link rel="stylesheet" href="../src/styles/footer.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/hero.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/content.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/screens.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/credits.css" />
+    <link rel="stylesheet" href="../src/styles/projeto-detalhe/experimentos.css" />
+</head>
+<body>
+
+    <a href="#content" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header>
+        <nav id="navbar" aria-label="Principal">
+            <a href="../index.html" class="logo">
+                <span class="logo-bruna">Bruna</span><span class="logo-maia">Maia</span>
+            </a>
+
+            <ul id="nav_list">
+                <li class="nav-item"><a href="#topo">Apresentação</a></li>
+                <li class="nav-item"><a href="#contexto">Contexto</a></li>
+                <li class="nav-item"><a href="#funcionalidades">Funcionalidades</a></li>
+                <li class="nav-item"><a href="#processo">Processo</a></li>
+            </ul>
+
+            <a href="../experimentos.html" class="btn-curriculo btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
+            </a>
+
+            <button id="mobile_btn" aria-label="Abrir menu" aria-controls="nav_list" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+
+        <!-- ═══════════ HERO ═══════════ -->
+        <section class="project-hero" id="topo">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <p class="project-eyebrow">Experimento</p>
+                        <h1 class="project-title">2048</h1>
+                        <p class="project-subtitle">
+                            Jogo 2048 desenvolvido no Power Apps Canvas, com grid 4×4, colapso e merge por
+                            linha calculados em Power Fx. Prototipado por meio de ciclos de tentativa e erro
+                            com apoio de IA.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>Power Apps</span>
+                            <span>Game Development</span>
+                            <span>Power Fx</span>
+                            <span>IA</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="app-visual">
+                            <div class="vimeo-container">
+                                <div style="padding:56.25% 0 0 0;position:relative;">
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1231153355?badge=0&autopause=0&player_id=0&app_id=58479"
+                                        frameborder="0"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="2048, demonstração em vídeo"
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ CONTEXTO ═══════════ -->
+        <section class="project-section" id="contexto">
+            <div class="section-inner">
+                <p class="section-label">Motivação</p>
+                <h2 class="section-heading">Contexto</h2>
+                <div class="section-body">
+                    <p>
+                        2048 é um jogo de deslizar e mesclar. Parece simples, mas o Power Apps não tem uma
+                        estrutura de matriz onde você possa percorrer linhas e colunas aplicando uma regra.
+                        O armazenamento é uma coleção de 16 células (linha, coluna, valor); a manipulação,
+                        porém, acontece em variáveis temporárias (vA1 a vA4), porque é mais simples escrever
+                        a regra de colapso e merge sobre quatro valores isolados do que sobre uma coleção.
+                    </p>
+                    <p>
+                        A cada movimento, o app extrai a linha ou coluna na direção pressionada para as
+                        variáveis temporárias, desloca as peças na direção do movimento deixando os espaços vazios
+                        no final, soma pares iguais e grava o resultado de volta na coleção com <code>UpdateIf</code>.
+                        Por exemplo, a linha <code>0 · 2 · 0 · 2</code> movida para a esquerda vira
+                        <code>4 · 0 · 0 · 0</code>. É a mesma lógica do jogo
+                        original, traduzida para as ferramentas que a plataforma oferece.
+                    </p>
+                    <p>
+                        O projeto foi prototipado com apoio de IA. A abordagem foi iterativa: gerar um YAML
+                        inicial, importar, testar, e reportar o erro específico que aparecia. Comentários
+                        como "isso quebrou", "essa função não existe" ou "o merge não funcionou" guiaram cada
+                        rodada de ajuste até o jogo chegar a um estado funcional.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ FUNCIONALIDADES ═══════════ -->
+        <section class="project-section" id="funcionalidades">
+            <div class="section-inner">
+                <p class="section-label">Funcionalidades</p>
+                <h2 class="section-heading">O que o jogo tem</h2>
+
+                <div class="features-grid">
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-table-cells" aria-hidden="true"></i>
+                        </div>
+                        <h3>Grid 4×4 em coleção</h3>
+                        <p>16 células representadas em uma coleção local, cada uma com linha, coluna e valor, atualizadas a cada movimento.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-arrow-down-up-across-line" aria-hidden="true"></i>
+                        </div>
+                        <h3>Colapso e merge por linha</h3>
+                        <p>Ao deslizar, os valores não-zero são empurrados na direção escolhida e pares iguais se somam em um só, seguindo a regra do jogo original.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-dice" aria-hidden="true"></i>
+                        </div>
+                        <h3>Nova peça aleatória</h3>
+                        <p>Após cada movimento válido, o app sorteia uma célula vazia e insere um 2 ou um 4, dando continuidade à partida.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                        </div>
+                        <h3>Pontuação acumulada</h3>
+                        <p>Cada merge soma ao placar o valor da peça resultante. O contador fica fixo no topo, atualizado em tempo real.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                        </div>
+                        <h3>Cores por valor</h3>
+                        <p>Cada valor de peça tem sua própria cor, do tom neutro do 2 ao dourado do 2048, seguindo a paleta clássica do jogo.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                        </div>
+                        <h3>Novo jogo a qualquer momento</h3>
+                        <p>Um botão reinicia o tabuleiro, zera o placar e insere duas peças novas (2 ou 4) em posições aleatórias.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ PROCESSO ═══════════ -->
+        <section class="project-section" id="processo">
+            <div class="section-inner">
+                <p class="section-label">Processo</p>
+                <h2 class="section-heading">Como foi construído</h2>
+
+                <div class="process-steps">
+
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Estrutura do grid</h3>
+                            <p>Criação da coleção de 16 células, cada uma com linha, coluna e valor. Todas começam com valor zero e vão sendo preenchidas conforme o jogo acontece.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Lógica de colapso e merge</h3>
+                            <p>Para cada direção, o app extrai a linha ou coluna em variáveis separadas, empurra os valores não-zero, aplica o merge por pares iguais e devolve o resultado ao grid com <code>UpdateIf</code>.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Nova peça e placar</h3>
+                            <p>Após cada movimento válido, o app escolhe uma célula vazia aleatória e insere um 2 ou um 4, além de somar ao placar o valor dos merges daquele movimento.</p>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Limitações e o que ficou de fora</h3>
+                            <p>Sem loops em Power Fx, a lógica das quatro direções ficou repetitiva: cada direção tem seu próprio bloco de manipulação. É funcional, mas é o ponto que mais se beneficiaria de uma refatoração. Também não há detecção de fim de jogo (quando nenhuma peça pode se mover ou se fundir): hoje o jogo continua até o usuário apertar "Novo jogo".</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ CRÉDITOS ═══════════ -->
+        <section class="project-section">
+            <div class="section-inner">
+                <div class="credits-box">
+                    <p class="credits-title">Créditos e referências</p>
+                    <p class="credits-sub">Usados como base de estudo neste experimento, não como colaboração direta no projeto.</p>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Ferramentas de apoio</p>
+                        <div class="credit-item"><span class="credit-what">YAML inicial gerado com IA. Os testes, a identificação de bugs e as decisões de correção foram meus</span><span class="credit-who">Claude</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ VOLTAR ═══════════ -->
+        <div class="project-actions">
+            <a href="../experimentos.html" class="btn-secondary btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para experimentos
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <div id="footer_items">
+            <span id="copyright">&copy; 2026 Bruna Maia</span>
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/bruna-maia-dos-santos/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:bmaiads@gmail.com" aria-label="E-mail">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <span>Belém · Pará · Brasil</span>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="hidden" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="../src/javascript/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>Gestão de Treinamentos · Bruna Maia</title>
+    <meta name="description" content="Gestão de Treinamentos: protótipo de estudo em Power Apps Canvas com SharePoint, por Bruna Maia dos Santos." />
+    <meta name="author" content="Bruna Maia dos Santos" />
+    <link rel="canonical" href="https://bruhmaia.github.io/portfolio/treinamentos.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Gestão de Treinamentos · Bruna Maia" />
+    <meta property="og:description" content="Protótipo em Power Apps Canvas para centralizar inscrições, presença, avaliações e certificados de treinamentos." />
+    <meta property="og:image" content="https://bruhmaia.github.io/portfolio/src/imagens/treinamentos/treinamentohome.png" />
+    <meta property="og:image:alt" content="Portal de boas-vindas do app Gestão de Treinamentos" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://bruhmaia.github.io/portfolio/treinamentos.html" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gestão de Treinamentos · Bruna Maia" />
+    <meta name="twitter:description" content="Protótipo em Power Apps Canvas para gestão de treinamentos, com adaptação responsiva." />
+    <meta name="twitter:image" content="https://bruhmaia.github.io/portfolio/src/imagens/treinamentos/treinamentohome.png" />
+
+    <!-- Theme color -->
+    <meta name="theme-color" content="#082A38" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Gestão de Treinamentos",
+        "description": "Protótipo em Power Apps Canvas com SharePoint para gestão de treinamentos, incluindo presença, avaliações, quiz, certificados e adaptação responsiva.",
+        "url": "https://bruhmaia.github.io/portfolio/treinamentos.html",
+        "author": {
+            "@type": "Person",
+            "name": "Bruna Maia dos Santos",
+            "url": "https://bruhmaia.github.io/portfolio/"
+        },
+        "about": ["Power Apps Canvas", "SharePoint", "Low-Code", "Responsivo"]
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="src/styles/styles.css" />
+    <link rel="stylesheet" href="src/styles/header.css" />
+    <link rel="stylesheet" href="src/styles/footer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/hero.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/content.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/screens-viewer.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/accordion.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/credits.css" />
+    <link rel="stylesheet" href="src/styles/projeto-detalhe/lightbox.css" />
+</head>
+<body>
+
+    <a href="#content" class="skip-link">Pular para o conteúdo</a>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header>
+        <nav id="navbar" aria-label="Principal">
+            <a href="index.html" class="logo">
+                <span class="logo-bruna">Bruna</span><span class="logo-maia">Maia</span>
+            </a>
+
+            <ul id="nav_list">
+                <li class="nav-item"><a href="#topo">Apresentação</a></li>
+                <li class="nav-item"><a href="#contexto">Contexto</a></li>
+                <li class="nav-item"><a href="#telas">Telas</a></li>
+                <li class="nav-item"><a href="#construcao">Construção</a></li>
+                <li class="nav-item"><a href="#decisoes">Decisões</a></li>
+</ul>
+
+            <a href="index.html#projects" class="btn-curriculo btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar
+            </a>
+
+            <button id="mobile_btn" aria-label="Abrir menu" aria-controls="nav_list" aria-expanded="false">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main id="content">
+
+        <!-- ═══════════ 1. HERO ═══════════ -->
+        <section class="project-hero" id="topo">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <p class="project-eyebrow">Projeto</p>
+                        <h1 class="project-title">Gestão de <span class="title-accent">Treinamentos</span></h1>
+                        <p class="project-subtitle">
+                            Protótipo desenvolvido no Power Apps Canvas para explorar a criação de uma solução de
+                            gestão de treinamentos: da programação ao registro de presença, avaliação de satisfação,
+                            quiz de conhecimento e emissão de certificados, com layout adaptável a diferentes
+                            tamanhos de tela.
+                        </p>
+                        <p class="hero-meta">
+                            <span class="meta-item">Protótipo de estudo</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">Power Apps Canvas</span>
+                            <span class="meta-dot" aria-hidden="true">·</span>
+                            <span class="meta-item">SharePoint</span>
+                        </p>
+                        <div class="project-tags">
+                            <span>Power Apps</span>
+                            <span>SharePoint</span>
+                            <span>Office 365</span>
+                            <span>Low-Code</span>
+                            <span>Responsivo</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="app-visual">
+                            <div class="vimeo-container">
+                                <div style="padding:56.25% 0 0 0;position:relative;">
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1231070468?badge=0&autopause=0&player_id=0&app_id=58479"
+                                        frameborder="0"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="Gestão de Treinamentos, vídeo de apresentação"
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-summary" role="group" aria-label="Resumo do projeto">
+                    <div class="summary-item">
+                        <p class="summary-label">O problema</p>
+                        <p>Programação, presença, avaliações e certificados espalhados em canais diferentes.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Minha contribuição</p>
+                        <p>Estrutura de dados, presença com avaliação, quiz com criador de perguntas, área de gestão e adaptação a celular, tablet e desktop. O calendário e o download do certificado partiram de tutoriais.</p>
+                    </div>
+                    <div class="summary-item">
+                        <p class="summary-label">Destaque técnico</p>
+                        <p>Certificado em PDF gerado no próprio app e programação em três visões (semana, mês e timeline) alimentadas por uma única carga de dados.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 2. CONTEXTO ═══════════ -->
+        <section class="project-section" id="contexto">
+            <div class="section-inner">
+                <div class="screen-item align-top">
+                    <div class="context-text">
+                        <p class="section-label">Motivação</p>
+                        <h2 class="section-heading">Contexto</h2>
+                        <div class="section-body">
+                            <p>
+                                Informações de treinamentos distribuídas em diferentes canais podem dificultar o
+                                acompanhamento de participantes, presença, certificados e avaliações. A proposta deste
+                                projeto foi explorar como centralizar esses processos em uma única aplicação, com
+                                telas para o participante e telas para a administração.
+                            </p>
+                            <p>
+                                Uma decisão importante desde o começo foi pensar a aplicação para funcionar em
+                                diferentes tamanhos de tela, já que parte do público acessa treinamentos pelo próprio
+                                celular. Ao lado, a demonstração em vídeo mostra o app se adaptando a celular, tablet
+                                e desktop.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="screen-visual">
+                        <div class="app-visual">
+                            <p class="video-caption">Demonstração responsiva: celular, tablet e desktop</p>
+                            <div class="vimeo-container">
+                                <div style="padding:56.25% 0 0 0;position:relative;">
+                                    <iframe
+                                        src="https://player.vimeo.com/video/1231070470?badge=0&autopause=0&player_id=0&app_id=58479"
+                                        frameborder="0"
+                                        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                                        referrerpolicy="strict-origin-when-cross-origin"
+                                        style="position:absolute;top:0;left:0;width:100%;height:100%;"
+                                        title="Gestão de Treinamentos, demonstração responsiva"
+                                        loading="lazy">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Papel e escopo</h3>
+                    <p>
+                        Projeto individual desenvolvido a partir de tutoriais e referências online, com adaptações
+                        próprias. A estrutura de dados, as telas de presença e avaliação, o quiz com criador de
+                        perguntas, a área de gestão e a adaptação responsiva foram construídos e ajustados durante
+                        o desenvolvimento do protótipo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 3. OBJETIVOS ═══════════ -->
+        <section class="project-section" id="objetivos" data-nav="contexto">
+            <div class="section-inner">
+                <p class="section-label">Propósito</p>
+                <h2 class="section-heading">Objetivos do projeto</h2>
+                <ul class="check-list">
+                    <li>Centralizar informações e programação dos treinamentos</li>
+                    <li>Registrar participação e presença em um único fluxo</li>
+                    <li>Gerar e disponibilizar certificados após a participação</li>
+                    <li>Separar avaliação de conhecimento e avaliação de satisfação</li>
+                    <li>Criar telas distintas para participantes e administradores</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 4. TELAS DO APLICATIVO ═══════════ -->
+        <section class="project-section" id="telas">
+            <div class="section-inner">
+                <p class="section-label">Resultado</p>
+                <h2 class="section-heading">Telas do aplicativo</h2>
+
+                <!-- Filtros + contador -->
+                <div class="screens-toolbar">
+                    <div class="viewer-chips" role="group" aria-label="Filtrar telas por grupo">
+                        <button type="button" class="viewer-chip" data-filter="todas" aria-pressed="true">Todas</button>
+                        <button type="button" class="viewer-chip" data-filter="acompanhamento" aria-pressed="false">Acompanhamento</button>
+                        <button type="button" class="viewer-chip" data-filter="participacao" aria-pressed="false">Participação</button>
+                        <button type="button" class="viewer-chip" data-filter="administracao" aria-pressed="false">Administração</button>
+                    </div>
+                    <p class="viewer-count" aria-live="polite"></p>
+                </div>
+
+                <div class="screens-viewer">
+
+                    <!-- Lista lateral -->
+                    <div class="viewer-list" role="group" aria-label="Telas do aplicativo">
+                        <button type="button" class="viewer-item" data-target="tela-home" data-group="acompanhamento"><i class="fa-solid fa-house" aria-hidden="true"></i>Portal de boas-vindas</button>
+                        <button type="button" class="viewer-item" data-target="tela-programacao" data-group="acompanhamento"><i class="fa-solid fa-calendar-week" aria-hidden="true"></i>Programação</button>
+                        <button type="button" class="viewer-item" data-target="tela-certificados" data-group="acompanhamento"><i class="fa-solid fa-award" aria-hidden="true"></i>Certificados</button>
+                        <button type="button" class="viewer-item" data-target="tela-imprimir" data-group="acompanhamento"><i class="fa-solid fa-print" aria-hidden="true"></i>Impressão do certificado</button>
+                        <button type="button" class="viewer-item" data-target="tela-escolher-presenca" data-group="participacao"><i class="fa-solid fa-list" aria-hidden="true"></i>Escolha: presença</button>
+                        <button type="button" class="viewer-item" data-target="tela-presenca" data-group="participacao"><i class="fa-solid fa-check-circle" aria-hidden="true"></i>Presença + avaliação</button>
+                        <button type="button" class="viewer-item" data-target="tela-escolher-quiz" data-group="participacao"><i class="fa-solid fa-list" aria-hidden="true"></i>Escolha: quiz</button>
+                        <button type="button" class="viewer-item" data-target="tela-quiz" data-group="participacao"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Quiz</button>
+                        <button type="button" class="viewer-item" data-target="tela-lista" data-group="administracao"><i class="fa-solid fa-table-list" aria-hidden="true"></i>Gestão de treinamentos</button>
+                        <button type="button" class="viewer-item" data-target="tela-adicionar" data-group="administracao"><i class="fa-solid fa-file-pen" aria-hidden="true"></i>Adicionar/editar treinamento</button>
+                        <button type="button" class="viewer-item" data-target="tela-criar-quiz" data-group="administracao"><i class="fa-solid fa-list-ol" aria-hidden="true"></i>Criador de perguntas</button>
+                    </div>
+
+                    <!-- Palco: um card por tela, só um visível por vez -->
+                    <div class="screen-showcase">
+
+                        <!-- 1. Boas-vindas -->
+                        <div class="screen-item" id="tela-home">
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/treinamentos/treinamentohome.png"
+                                         alt="Portal de boas-vindas do sistema de treinamentos"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Portal de boas-vindas</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Mensagem de boas-vindas</span></div>
+                                    <div class="feature"><i class="fa-solid fa-calendar" aria-hidden="true"></i><span>Lista de próximos treinamentos</span></div>
+                                </div>
+                                <p>Tela inicial com mensagem de boas-vindas e a lista dos treinamentos planejados que ainda não terminaram, com datas, horário, tipo de curso, instrutor e descrição, além de acesso à programação completa. A organização da tela muda conforme o tamanho do dispositivo, e a navegação é feita por um menu multinível.</p>
+                            </div>
+                        </div>
+
+                        <!-- 2. Programação -->
+                        <div class="screen-item" id="tela-programacao" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/treinamentos/treinamentocalendario.png"
+                                         alt="Calendário de programação de treinamentos"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Programação</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-calendar-week" aria-hidden="true"></i><span>Semana e mês com marcação por tipo de curso</span></div>
+                                    <div class="feature"><i class="fa-solid fa-timeline" aria-hidden="true"></i><span>Timeline de próximos meses</span></div>
+                                </div>
+                                <p>Programação dos treinamentos em três visões dos mesmos dados: uma semana navegável, com seleção de dia, lista dos treinamentos daquele dia e barras proporcionais à duração; um calendário mensal que marca início e fim de cada treinamento e, ao clicar em um dia, leva a semana até ele; e uma timeline dos próximos meses. As cores seguem o tipo de curso e o layout se reorganiza conforme o tamanho da tela. Foi uma das partes mais desafiadoras do projeto: o calendário foi montado com galerias e fórmulas de data, a partir de um tutorial, e adaptado para as três visões e para diferentes tamanhos de tela.</p>
+                            </div>
+                        </div>
+
+                        <!-- 3. Certificados -->
+                        <div class="screen-item" id="tela-certificados" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/treinamentos/treinamentocertificados.png"
+                                         alt="Biblioteca de certificados"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Certificados</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-filter" aria-hidden="true"></i><span>Filtro por categoria (tipo de curso)</span></div>
+                                    <div class="feature"><i class="fa-solid fa-download" aria-hidden="true"></i><span>Acesso ao download de cada certificado</span></div>
+                                </div>
+                                <p>Central dos certificados do participante logado, em cards com o treinamento, o tipo de curso, o instrutor, a data e o local. Um filtro por categoria organiza a lista, e cada card leva à tela de impressão, onde o certificado é baixado. A ligação entre certificados e treinamentos é feita pelo ID do treinamento.</p>
+                            </div>
+                        </div>
+
+                        <!-- 4. Impressão do certificado -->
+                        <div class="screen-item" id="tela-imprimir" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/treinamentos/treinamentoimprimir.png"
+                                         alt="Tela de impressão do certificado"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Impressão do certificado</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Modelo do Canva com dados preenchidos automaticamente</span></div>
+                                    <div class="feature"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Download em PDF e envio por e-mail</span></div>
+                                </div>
+                                <p>Tela que monta o certificado a partir de um modelo e dos dados já registrados (nome do participante, treinamento, datas e carga horária) e gera o PDF automaticamente, em A5 paisagem. O download é feito por um pop-up, e o certificado também pode ser enviado, com o PDF anexado, para o e-mail registrado na presença.</p>
+                            </div>
+                        </div>
+
+                        <!-- 5. Escolha do treinamento: presença -->
+                        <div class="screen-item" id="tela-escolher-presenca" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/treinamentos/treinamentoescolherpresenca.png"
+                                         alt="Tela de escolha do treinamento para registrar presença"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Escolha do treinamento: presença</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-list" aria-hidden="true"></i><span>Seleção do treinamento</span></div>
+                                    <div class="feature"><i class="fa-solid fa-toggle-on" aria-hidden="true"></i><span>Leitura da flag de presença</span></div>
+                                </div>
+                                <p>Etapa intermediária em que o participante escolhe qual treinamento vai registrar presença. O app confere se a pessoa já registrou presença naquele treinamento, lê a flag de presença e repassa o resultado ao formulário seguinte.</p>
+                            </div>
+                        </div>
+
+                        <!-- 6. Presença + avaliação -->
+                        <div class="screen-item" id="tela-presenca" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/treinamentos/treinamentopresenca.png"
+                                         alt="Formulário de presença e avaliação"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Presença + avaliação</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-check-circle" aria-hidden="true"></i><span>Formulário liberado pela flag de presença</span></div>
+                                    <div class="feature"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Avaliação de satisfação: nota de 1 a 10 e sugestões</span></div>
+                                </div>
+                                <p>Um único formulário reúne presença e avaliação de satisfação (nota de 1 a 10, comentário e sugestões de melhoria). Nome e e-mail vêm preenchidos a partir do usuário logado. Se a presença do treinamento não estiver liberada pela administração, o formulário não aparece e o participante vê um aviso. A nota é obrigatória, e só depois que o registro é gravado o app segue para a geração do certificado daquele registro.</p>
+                            </div>
+                        </div>
+
+                        <!-- 7. Escolha do treinamento: quiz -->
+                        <div class="screen-item" id="tela-escolher-quiz" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/treinamentos/treinamentoescolherquiz.png"
+                                         alt="Tela de escolha do treinamento para o quiz"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Escolha do treinamento: quiz</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-list" aria-hidden="true"></i><span>Seleção do treinamento</span></div>
+                                    <div class="feature"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Carregamento das perguntas e início do quiz</span></div>
+                                </div>
+                                <p>Mesma estrutura da escolha de presença, aplicada ao quiz: o participante seleciona o treinamento e, ao iniciar, o app carrega as perguntas cadastradas para ele e abre o questionário. Se o treinamento ainda não tiver perguntas, um aviso é exibido.</p>
+                            </div>
+                        </div>
+
+                        <!-- 8. Quiz -->
+                        <div class="screen-item" id="tela-quiz" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/treinamentos/treinamentoquiz.png"
+                                         alt="Tela do quiz com perguntas de múltipla escolha"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Quiz</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Correção de todas as questões ao finalizar</span></div>
+                                    <div class="feature"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Resultado em percentual, acertos e tempo</span></div>
+                                </div>
+                                <p>Questionário de múltipla escolha com todas as questões em uma lista. O quiz só é finalizado com todas as questões respondidas, e então o app corrige tudo de uma vez e trava as respostas: cada questão mostra se foi acerto ou erro e qual era a resposta correta, e um pop-up resume o resultado com o percentual em um gráfico circular desenhado em SVG, o total de acertos e o tempo gasto. Em telas maiores, um painel de estatísticas lista as questões em verde e vermelho. É um instrumento separado da avaliação de satisfação, focado em medir o conhecimento sobre o conteúdo.</p>
+                            </div>
+                        </div>
+
+                        <!-- 9. Gestão de treinamentos -->
+                        <div class="screen-item" id="tela-lista" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/treinamentos/treinamentoslista.png"
+                                         alt="Painel administrativo de treinamentos"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Gestão de treinamentos</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Busca por título e filtro por tipo</span></div>
+                                    <div class="feature"><i class="fa-solid fa-toggle-on" aria-hidden="true"></i><span>Visão da flag de presença de cada treinamento</span></div>
+                                </div>
+                                <p>Painel com todos os treinamentos cadastrados, em formato de tabela: título, responsável, tipo de curso, local, carga horária, status, datas e se o formulário de presença está ativado. Tem busca por título e filtro por tipo. É o ponto de entrada da área administrativa: dele se cadastra um novo treinamento ou se abre um existente para editar ou excluir.</p>
+                            </div>
+                        </div>
+
+                        <!-- 10. Adicionar/editar treinamento -->
+                        <div class="screen-item" id="tela-adicionar" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/treinamentos/treinamentoadicionar.png"
+                                         alt="Formulário de adicionar ou editar treinamento"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Adicionar/editar treinamento</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-file-pen" aria-hidden="true"></i><span>Cadastro e edição com os mesmos campos</span></div>
+                                    <div class="feature"><i class="fa-solid fa-trash" aria-hidden="true"></i><span>Exclusão com confirmação</span></div>
+                                </div>
+                                <p>Dois formulários com os mesmos campos: um para cadastrar um novo treinamento e outro, aberto a partir da lista, para editar ou excluir um existente (com confirmação). Ambos têm campos obrigatórios, conferem se o término não vem antes do início e incluem o campo que libera, ou não, o formulário de presença para os participantes. O cadastro também grava um QR Code gerado a partir do nome do treinamento.</p>
+                            </div>
+                        </div>
+
+                        <!-- 11. Criador de perguntas do quiz -->
+                        <div class="screen-item" id="tela-criar-quiz" hidden>
+                            <div class="screen-visual">
+                                <div class="real-screenshot">
+                                    <img src="src/imagens/treinamentos/treinamentocriarquiz.png"
+                                         alt="Área de criação de perguntas do quiz"
+                                         loading="lazy" />
+                                    <div class="screenshot-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+                                </div>
+                            </div>
+                            <div class="screen-info">
+                                <h3>Criador de perguntas do quiz</h3>
+                                <div class="screen-features">
+                                    <div class="feature"><i class="fa-solid fa-list-ol" aria-hidden="true"></i><span>Até 4 alternativas por pergunta</span></div>
+                                    <div class="feature"><i class="fa-solid fa-check-double" aria-hidden="true"></i><span>Marcação da resposta correta</span></div>
+                                </div>
+                                <p>Área onde a administração monta as perguntas do quiz de um treinamento: escreve a pergunta, preenche até quatro alternativas e marca a correta. Dá para adicionar, editar e excluir perguntas. Antes de salvar, o app confere se cada pergunta tem enunciado e uma resposta correta que exista entre as alternativas, e grava apenas as novas e as alteradas. As alternativas são guardadas em um único campo de texto, separadas por ponto e vírgula.</p>
+                            </div>
+                        </div>
+
+                    </div><!-- /screen-showcase -->
+                </div><!-- /screens-viewer -->
+            </div>
+        </section>
+
+<!-- ═══════════ 5. CONSTRUÇÃO: BASE DE DADOS E PREMISSAS ═══════════ -->
+        <section class="project-section" id="construcao">
+            <div class="section-inner">
+                <p class="section-label">Base de dados e premissas</p>
+                <h2 class="section-heading">Como a estrutura foi pensada</h2>
+
+                <div class="model-scroll">
+                    <div class="model" id="model"
+                         data-relations="pk-trein:fk-quest,pk-trein:fk-cert"
+                         aria-label="Modelo de dados: Treinamentos se relaciona com Questionario e Certificados através de ID_Treinamento">
+
+                        <svg class="model-lines" id="model-lines" aria-hidden="true"></svg>
+
+                        <!-- Questionario -->
+                        <div class="m-col">
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> Questionario</div>
+                                <ul class="m-fields">
+                                    <li id="pk-quest" class="is-fk"><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Título</span><em>Texto</em></li>
+                                    <li><span>Pergunta</span><em>Texto longo</em></li>
+                                    <li><span>Escolhas</span><em>Texto longo</em></li>
+                                    <li><span>Resposta</span><em>Texto</em></li>
+                                    <li id="fk-quest" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_Treinamento</span><em>Número</em></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Treinamentos (centro) -->
+                        <div class="m-col">
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> Treinamentos</div>
+                                <ul class="m-fields">
+                                    <li id="pk-trein" class="is-fk"><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Título</span><em>Texto</em></li>
+                                    <li><span>Responsável</span><em>Texto</em></li>
+                                    <li><span>Carga Horária</span><em>Número</em></li>
+                                    <li><span>Local</span><em>Texto</em></li>
+                                    <li><span>Tipo de Curso</span><em>Escolha</em></li>
+                                    <li><span>Status</span><em>Escolha</em></li>
+                                    <li><span>Início</span><em>Data</em></li>
+                                    <li><span>Fim</span><em>Data</em></li>
+                                    <li><span>Horário</span><em>Texto</em></li>
+                                    <li><span>Descrição</span><em>Texto longo</em></li>
+                                    <li><span>Presença</span><em>Sim/Não</em></li>
+                                    <li><span>QrCode</span><em>Texto</em></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Certificados -->
+                        <div class="m-col">
+                            <div class="m-card">
+                                <div class="m-head"><i class="fa-solid fa-table" aria-hidden="true"></i> Certificados</div>
+                                <ul class="m-fields">
+                                    <li id="pk-cert" class="is-fk"><span><i class="fa-solid fa-key k-pk" aria-hidden="true"></i>ID</span><em>Número</em></li>
+                                    <li><span>Título</span><em>Texto</em></li>
+                                    <li><span>Nome</span><em>Texto</em></li>
+                                    <li><span>Email</span><em>Texto</em></li>
+                                    <li><span>Data</span><em>Data</em></li>
+                                    <li id="fk-cert" class="is-fk"><span><i class="fa-solid fa-link k-fk" aria-hidden="true"></i>ID_Treinamento</span><em>Número</em></li>
+                                    <li><span>Avaliação</span><em>Texto</em></li>
+                                    <li><span>Melhorias</span><em>Texto</em></li>
+                                    <li><span>Nota</span><em>Número</em></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <p class="schema-legend">
+                    <i class="fa-solid fa-key k-pk" aria-hidden="true"></i> chave primária ·
+                    <i class="fa-solid fa-link k-fk" aria-hidden="true"></i> chave estrangeira ·
+                    <strong>1</strong> → <strong>*</strong> relacionamento de um para muitos
+                </p>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">As tabelas</h3>
+                    <p>
+                        O app usa três listas do SharePoint como base: <code>Treinamentos</code>, <code>Certificados</code>
+                        e <code>Questionario</code>. <code>Certificados</code> e <code>Questionario</code> guardam o ID de
+                        <code>Treinamentos</code> para relacionar os registros, e esse relacionamento é feito pelo próprio
+                        app, por meio do ID. Cada linha de <code>Certificados</code> representa uma participação: nome,
+                        e-mail, data, avaliação de satisfação (nota, comentário e sugestões) e os dados usados no
+                        certificado. As integrações externas são o Office 365 Outlook, para enviar o certificado por
+                        e-mail, e o serviço barcodeapi.org, usado para gerar o QR Code de cada treinamento.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">A flag de presença</h3>
+                    <p>
+                        Na lista <code>Treinamentos</code>, a coluna <code>Presença</code> (Sim/Não) funciona como
+                        chave de liberação. Ao escolher um treinamento para registrar presença, o app lê a flag: se
+                        estiver desativada, o participante vê um aviso e o formulário não aparece. É a forma
+                        encontrada para que a administração controle quando cada treinamento pode receber registros,
+                        sem abrir ou fechar a tela manualmente.
+                    </p>
+                </div>
+
+                <div class="data-block">
+                    <h3 class="data-block-label">Responsividade</h3>
+                    <p>
+                        Construída principalmente em cima de containers horizontais e verticais como estrutura base
+                        de cada tela, essa é a decisão central. Por cima disso, a propriedade <code>Size</code> de
+                        cada tela (por exemplo, <code>Home.Size</code>) e estruturas condicionais (<code>If()</code>)
+                        ajustam altura, visibilidade e disposição conforme o tamanho da tela, com cálculos derivados
+                        de <code>App.Width</code>, <code>Parent.Height</code> e <code>Parent.Width</code>. Essa
+                        estrutura permitiu adaptar a mesma aplicação para diferentes tamanhos de tela sem criar
+                        versões independentes de cada uma.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 6. DECISÕES TÉCNICAS E LIMITAÇÕES ═══════════ -->
+        <section class="project-section" id="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Decisões técnicas</p>
+                <h2 class="section-heading">Decisões técnicas e limitações</h2>
+
+                <div class="accordion">
+
+                    <details class="accordion-item">
+                        <summary>Criador de perguntas editado em memória</summary>
+                        <div class="accordion-body">
+                            <p>
+                                As perguntas de um treinamento são carregadas para uma coleção local, e toda a edição
+                                (escrever, trocar alternativas, marcar a correta, adicionar linhas) acontece nela, sem tocar
+                                no SharePoint. Ao salvar, o app compara a coleção com a cópia original e grava só o que
+                                mudou: cria as perguntas novas e atualiza apenas as que tiveram enunciado, alternativas ou
+                                resposta alterados. Assim a edição fica rápida, o número de chamadas à lista cai e nenhuma pergunta incompleta vai para a lista enquanto a pessoa ainda está
+                                montando o quiz.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Uma única carga para as três visões da programação</summary>
+                        <div class="accordion-body">
+                            <p>
+                                A tela de programação busca os treinamentos no SharePoint uma vez, ao abrir, e guarda o
+                                resultado em uma coleção. A semana navegável, o calendário mensal e a timeline dos próximos
+                                meses filtram essa mesma coleção, em vez de cada visão consultar a lista separadamente.
+                                Trocar de semana ou de mês só recalcula filtros locais, o que deixa a navegação imediata e
+                                garante que as três visões mostrem sempre os mesmos dados.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Certificado gerado no próprio app</summary>
+                        <div class="accordion-body">
+                            <p>
+                                O certificado é montado a partir de um modelo (imagem feita no Canva) e dos dados já
+                                registrados, e o PDF é gerado dentro do app, em A5 paisagem, sem fluxo no Power
+                                Automate. Como a captura do PDF precisa que nome, datas e carga horária já estejam
+                                carregados na tela, a geração acontece por um Timer logo depois que a tela abre, e não
+                                no próprio <code>OnVisible</code>. O download é feito por um pop-up com o controle
+                                Attachments, e o envio por e-mail usa o conector Office 365 Outlook, com o PDF anexado
+                                e destinado ao e-mail registrado na presença.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Resultado do quiz desenhado em SVG</summary>
+                        <div class="accordion-body">
+                            <p>
+                                O percentual de acertos aparece em um gráfico circular feito em SVG dentro de uma fórmula,
+                                adaptado de um tutorial do The Analyst Nik, em vez do componente de gráfico do Power Apps, que oferece pouco
+                                controle visual. O trecho preenchido do círculo é calculado a partir do resultado, então o mesmo desenho serve para qualquer nota.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="accordion-item">
+                        <summary>Alternativas do quiz em um único campo</summary>
+                        <div class="accordion-body">
+                            <p>
+                                Para manter o protótipo simples, as quatro alternativas de cada pergunta ficam em um
+                                só campo de texto, separadas por ponto e vírgula, e a resposta correta guarda o texto
+                                da alternativa. Funciona bem para quizzes curtos, mas depende de a alternativa não
+                                conter esse separador. Em produção, eu usaria uma estrutura com uma linha por
+                                alternativa.
+                            </p>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+<!-- ═══════════ 7. O QUE AINDA PODE EVOLUIR ═══════════ -->
+        <section class="project-section" id="evolucoes" data-nav="decisoes">
+            <div class="section-inner">
+                <p class="section-label">Próximas evoluções</p>
+                <h2 class="section-heading">O que ainda pode evoluir</h2>
+                <ul class="check-list">
+                    <li class="is-future">Criar inscrição prévia nos treinamentos, com limite de vagas e lista de inscritos para o instrutor, conferindo a presença contra a inscrição</li>
+                    <li class="is-future">Controlar a validade dos treinamentos obrigatórios (como os de segurança, que exigem reciclagem periódica), com alerta antes do vencimento</li>
+                    <li class="is-future">Enviar notificações automáticas pelo Power Automate: lembrete aos inscritos antes do treinamento e aviso quando a presença for liberada</li>
+                    <li class="is-future">Levar os dados para um painel no Power BI, com participação por treinamento, carga horária acumulada por pessoa e média de satisfação por instrutor e tipo de curso</li>
+                    <li class="is-future">Testar a aplicação em mais dispositivos físicos (além dos emuladores de navegador), para validar o comportamento real em cada tamanho de tela</li>
+                </ul>
+            </div>
+        </section>
+
+<!-- ═══════════ 8. CRÉDITOS E REFERÊNCIAS ═══════════ -->
+        <section class="project-section" id="creditos">
+            <div class="section-inner">
+                <div class="credits-box">
+                    <p class="credits-title">Créditos e referências</p>
+                    <p class="credits-sub">Usados como base de estudo neste protótipo, não como colaboração direta no projeto.</p>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Tutoriais em vídeo (YouTube)</p>
+                        <div class="credit-item"><span class="credit-what">Menu com múltiplos níveis</span><span class="credit-who">Tolu Victor</span></div>
+                        <div class="credit-item"><span class="credit-what">Calendário dinâmico</span><span class="credit-who">Anil Kumar</span></div>
+                        <div class="credit-item"><span class="credit-what">Download de certificado</span><span class="credit-who">Reza Dorrani</span></div>
+                        <div class="credit-item"><span class="credit-what">Gráfico do quiz em SVG</span><span class="credit-who">The Analyst Nik</span></div>
+                    </div>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Componentes e recursos prontos</p>
+                        <div class="credit-item"><span class="credit-what">Timeline component</span><span class="credit-who">Lukas Pavelka · Power Apps Tools</span></div>
+                        <div class="credit-item"><span class="credit-what">SVG de loading</span><span class="credit-who">Akah Mandela Munab · Power Apps Tools</span></div>
+                        <div class="credit-item"><span class="credit-what">Ilustrações</span><span class="credit-who">Storyset by Freepik</span></div>
+                    </div>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">APIs e serviços externos</p>
+                        <div class="credit-item"><span class="credit-what">Geração de QR Code</span><span class="credit-who">barcodeapi.org</span></div>
+                    </div>
+
+                    <div class="credits-group">
+                        <p class="credits-group-title">Templates visuais</p>
+                        <div class="credit-item"><span class="credit-what">Modelo base do certificado</span><span class="credit-who">Canva</span></div>
+                    </div>
+
+                    <p class="credits-sub">
+                        Dados utilizados: os dados exibidos na aplicação são fictícios e são utilizados exclusivamente
+                        para fins educacionais.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════ VOLTAR ═══════════ -->
+        <div class="project-actions">
+            <a href="index.html#projects" class="btn-secondary btn-voltar">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar para projetos
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <div id="footer_items">
+            <span id="copyright">&copy; 2026 Bruna Maia</span>
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/bruna-maia-dos-santos/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:bmaiads@gmail.com" aria-label="E-mail">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <span>Belém · Pará · Brasil</span>
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="hidden" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="src/javascript/script.js"></script>
+    <script src="src/javascript/lightbox.js"></script>
+    <script src="src/javascript/erd.js"></script>
+    <script src="src/javascript/screens-viewer.js"></script>
+</body>
+</html>

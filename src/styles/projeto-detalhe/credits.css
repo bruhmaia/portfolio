@@ -1,0 +1,85 @@
+/* ══════════════════════════════════════
+   CREDITS.CSS — Créditos e referências
+   ══════════════════════════════════════ */
+
+.credits-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 30px 32px;
+}
+
+.credits-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.credits-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 24px;
+    font-family: var(--font-body);
+    text-align: left;
+}
+
+/* Parágrafo de "Dados utilizados", último item dentro da caixa */
+.credits-box .credits-sub:last-child {
+    margin-bottom: 0;
+}
+
+.credits-group {
+    margin-bottom: 22px;
+}
+
+.credits-group:last-child {
+    margin-bottom: 0;
+}
+
+.credits-group-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+    margin-bottom: 4px;
+    font-family: var(--font-body);
+}
+
+.credit-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.9rem;
+    font-family: var(--font-body);
+}
+
+.credit-item:first-of-type {
+    border-top: none;
+}
+
+.credit-item .credit-what {
+    color: var(--text-secondary);
+}
+
+.credit-item .credit-who {
+    color: var(--accent-secondary);
+    font-weight: 500;
+    text-align: right;
+    overflow-wrap: anywhere;   /* nomes longos quebram em vez de vazar da caixa */
+}
+
+@media screen and (max-width: 600px) {
+    .credits-box { padding: 22px 20px; }
+
+    .credit-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+    .credit-item .credit-who { text-align: left; }
+}

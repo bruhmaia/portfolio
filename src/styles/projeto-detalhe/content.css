@@ -1,0 +1,657 @@
+/* ══════════════════════════════════════
+   CONTENT.CSS — Blocos de texto
+   ══════════════════════════════════════ */
+
+.project-section {
+    padding: 60px 7%;
+}
+
+.section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.project-section + .project-section {
+    border-top: 1px solid var(--border-subtle);
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+    margin-bottom: 10px;
+    font-family: var(--font-body);
+}
+
+.section-heading {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    line-height: 1.15;
+}
+
+.section-heading::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent-line);
+    border-radius: 2px;
+    margin-top: 4px;
+}
+
+.section-body p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    font-weight: 300;
+    text-align: left;
+}
+
+.section-body p + p {
+    margin-top: 16px;
+}
+
+.check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.check-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+.check-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    background: var(--accent-line);
+    border-radius: 2px;
+}
+
+/* Itens de "Próximas evoluções".
+   Hoje com o mesmo estilo do bullet padrão (terracota preenchido).
+   Serve como gancho: se quiser diferenciar de novo, muda só aqui. */
+.check-list li.is-future::before {
+    background: var(--accent-line);
+    border: none;
+}
+
+/* Fluxo de uso numerado (ex: Gestão Orçamentária) */
+.user-journey {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.user-journey li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.user-journey .journey-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent-secondary);
+    color: var(--bg-primary);
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-body);
+}
+
+.user-journey .journey-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-journey .journey-text strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.user-journey .journey-text span {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.data-block {
+    margin-top: 28px;
+}
+
+.data-block:first-child {
+    margin-top: 0;
+}
+
+/* Subtítulo de cada bloco da Base de dados.
+   É um <h3> no HTML para ter peso semântico correto e herdar
+   a fonte display + negrito do reset de headings. */
+.data-block-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.data-block-label::before {
+    content: '';
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-line);
+}
+
+.data-block p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    font-weight: 300;
+    text-align: left;
+}
+
+.data-block code {
+    background: var(--overlay-surface-line);
+    color: var(--accent-secondary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.88em;
+    font-family: var(--font-body);
+    font-weight: 500;
+}
+
+.diagram-placeholder {
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    border: 1.5px dashed var(--border-medium);
+    border-radius: var(--radius-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    background: var(--overlay-surface-line);
+}
+
+.diagram-placeholder i {
+    font-size: 1.6rem;
+    opacity: 0.5;
+}
+
+.diagram-placeholder span {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.diagram-image {
+    width: 100%;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 28px;
+    display: block;
+}
+
+/* ── Schema card: tabela de estrutura de dados ── */
+.schema-card {
+    margin: 0 0 28px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--bg-card);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.schema-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+}
+
+.schema-header i {
+    color: var(--accent-secondary);
+}
+
+.schema-header span {
+    opacity: 0.7;
+    font-size: 0.85rem;
+}
+
+.schema-header strong {
+    font-size: 1.05rem;
+}
+
+.schema-scroll {
+    overflow-x: auto;
+}
+
+.schema-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+}
+
+.schema-table th,
+.schema-table td {
+    padding: 0.7rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.schema-table th {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    background: var(--overlay-surface-line);
+    font-weight: 700;
+}
+
+.schema-table td:first-child {
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.schema-table td {
+    color: var(--text-secondary);
+}
+
+.schema-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.schema-table .type {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    font-weight: 500;
+    background: var(--overlay-secondary-bg);
+    color: var(--accent-secondary);
+    border: 1px solid var(--overlay-secondary-border);
+}
+
+/* Subtítulo de agrupamento dentro do schema-card */
+.schema-group td {
+    background: var(--overlay-surface-hover);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-secondary);
+    padding: 0.55rem 1.2rem;
+    border-bottom: 1px solid var(--border-subtle);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.schema-group:first-child td {
+    border-top: 0;
+}
+
+.schema-note {
+    margin: 0;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-muted);
+    background: var(--overlay-surface-line);
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* Grid de cards de schema (3 colunas) */
+.schema-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    /* No desktop, os 3 cards ficam com a mesma altura (padrão stretch) */
+}
+
+/* Nota de introdução acima dos cards */
+.schema-note-top {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin: 0 0 20px;
+}
+
+.schema-note-top code {
+    background: var(--overlay-surface-line);
+    color: var(--accent-secondary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+/* ══════════════════════════════════════
+   ERD — Modelo de dados (Treinamentos, Contratos, Orçamentária, Banco de Horas)
+   ══════════════════════════════════════ */
+
+.model-scroll {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.model {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 110px;
+    align-items: start;
+    min-width: 820px;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    font-family: var(--font-body);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.model-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.model-lines path {
+    fill: none;
+    stroke: var(--accent-secondary);
+    stroke-width: 1.5;
+}
+
+.model-lines text {
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--accent-secondary);
+    font-family: var(--font-body);
+}
+
+.m-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.m-card {
+    position: relative;
+    z-index: 1;
+    background: var(--bg-footer);
+    border: 1px solid var(--border-medium);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.m-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    background: var(--accent-secondary);
+    color: var(--bg-primary);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.m-head i {
+    font-size: 0.85rem;
+}
+
+.m-fields {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.m-fields li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 32px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.m-fields li:last-child {
+    border-bottom: 0;
+}
+
+.m-fields li span {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.m-fields li em {
+    font-style: normal;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.m-fields li.is-fk {
+    background: var(--overlay-tertiary-bg);
+    color: var(--text-primary);
+}
+
+.k-pk,
+.k-fk {
+    font-size: 0.75rem;
+    color: var(--accent-tertiary);
+}
+
+/* Legenda do ERD */
+.schema-legend {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0 0 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.schema-legend strong {
+    color: var(--accent-secondary);
+}
+
+/* Variações do modelo */
+.model.is-centered {
+    align-items: center;
+}
+
+.model.has-brackets {
+    padding-right: 80px;
+}
+
+.model.two-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    min-width: 620px;
+}
+
+.model.min-wide {
+    min-width: 900px;
+}
+
+/* Dica de deslize no mobile */
+.model-hint {
+    display: none;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin: -4px 0 12px;
+    text-align: center;
+}
+
+/* Legenda acima de vídeos secundários */
+.video-caption {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 0 0 10px;
+    text-align: center;
+}
+
+/* ── Bloco "Do template / Meu trabalho" (Banco de Horas) ── */
+.template-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 12px 0 28px;
+}
+
+.template-col {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 20px 22px;
+}
+
+.template-col h4 {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+    margin-bottom: 12px;
+}
+
+.template-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.template-col li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+.template-col li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-tertiary);
+}
+
+.template-col.mine li::before {
+    background: var(--accent-line);
+}
+
+/* ── Responsivo ── */
+@media screen and (max-width: 900px) {
+    .schema-grid-3 {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+
+    .model-hint {
+        display: block;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .project-section { padding: 44px 5%; }
+    .section-heading { font-size: 1.55rem; }
+
+    .schema-table th,
+    .schema-table td {
+        padding: 0.6rem 0.9rem;
+        font-size: 0.88rem;
+    }
+
+    .template-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Bloco de código (fórmulas longas) */
+.code-block {
+    background: var(--bg-footer);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 20px 22px;
+    margin: 12px 0 28px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.code-block code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+}

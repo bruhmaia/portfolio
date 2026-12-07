@@ -1,0 +1,118 @@
+/* ══════════════════════════════════════
+   MOBILE.CSS — Frame de celular para prints e vídeos
+   Usado em projetos cujas telas são pensadas para mobile.
+   ══════════════════════════════════════ */
+
+:root {
+    --phone-frame-bg: #1a1a1a;
+    --phone-frame-shadow: rgba(0, 0, 0, 0.35);
+    --phone-frame-shadow-hover: rgba(0, 0, 0, 0.5);
+}
+
+/* ── Print em formato de celular ── */
+.mobile-frame {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    padding: 10px;
+    background: var(--phone-frame-bg);
+    border-radius: 40px;
+    box-shadow: 0 20px 40px var(--phone-frame-shadow);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.mobile-frame:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px var(--phone-frame-shadow-hover);
+}
+
+.mobile-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 30px;
+    transition: transform var(--transition-smooth);
+}
+
+.mobile-frame:hover img {
+    transform: scale(1.02);
+}
+
+/* O overlay do lightbox precisa respeitar o padding do frame
+   para não cobrir a "moldura" do celular */
+.mobile-frame .screenshot-overlay {
+    inset: 10px;
+    border-radius: 30px;
+}
+
+/* ── Vídeo em formato de celular ── */
+.mobile-video-frame {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 10px;
+    background: var(--phone-frame-bg);
+    border-radius: 40px;
+    box-shadow: 0 20px 40px var(--phone-frame-shadow);
+    overflow: hidden;
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.mobile-video-frame:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px var(--phone-frame-shadow-hover);
+}
+
+.mobile-video-frame > div {
+    border-radius: 30px;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.mobile-video-frame iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
+}
+
+/* ── Lightbox ── */
+.screenshot-lightbox .mobile-frame {
+    max-width: 80%;
+    padding: 8px;
+}
+
+/* .context-text já está definido em screens.css */
+
+/* ── Responsivo ── */
+@media screen and (max-width: 980px) {
+    .mobile-frame,
+    .mobile-video-frame {
+        max-width: 300px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .mobile-frame,
+    .mobile-video-frame {
+        max-width: 280px;
+        padding: 8px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .mobile-frame,
+    .mobile-video-frame {
+        max-width: 250px;
+        padding: 6px;
+    }
+
+    .mobile-frame .screenshot-overlay {
+        inset: 6px;
+        border-radius: 26px;
+    }
+}
