@@ -106,6 +106,9 @@
     max-width: 460px;
 }
 
+/* Currículo no hero: só quando o botão do topo some (até 1170px) */
+.hero-cv { display: none; }
+
 .hero-buttons {
     display: flex;
     gap: 16px;
@@ -174,6 +177,8 @@
         justify-content: center;
         width: 100%;
     }
+
+    .hero-cv { display: inline-flex; }
 
     .hero-title { font-size: 3.4rem; }
     .hero-desc { font-size: 1rem; }
